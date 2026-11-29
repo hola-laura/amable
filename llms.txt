@@ -29,6 +29,10 @@ Amable trabaja en remoto con empresas de toda España y, en Madrid, también en 
 - [Cuánto cuesta una web](https://amableagencia.com/cuanto-cuesta-una-pagina-web)
 - [Auditoría UX para webs y productos digitales](https://amableagencia.com/auditoria-ux)
 - [Todos los servicios, sectores y artículos](https://amableagencia.com/servicios)
+- [Qué resolvemos](https://amableagencia.com/resolvemos): tareas concretas que amable deja funcionando, cada una con su ejemplo y su precio.
+- [Contestar las consultas de la web en minutos](https://amableagencia.com/resolvemos/contestar-consultas): cada consulta se guarda sola, avisa por correo y recibe respuesta al momento; automatización sencilla desde 350 €, sin IVA.
+- [Recibir reservas a cualquier hora](https://amableagencia.com/resolvemos/recibir-reservas): reservas desde el móvil, cita en el calendario, confirmación y recordatorio el día antes; 600 €, sin IVA.
+- [Apuntar las facturas solas](https://amableagencia.com/resolvemos/apuntar-facturas): la IA lee las facturas del correo y las apunta en las cuentas, con revisión humana de lo que no cuadra; proyecto para empresas desde 3.000 €, sin IVA.
 
 ## Sectores
 - [Web para peluquerías y estética](https://amableagencia.com/web-para-peluquerias-madrid)
@@ -135,6 +139,10 @@ The whole site is also available in English under https://amableagencia.com/en/ 
 - [How much does a website cost for a small business](https://amableagencia.com/en/how-much-does-a-website-cost)
 - [UX audit for websites and digital products](https://amableagencia.com/en/ux-audit)
 - [All services, sectors and guides](https://amableagencia.com/en/services)
+- [What we solve](https://amableagencia.com/en/what-we-solve): specific tasks amable leaves running, each with an example and a price.
+- [Answer website enquiries in minutes](https://amableagencia.com/en/what-we-solve/answer-enquiries): simple automation from €350, excl. VAT.
+- [Take bookings at any hour](https://amableagencia.com/en/what-we-solve/take-bookings): online booking with confirmation and a reminder the day before, €600 excl. VAT.
+- [Log invoices automatically](https://amableagencia.com/en/what-we-solve/log-invoices): AI invoice logging with human review, a project for companies from €3,000 excl. VAT.
 - [Case study: website with a content manager for a mountain guide](https://amableagencia.com/en/case-mountain-guide-website)
 - [Case study: quoting app for construction](https://amableagencia.com/en/case-construction-quotes)
 - [Case study: appointment automation for an agency](https://amableagencia.com/en/case-appointment-automation)
