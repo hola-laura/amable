@@ -30,8 +30,8 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://amableagencia.com/#negocio","name":"Amable","alternateName":"Amable Agencia","url":"https://amableagencia.com/en/","image":"https://amableagencia.com/img/og.png","logo":"https://amableagencia.com/favicon.png","priceRange":"€€","knowsAbout":["Web design","Brand design","Online booking","Automation","Product design"],"description":"Custom software, AI automation, product design, websites and branding for companies and businesses. Remote and, in Madrid, also in person.","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressRegion":"Madrid","addressCountry":"ES"},"areaServed":[{"@type":"City","name":"Madrid"},{"@type":"Country","name":"Spain"}],"knowsLanguage":["es","en"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Brand and logo design"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Web design"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Custom software"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Online booking"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Automation"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Social media management"}}]},{"@type":"WebSite","@id":"https://amableagencia.com/#web","url":"https://amableagencia.com/en/","name":"Amable","inLanguage":"en"}]}</script>
 <script src="/analytics-consent.js?v=3" defer></script>
-<link rel="stylesheet" href="/site.css?v=2">
-</head>
+<link rel="stylesheet" href="/site.css?v=3">
+<link rel="stylesheet" href="/css/shared/pie-2026.css"></head>
 <body>
 <div class="intro" aria-hidden="true"><span><b>amable<i></i></b></span></div>
 <link rel="stylesheet" href="/css/shared/menu-2026.css"><nav class="nav" aria-label="Main"><a class="logo" href="/en/" aria-label="amable, home">amable<i class="pt"></i></a>
@@ -93,12 +93,7 @@
 </form>
 </div></section>
 </main>
-<footer class="pie footer-simple" style="background:#004833;color:#fff">
-
-<div class="ftm"><div class="ftm-brand"><p>Product design, custom software and automation for businesses and companies.</p></div>
-<nav class="ftm-links" aria-label="Footer"><a class="ftm-services" href="/en/about">About amable</a><a href="/en/privacy">Privacy</a></nav></div>
-<a class="pie-marca" href="/en/" aria-label="amable, home"><span aria-hidden="true"><b>a</b><b>m</b><b>a</b><b>b</b><b>l</b><b>e</b><i></i></span></a>
-<div class="ftm-bottom"><span>© 2026 amable</span></div></footer>
+<footer class="pie26"><div class="ftm"><div class="ftm-brand"><p>Product design, custom software and automation for businesses and companies.</p></div><nav class="ftm-links" aria-label="Footer"><a href="/en/what-we-solve">What we solve</a><a href="/en/projects">Projects</a><a href="/en/services">Services</a><a href="/en/privacy">Privacy</a></nav></div><a class="pie-marca" href="/en/" aria-label="amable, home"><span aria-hidden="true"><b>a</b><b>m</b><b>a</b><b>b</b><b>l</b><b>e</b><i></i></span></a><div class="ftm-bottom"><span>© 2026 amable</span></div></footer>
 <script>
 const $=(i)=>document.getElementById(i);
 const FORM_URL='https://script.google.com/macros/s/AKfycbyzG0kePIy7Br2kr5oX7gncFMFjbJXAxXtv6JI6gpeqZ8cgGsO2_MjK0cDdbmXMshV0/exec';
@@ -117,5 +112,8 @@ catch(x){b.disabled=false;b.firstChild.textContent='Send';er.textContent='It cou
 </script>
 <script>/* menu responsive */(()=>{document.querySelectorAll('a.lang').forEach((a)=>{const c=document.documentElement.lang==='en'?'en':'es';a.classList.add('seg');a.innerHTML=['es','en'].map((l)=>'<span class="lg-o'+(l===c?' on':'')+'" data-l="'+l+'">'+l.toUpperCase()+'</span>').join('')});document.querySelectorAll('nav.nav,nav.vnav').forEach((n)=>{const ul=n.querySelector('ul');if(!ul)return;n.classList.add('tiene-menu');const en=document.documentElement.lang==='en';const b=document.createElement('button');b.type='button';b.className='menu-b';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label',en?'Menu':'Menú');b.innerHTML='<i></i><i></i>';n.append(b);const cierra=()=>{n.classList.remove('abierto');b.setAttribute('aria-expanded','false')};b.addEventListener('click',(e)=>{e.stopPropagation();const o=n.classList.toggle('abierto');b.setAttribute('aria-expanded',String(o))});ul.addEventListener('click',(e)=>{if(e.target.closest('a'))cierra()});document.addEventListener('click',(e)=>{if(!n.contains(e.target))cierra()});document.addEventListener('keydown',(e)=>{if(e.key==='Escape')cierra()});addEventListener('resize',()=>{if(innerWidth>1024)cierra()})})})();</script><script src="/menu.js" defer></script><script src="/js/home.js" defer></script>
 <script>(()=>{const fl=document.querySelector('.flx');if(!fl)return;const go=fl.querySelector('.fl-go'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let t=[];const run=()=>{t.forEach(clearTimeout);t=[];fl.classList.remove('p1','p2','p3');fl.classList.add('listo');if(rm){fl.classList.add('p1','p2','p3');return}t.push(setTimeout(()=>fl.classList.add('p1'),150),setTimeout(()=>fl.classList.add('p2'),1300),setTimeout(()=>{fl.classList.add('p3');go.textContent=go.dataset.again},2500))};go.addEventListener('click',run);if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){run();io.disconnect()}},{threshold:.4});io.observe(fl)}})();</script>
+
+
+<script src="/js/pie.js" defer></script>
 </body>
 </html>

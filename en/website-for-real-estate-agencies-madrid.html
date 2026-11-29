@@ -531,7 +531,7 @@ section.f{background-image:var(--grano),radial-gradient(55% 80% at 100% 0%,color
 .guia .g-e li::before{content:"\2715";position:absolute;left:18px;top:14px;color:#B0306A;font-weight:600}
 .guia .g-more{margin:28px 0 0;font-size:16px;color:#35413C}.guia .g-more a{color:var(--dark)}
 </style><link rel="stylesheet" href="/css/shared/estilo-2026.css">
-</head>
+<link rel="stylesheet" href="/css/shared/pie-2026.css"></head>
 <body class="e26">
 <link rel="stylesheet" href="/css/shared/menu-2026.css"><nav class="nav" aria-label="Main">
 <i class="prog" id="prog"></i>
@@ -687,23 +687,7 @@ r.querySelectorAll('.srv-c').forEach(c=>{c.hidden=!(f==='todo'||c.classList.cont
 </form>
 </div></section>
 
-<footer class="pie footer-simple" style="background:#004833;color:#fff">
-<style>
-footer.footer-simple{padding:0 0 4px;text-align:center}
-footer.footer-simple .ftm{max-width:1240px;margin:0 auto;padding:clamp(34px,4vw,50px) clamp(24px,6vw,80px) 26px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
-footer.footer-simple .ftm-brand{width:100%;max-width:42em;text-align:center}
-footer.footer-simple .ftm-logo{font:400 32px/1 'Young Serif',Georgia,serif;letter-spacing:-.02em;color:#fff;text-decoration:none;display:inline-flex;align-items:baseline}
-footer.footer-simple .ftm-logo i{display:block;width:8px;height:8px;border-radius:50%;background:#A8C8F8;margin-left:3px}
-footer.footer-simple .ftm-brand p{font:400 15px/1.45 'DM Sans',system-ui,sans-serif;color:rgba(255,255,255,.76);max-width:54ch;margin:10px auto 0}
-footer.footer-simple .ftm-links{width:100%;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 26px}
-footer.footer-simple .ftm-links a{font:500 15px/1.35 'DM Sans',system-ui,sans-serif;color:rgba(255,255,255,.86);text-decoration:none;white-space:nowrap}
-footer.footer-simple .ftm-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
-footer.footer-simple .ftm-bottom{max-width:1240px;margin:0 auto;padding:16px clamp(24px,6vw,80px) 22px;border-top:1px solid rgba(255,255,255,.18);display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 28px;color:rgba(255,255,255,.62);text-align:center;font:400 12px/1.5 'DM Sans',system-ui,sans-serif;letter-spacing:.01em}
-@media(max-width:680px){footer.footer-simple .ftm{padding:32px 22px 24px;gap:20px}footer.footer-simple .ftm-links{gap:12px 18px}footer.footer-simple .ftm-bottom{padding:15px 22px 20px;gap:5px 18px}}
-</style>
-<div class="ftm"><div class="ftm-brand"><a class="ftm-logo" href="/en/" aria-label="amable home">amable<i></i></a><p>Product design, custom software and automation for businesses and companies.</p></div>
-<nav class="ftm-links" aria-label="Footer"><a class="ftm-services" href="/en/about">About amable</a><a href="/en/privacy">Privacy</a></nav></div>
-<div class="ftm-bottom"><span>© 2026 amable</span></div></footer>
+<footer class="pie26"><div class="ftm"><div class="ftm-brand"><p>Product design, custom software and automation for businesses and companies.</p></div><a class="pie-cta" href="/en/#contacto" data-contacto>Tell us about your case</a><nav class="ftm-links" aria-label="Footer"><a href="/en/what-we-solve">What we solve</a><a href="/en/projects">Projects</a><a href="/en/services">Services</a><a href="/en/privacy">Privacy</a></nav></div><a class="pie-marca" href="/en/" aria-label="amable, home"><span aria-hidden="true"><b>a</b><b>m</b><b>a</b><b>b</b><b>l</b><b>e</b><i></i></span></a><div class="ftm-bottom"><span>© 2026 amable</span></div></footer>
 
 <div class="barrido" id="barrido"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
@@ -1044,7 +1028,7 @@ if(innerWidth>860){const r=$('pista').getBoundingClientRect(),p=(innerHeight-r.t
 if(p>-.1&&p<1.1){const w=$('posts').scrollWidth-innerWidth;$('posts').style.transform='translateX('+(-Math.max(w,0)*p)+'px)';$('fondo').style.transform='translate('+(-p*18)+'%,-50%)'}}
 const q=$('pasos').getBoundingClientRect(),m=Math.min(Math.max((innerHeight*.6-q.top)/q.height,0),1);$('bola').style.transform='translateY('+m*(q.height-16)+'px)';
 if(innerWidth>860)document.querySelectorAll('[data-par]').forEach((e)=>{const r=e.parentElement.getBoundingClientRect();e.style.transform='translateY('+(r.top+r.height/2-innerHeight/2)*+e.dataset.par+'px)'});
-const f=document.querySelector('.pie').getBoundingClientRect(),z=Math.min(Math.max((innerHeight-f.top)/f.height,0),1);{const g=$('gigante');if(g)g.style.transform='translateY('+(1-z)*42+'%)'}};
+const f=document.querySelector('footer.pie26').getBoundingClientRect(),z=Math.min(Math.max((innerHeight-f.top)/f.height,0),1);{const g=$('gigante');if(g)g.style.transform='translateY('+(1-z)*42+'%)'}};
 addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(scroll)}},{passive:true});
 
 /* cursor punto y botones magnéticos, solo con ratón */
@@ -1076,5 +1060,8 @@ setTimeout(()=>{l.classList.add('ya');arranca();try{sessionStorage.setItem('amab
 scroll();
 </script>
 <script>/* menu responsive */(()=>{document.querySelectorAll('a.lang').forEach((a)=>{const c=document.documentElement.lang==='en'?'en':'es';a.classList.add('seg');a.innerHTML=['es','en'].map((l)=>'<span class="lg-o'+(l===c?' on':'')+'" data-l="'+l+'">'+l.toUpperCase()+'</span>').join('')});document.querySelectorAll('nav.nav,nav.vnav').forEach((n)=>{const ul=n.querySelector('ul');if(!ul)return;n.classList.add('tiene-menu');const en=document.documentElement.lang==='en';const b=document.createElement('button');b.type='button';b.className='menu-b';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label',en?'Menu':'Menú');b.innerHTML='<i></i><i></i>';n.append(b);const cierra=()=>{n.classList.remove('abierto');b.setAttribute('aria-expanded','false')};b.addEventListener('click',(e)=>{e.stopPropagation();const o=n.classList.toggle('abierto');b.setAttribute('aria-expanded',String(o))});ul.addEventListener('click',(e)=>{if(e.target.closest('a'))cierra()});document.addEventListener('click',(e)=>{if(!n.contains(e.target))cierra()});document.addEventListener('keydown',(e)=>{if(e.key==='Escape')cierra()});addEventListener('resize',()=>{if(innerWidth>1024)cierra()})})})();</script><script src="/menu.js" defer></script>
+
+
+<script src="/js/pie.js" defer></script>
 </body>
 </html>

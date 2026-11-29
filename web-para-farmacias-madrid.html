@@ -531,7 +531,7 @@ section.f{background-image:var(--grano),radial-gradient(55% 80% at 100% 0%,color
 .guia .g-e li::before{content:"\2715";position:absolute;left:18px;top:14px;color:#B0306A;font-weight:600}
 .guia .g-more{margin:28px 0 0;font-size:16px;color:#35413C}.guia .g-more a{color:var(--dark)}
 </style><link rel="stylesheet" href="/css/shared/estilo-2026.css">
-</head>
+<link rel="stylesheet" href="/css/shared/pie-2026.css"></head>
 <body class="e26">
 <link rel="stylesheet" href="/css/shared/menu-2026.css"><nav class="nav" aria-label="Principal">
 <i class="prog" id="prog"></i>
@@ -687,11 +687,7 @@ r.querySelectorAll('.srv-c').forEach(c=>{c.hidden=!(f==='todo'||c.classList.cont
 </form>
 </div></section>
 
-<footer class="pie footer-simple" style="background:#004833;color:#fff">
-<link rel="stylesheet" href="/css/shared/footer.css">
-<div class="ftm"><div class="ftm-brand"><a class="ftm-logo" href="/" aria-label="amable, inicio">amable<i></i></a><p>Diseño de producto, software a medida y automatización para empresas y negocios.</p></div>
-<nav class="ftm-links" aria-label="Pie de página"><a class="ftm-services" href="/sobre-amable">Sobre amable</a><a href="/privacidad">Privacidad</a></nav></div>
-<div class="ftm-bottom"><span>© 2026 amable</span></div></footer>
+<footer class="pie26"><div class="ftm"><div class="ftm-brand"><p>Diseño de producto, software a medida y automatización para empresas y negocios.</p></div><a class="pie-cta" href="/#contacto" data-contacto>Cuéntanos tu caso</a><nav class="ftm-links" aria-label="Pie de página"><a href="/resolvemos">Qué resolvemos</a><a href="/proyectos">Proyectos</a><a href="/servicios">Servicios</a><a href="/privacidad">Privacidad</a></nav></div><a class="pie-marca" href="/" aria-label="amable, inicio"><span aria-hidden="true"><b>a</b><b>m</b><b>a</b><b>b</b><b>l</b><b>e</b><i></i></span></a><div class="ftm-bottom"><span>© 2026 amable</span></div></footer>
 
 <div class="barrido" id="barrido"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
@@ -1032,7 +1028,7 @@ if(innerWidth>860){const r=$('pista').getBoundingClientRect(),p=(innerHeight-r.t
 if(p>-.1&&p<1.1){const w=$('posts').scrollWidth-innerWidth;$('posts').style.transform='translateX('+(-Math.max(w,0)*p)+'px)';$('fondo').style.transform='translate('+(-p*18)+'%,-50%)'}}
 const q=$('pasos').getBoundingClientRect(),m=Math.min(Math.max((innerHeight*.6-q.top)/q.height,0),1);$('bola').style.transform='translateY('+m*(q.height-16)+'px)';
 if(innerWidth>860)document.querySelectorAll('[data-par]').forEach((e)=>{const r=e.parentElement.getBoundingClientRect();e.style.transform='translateY('+(r.top+r.height/2-innerHeight/2)*+e.dataset.par+'px)'});
-const f=document.querySelector('.pie').getBoundingClientRect(),z=Math.min(Math.max((innerHeight-f.top)/f.height,0),1);{const g=$('gigante');if(g)g.style.transform='translateY('+(1-z)*42+'%)'}};
+const f=document.querySelector('footer.pie26').getBoundingClientRect(),z=Math.min(Math.max((innerHeight-f.top)/f.height,0),1);{const g=$('gigante');if(g)g.style.transform='translateY('+(1-z)*42+'%)'}};
 addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(scroll)}},{passive:true});
 
 /* cursor punto y botones magnéticos, solo con ratón */
@@ -1064,5 +1060,8 @@ setTimeout(()=>{l.classList.add('ya');arranca();try{sessionStorage.setItem('amab
 scroll();
 </script>
 <script src="/js/page-language-switch.js"></script><script src="/menu.js" defer></script>
+
+
+<script src="/js/pie.js" defer></script>
 </body>
 </html>

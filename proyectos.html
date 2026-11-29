@@ -495,7 +495,7 @@ section.f{background-image:var(--grano),radial-gradient(55% 80% at 100% 0%,color
 .ix a{grid-template-columns:64px minmax(0,1fr) 20px;gap:4px 14px;padding:18px 0}.ix .n,.ix .ty{display:none}.ix .cl{grid-column:2;font-size:13px;color:var(--mut)}.ix .ti{grid-column:2;font-size:20px}.ix .ar{grid-column:3;grid-row:1/span 2}
 .ix .th{display:grid;place-items:center;grid-row:1/span 2;width:64px;height:64px;border-radius:10px;overflow:hidden}.ix .th img{width:100%;height:100%;object-fit:cover}.ix a:hover{padding-left:0;padding-right:0}.ix-fl{display:none}}
 </style>
-<link rel="stylesheet" href="/css/shared/grain-background.css" id="fondos-grano"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Proyectos de diseño, webs y aplicaciones","description":"Webs, aplicaciones, software a medida y automatizaciones de Amable, con trabajos para Monzo, Just Eat, RLDatix y pequeños negocios.","url":"https://amableagencia.com/proyectos","inLanguage":"es","isPartOf":{"@id":"https://amableagencia.com/#negocio"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Amable","item":"https://amableagencia.com/"},{"@type":"ListItem","position":2,"name":"Proyectos","item":"https://amableagencia.com/proyectos"}]}]}</script></head>
+<link rel="stylesheet" href="/css/shared/grain-background.css" id="fondos-grano"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Proyectos de diseño, webs y aplicaciones","description":"Webs, aplicaciones, software a medida y automatizaciones de Amable, con trabajos para Monzo, Just Eat, RLDatix y pequeños negocios.","url":"https://amableagencia.com/proyectos","inLanguage":"es","isPartOf":{"@id":"https://amableagencia.com/#negocio"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Amable","item":"https://amableagencia.com/"},{"@type":"ListItem","position":2,"name":"Proyectos","item":"https://amableagencia.com/proyectos"}]}]}</script><link rel="stylesheet" href="/css/shared/pie-2026.css"></head>
 <body>
 <link rel="stylesheet" href="/css/shared/menu-2026.css"><nav class="nav" aria-label="Principal"><a class="logo" href="/" aria-label="amable., inicio">amable<i class="pt"></i></a><ul><li class="msub"><a href="/resolvemos">Qué resolvemos</a><div class="msub-p"><a class="msub-d d1" href="/resolvemos#encontrar"><b>Quiero que me encuentren</b><span>Web, Google, redes y reseñas</span></a><a class="msub-d d2" href="/resolvemos#tiempo"><b>Quiero perder menos tiempo</b><span>Reservas, automatización y software</span></a><a class="msub-d d3" href="/resolvemos#marca"><b>Quiero una marca a la altura</b><span>Marca, logo y web nueva</span></a><p class="msub-x"><a href="/negocios">Para negocios</a><a href="/empresas">Para empresas</a></p></div></li><li><a href="/proyectos" aria-current="page">Proyectos</a></li><li><a href="/servicios">Servicios</a></li></ul><a class="lang" href="/en/projects" hreflang="en" lang="en" aria-label="English version">EN</a><a class="btn" href="https://calendar.app.google/tx5x6KwxiNUhJSyn9" target="_blank" rel="noopener">Reservar 15 min</a></nav>
 <main>
@@ -512,11 +512,7 @@ section.f{background-image:var(--grano),radial-gradient(55% 80% at 100% 0%,color
 </div></section>
 <section style="background:var(--dark);color:#fff;text-align:center"><div class="wrap"><h2>¿Hablamos de tu negocio?<i class="pt"></i></h2><a class="btn" style="--bg:#fff;--fg:var(--ink);margin-top:36px" href="/#contacto">Cuéntanos tu caso</a></div></section>
 </main>
-<footer class="pie footer-simple" style="background:#004833;color:#fff">
-<link rel="stylesheet" href="/css/shared/footer.css">
-<div class="ftm"><div class="ftm-brand"><a class="ftm-logo" href="/" aria-label="amable, inicio">amable<i></i></a><p>Diseño de producto, software a medida y automatización para empresas y negocios.</p></div>
-<nav class="ftm-links" aria-label="Pie de página"><a class="ftm-services" href="/sobre-amable">Sobre amable</a><a href="/privacidad">Privacidad</a></nav></div>
-<div class="ftm-bottom"><span>© 2026 amable</span></div></footer>
+<footer class="pie26"><div class="ftm"><div class="ftm-brand"><p>Diseño de producto, software a medida y automatización para empresas y negocios.</p></div><nav class="ftm-links" aria-label="Pie de página"><a href="/resolvemos">Qué resolvemos</a><a href="/proyectos">Proyectos</a><a href="/servicios">Servicios</a><a href="/privacidad">Privacidad</a></nav></div><a class="pie-marca" href="/" aria-label="amable, inicio"><span aria-hidden="true"><b>a</b><b>m</b><b>a</b><b>b</b><b>l</b><b>e</b><i></i></span></a><div class="ftm-bottom"><span>© 2026 amable</span></div></footer>
 <script>
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mil=(n)=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
@@ -524,7 +520,7 @@ const cuenta=(el)=>{const de=+el.dataset.de,a=+el.dataset.a;if(quieto){el.textCo
 const io=new IntersectionObserver((es)=>es.forEach((e)=>{if(e.isIntersecting){e.target.classList.add('en');e.target.querySelectorAll('[data-de]').forEach(cuenta);io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.r').forEach((el)=>io.observe(el));
 const ajF=()=>document.querySelectorAll('.flujo').forEach((f)=>f.style.setProperty('--dist',(f.lastElementChild.offsetTop-f.firstElementChild.offsetTop)+'px'));ajF();addEventListener('resize',ajF);
-const mueve=()=>{if(quieto)return;if(innerWidth>860)document.querySelectorAll('[data-par]').forEach((e)=>{const r=e.parentElement.getBoundingClientRect();e.style.transform='translateY('+(r.top+r.height/2-innerHeight/2)*+e.dataset.par+'px)'});const f=document.querySelector('.pie').getBoundingClientRect(),z=Math.min(Math.max((innerHeight-f.top)/f.height,0),1);{const g=document.getElementById('gigante');if(g)g.style.transform='translateY('+(1-z)*42+'%)'}};
+const mueve=()=>{if(quieto)return;if(innerWidth>860)document.querySelectorAll('[data-par]').forEach((e)=>{const r=e.parentElement.getBoundingClientRect();e.style.transform='translateY('+(r.top+r.height/2-innerHeight/2)*+e.dataset.par+'px)'});const f=document.querySelector('footer.pie26').getBoundingClientRect(),z=Math.min(Math.max((innerHeight-f.top)/f.height,0),1);{const g=document.getElementById('gigante');if(g)g.style.transform='translateY('+(1-z)*42+'%)'}};
 addEventListener('scroll',()=>requestAnimationFrame(mueve),{passive:true});mueve();
 
 document.querySelectorAll('[data-ram-gallery]').forEach((gallery)=>{
@@ -605,5 +601,8 @@ const loop=()=>{x+=(tx-x)*.16;y+=(ty-y)*.16;const r=Math.max(-10,Math.min(10,(tx
 document.querySelectorAll('.ix a').forEach(a=>{a.addEventListener('mouseenter',e=>{if(!activo){x=tx=e.clientX;y=ty=e.clientY}activo=a;tls.forEach(t=>t.classList.toggle('on',t.dataset.k===a.dataset.k));fl.className='ix-fl on '+a.dataset.g;fl.style.scale='1';if(!raf)raf=requestAnimationFrame(loop)});
 a.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY})});
 document.querySelector('.ix').addEventListener('mouseleave',()=>{activo=null;fl.classList.remove('on');fl.style.scale='.6';setTimeout(()=>{if(!activo){cancelAnimationFrame(raf);raf=0}},400)})})();</script>
+
+
+<script src="/js/pie.js" defer></script>
 </body>
 </html>

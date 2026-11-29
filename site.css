@@ -550,3 +550,6 @@ html.js .opi.r{transition-delay:calc(var(--i,0)*80ms)}
 .puerta .ir{margin-top:auto}
 html.js .puerta.emp:not(.tie){animation-delay:calc(var(--t0) + .52s)}
 @media(max-width:1100px){.hero.ha .puertas{grid-template-columns:1fr}}
+
+/* portada · contacto y pie en un solo verde (29/11/2026): el contacto acaba liso y el pie sigue igual */
+.contacto{background-image:var(--grano),radial-gradient(55% 60% at 100% 0%,color-mix(in srgb,var(--soft) 38%,transparent),transparent 72%),radial-gradient(45% 50% at 70% 0%,color-mix(in srgb,var(--c3) 22%,transparent),transparent 72%);background-blend-mode:overlay,normal,normal;background-size:220px,auto,auto}
