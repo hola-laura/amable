@@ -687,7 +687,7 @@ r.querySelectorAll('.srv-c').forEach(c=>{c.hidden=!(f==='todo'||c.classList.cont
 </form>
 </div></section>
 
-<footer class="pie26"><div class="ftm"><div class="ftm-brand"><p>Product design, custom software and automation for businesses and companies.</p></div><a class="pie-cta" href="/en/#contacto" data-contacto>Tell us about your case</a><nav class="ftm-links" aria-label="Footer"><a href="/en/what-we-solve">What we solve</a><a href="/en/projects">Projects</a><a href="/en/services">Services</a><a href="/en/privacy">Privacy</a></nav></div><a class="pie-marca" href="/en/" aria-label="amable, home"><span aria-hidden="true"><b>a</b><b>m</b><b>a</b><b>b</b><b>l</b><b>e</b><i></i></span></a><div class="ftm-bottom"><span>© 2026 amable</span></div></footer>
+<footer class="pie26"><div class="ftm"><div class="ftm-brand"><p>Product design, custom software and automation for businesses and companies.</p></div><nav class="ftm-links" aria-label="Footer"><a href="/en/what-we-solve">What we solve</a><a href="/en/projects">Projects</a><a href="/en/services">Services</a><a href="/en/privacy">Privacy</a></nav></div><a class="pie-marca" href="/en/" aria-label="amable, home"><span aria-hidden="true"><b>a</b><b>m</b><b>a</b><b>b</b><b>l</b><b>e</b><i></i></span></a><div class="ftm-bottom"><span>© 2026 amable</span></div></footer>
 
 <div class="barrido" id="barrido"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
@@ -1060,6 +1060,8 @@ setTimeout(()=>{l.classList.add('ya');arranca();try{sessionStorage.setItem('amab
 scroll();
 </script>
 <script>/* menu responsive */(()=>{document.querySelectorAll('a.lang').forEach((a)=>{const c=document.documentElement.lang==='en'?'en':'es';a.classList.add('seg');a.innerHTML=['es','en'].map((l)=>'<span class="lg-o'+(l===c?' on':'')+'" data-l="'+l+'">'+l.toUpperCase()+'</span>').join('')});document.querySelectorAll('nav.nav,nav.vnav').forEach((n)=>{const ul=n.querySelector('ul');if(!ul)return;n.classList.add('tiene-menu');const en=document.documentElement.lang==='en';const b=document.createElement('button');b.type='button';b.className='menu-b';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label',en?'Menu':'Menú');b.innerHTML='<i></i><i></i>';n.append(b);const cierra=()=>{n.classList.remove('abierto');b.setAttribute('aria-expanded','false')};b.addEventListener('click',(e)=>{e.stopPropagation();const o=n.classList.toggle('abierto');b.setAttribute('aria-expanded',String(o))});ul.addEventListener('click',(e)=>{if(e.target.closest('a'))cierra()});document.addEventListener('click',(e)=>{if(!n.contains(e.target))cierra()});document.addEventListener('keydown',(e)=>{if(e.key==='Escape')cierra()});addEventListener('resize',()=>{if(innerWidth>1024)cierra()})})})();</script><script src="/menu.js" defer></script>
+
+
 
 
 <script src="/js/pie.js" defer></script>

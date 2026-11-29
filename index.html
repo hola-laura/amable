@@ -114,6 +114,8 @@ catch(x){b.disabled=false;b.firstChild.textContent='Enviar';er.textContent='No s
 <script>(()=>{const fl=document.querySelector('.flx');if(!fl)return;const go=fl.querySelector('.fl-go'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let t=[];const run=()=>{t.forEach(clearTimeout);t=[];fl.classList.remove('p1','p2','p3');fl.classList.add('listo');if(rm){fl.classList.add('p1','p2','p3');return}t.push(setTimeout(()=>fl.classList.add('p1'),150),setTimeout(()=>fl.classList.add('p2'),1300),setTimeout(()=>{fl.classList.add('p3');go.textContent=go.dataset.again},2500))};go.addEventListener('click',run);if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){run();io.disconnect()}},{threshold:.4});io.observe(fl)}})();</script>
 
 
+
+
 <script src="/js/pie.js" defer></script>
 </body>
 </html>
