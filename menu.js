@@ -7,9 +7,10 @@
   // Marca la sección actual
   const ruta = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
   const esCaso = /\/(caso-|case-)/.test(ruta);
-  nav.querySelectorAll('ul a').forEach((a) => {
+  nav.querySelectorAll('ul > li > a').forEach((a) => {
     const h = new URL(a.href, location.href).pathname.replace(/\/$/, '') || '/';
-    if (h === ruta || (esCaso && /\/(proyectos|projects)$/.test(h))) a.setAttribute('aria-current', 'page');
+    const dentro = /\/(resolvemos|what-we-solve)$/.test(h) && ruta.startsWith(h + '/');
+    if (h === ruta || dentro || (esCaso && /\/(proyectos|projects)$/.test(h))) a.setAttribute('aria-current', 'page');
   });
 
   // Selector de idioma: el nombre accesible incluye el texto visible (ES EN)

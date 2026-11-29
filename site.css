@@ -542,3 +542,11 @@ html.js .opi.r{transition-delay:calc(var(--i,0)*80ms)}
 .quiere-l h3 .plazo{display:table;margin:8px 0 0;white-space:normal}
 }
 @media (prefers-reduced-motion:reduce){.js .flx.listo .fl-g>li,.js .flx.listo .fl-a li{opacity:1;transform:none}}
+
+/* portada · tres puertas por objetivo (29/11/2026) */
+.hero.ha .puertas{grid-template-columns:repeat(3,minmax(0,1fr))}
+.puerta.emp.tie{background:radial-gradient(60% 75% at 0% 100%,#8fc6ea,transparent 72%),radial-gradient(60% 85% at 100% 60%,rgba(54,116,176,.9),transparent 72%),linear-gradient(170deg,#24506f,#1d4b7a)}
+.tie .ir .fl{color:#1d4b7a}
+.puerta .ir{margin-top:auto}
+html.js .puerta.emp:not(.tie){animation-delay:calc(var(--t0) + .52s)}
+@media(max-width:1100px){.hero.ha .puertas{grid-template-columns:1fr}}

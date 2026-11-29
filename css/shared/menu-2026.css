@@ -1,0 +1,28 @@
+/* amable · menú 2026: «Qué resolvemos» con desplegable de tres puertas */
+html body nav.nav .msub,html body nav.vnav .msub{position:relative}
+html body nav.nav .msub>a::after,html body nav.vnav .msub>a::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.55;transition:transform .25s}
+html body nav.nav .msub:hover>a::after,html body nav.vnav .msub:hover>a::after,html body nav.nav .msub:focus-within>a::after,html body nav.vnav .msub:focus-within>a::after{transform:translateY(3px) rotate(225deg)}
+.msub-p{position:absolute;left:50%;top:calc(100% + 16px);z-index:5;width:min(440px,calc(100vw - 32px));display:grid;gap:2px;padding:10px;border-radius:24px;background:#fff;box-shadow:0 30px 60px -28px rgba(0,40,30,.45),0 0 0 1px rgba(17,17,17,.06);opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .22s,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .22s}
+.msub-p::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
+.msub:hover .msub-p,.msub:focus-within .msub-p{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+html body nav.nav ul .msub-d,html body nav.vnav ul .msub-d{display:grid!important;grid-template-columns:46px minmax(0,1fr);column-gap:14px;align-items:center;padding:10px!important;border-radius:16px!important;line-height:1.3!important;white-space:normal!important;transition:background .2s}
+html body nav.nav ul .msub-d:hover,html body nav.vnav ul .msub-d:hover,html body nav.nav ul .msub-d:focus-visible,html body nav.vnav ul .msub-d:focus-visible{background:#EEF3FB!important}
+.msub-d::before{content:"";grid-row:1/3;width:46px;height:46px;border-radius:13px}
+.msub-d.d1::before{background:radial-gradient(70% 90% at 100% 0%,#FCB0F8,transparent 70%),radial-gradient(70% 80% at 0% 90%,#A8C8F8,transparent 72%),#F6EEF8}
+.msub-d.d2::before{background:radial-gradient(60% 75% at 0% 100%,#8fc6ea,transparent 72%),linear-gradient(170deg,#24506f,#1d4b7a)}
+.msub-d.d3::before{background:radial-gradient(70% 90% at 90% 10%,rgba(168,200,248,.45),transparent 70%),linear-gradient(150deg,#0d5a42,#004833)}
+.msub-d b{font:400 19px/1.15 'Young Serif',Georgia,serif;letter-spacing:-.01em;color:#111}
+.msub-d span{font-size:14px;color:#4A5550}
+.msub-x{display:flex;gap:2px;margin:6px 0 0;padding:6px 2px 0;border-top:1px solid rgba(17,17,17,.1)}
+html body nav.nav ul .msub-x a,html body nav.vnav ul .msub-x a{font-size:14px!important;color:#4A5550!important;padding:8px 10px!important}
+html body nav.nav ul .msub-x a:hover,html body nav.vnav ul .msub-x a:hover{color:#111!important}
+@media (max-width:1024px){
+ html body nav.nav .msub>a::after,html body nav.vnav .msub>a::after{display:none}
+ .msub-p{position:static;width:auto;padding:0 0 6px 6px;border-radius:0;background:transparent;box-shadow:none;opacity:1;visibility:visible;transform:none;transition:none}
+ .msub-p::before{display:none}
+ html body nav.nav ul .msub-d,html body nav.vnav ul .msub-d{grid-template-columns:34px minmax(0,1fr);padding:8px 8px!important}
+ .msub-d::before{width:34px;height:34px;border-radius:10px}
+ .msub-d b{font-size:17px}
+ html body nav.nav ul .msub-x a,html body nav.vnav ul .msub-x a{font-size:15px!important;padding:10px!important}
+}
+@media (prefers-reduced-motion:reduce){.msub-p,html body nav .msub>a::after{transition:none}}
