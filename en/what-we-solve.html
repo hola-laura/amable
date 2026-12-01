@@ -463,157 +463,150 @@ a.rs-t:hover .mi{transform:translate(-50%,-54%) rotate(-1.2deg)}
 @media(prefers-reduced-motion:reduce){.tl>a,.tl-f i{transition:none}}
 </style>
 <style id="res-2026">
-/* qué resolvemos · marca del 30/11 (diciembre 2026) */
-.r26{--bosque:#004833;--hielo:#DFE9EC;--papel:#F4F0E7;--pizarra:#5F7384;--tinta:#13201b;--gris:#5b6a64;--acento:"DM Serif Display",Georgia,serif;--dmono:"DM Mono",ui-monospace,monospace}
-body:has(.r26){background:#fff}
-.r26.sv{padding-top:0}
-body>main.r26{padding-top:0}
-/* portada oscura */
-.r26 .sv-hero{margin:0;border-radius:0;padding:clamp(150px,16vw,210px) 0 clamp(56px,7vw,90px);background:#04140f;color:#fff;position:relative;overflow:hidden;isolation:isolate}
-.r26 .sv-hero::before{content:"";position:absolute;z-index:-1;inset:-30% -10% auto 30%;height:120%;background:radial-gradient(40% 55% at 60% 40%,rgba(159,214,190,.38),transparent 70%),radial-gradient(35% 45% at 85% 30%,rgba(168,190,214,.30),transparent 70%),linear-gradient(115deg,transparent 40%,rgba(223,233,236,.10) 50%,transparent 60%);filter:blur(8px)}
-.r26 .sv-hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,72,51,.35))}
-.r26 .h26{max-width:860px}
-.r26 .sv-hero .sv-eye{font:400 12px/1.3 var(--dmono);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62);margin:0 0 22px}
-.r26 .sv-hero h1.em-h1{font:600 clamp(46px,6.6vw,104px)/.98 "DM Sans",system-ui,sans-serif;letter-spacing:-.045em;margin:0;color:#fff;max-width:none}
-.r26 .sv-hero h1.em-h1 .ac{font-family:var(--acento);font-style:italic;font-weight:400;letter-spacing:-.02em;color:#cfe6dc}
-.r26 .sv-hero .sv-lead{color:rgba(255,255,255,.82);font-size:clamp(18px,1.6vw,21px);max-width:34em;margin:26px 0 10px}
-.r26 .lib-note{color:rgba(255,255,255,.55);font-size:14px;max-width:44em;margin:0}
-.r26 .lib-f{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:clamp(36px,4vw,52px) 0 0}
-.r26 .lib-f button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font:500 15px "DM Sans",system-ui,sans-serif;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
-.r26 .lib-f button b{font:400 11px var(--dmono);color:rgba(255,255,255,.6)}
-.r26 .lib-f button:hover{background:rgba(255,255,255,.12)}
-.r26 .lib-f button[aria-pressed="true"]{background:#fff;color:var(--bosque);border-color:#fff}
-.r26 .lib-f button[aria-pressed="true"] b{color:var(--pizarra)}
-.r26 .lib-f button:focus-visible{outline:2px solid var(--hielo);outline-offset:3px}
-/* rejilla */
-.r26 .lib{padding:clamp(56px,7vw,96px) 0 clamp(40px,5vw,72px);background:#fff}
-.r26 .lib-g{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:16px!important;list-style:none;margin:0;padding:0}
-.r26 .lib-g>li{grid-column:span 6;margin:0;min-width:0}
-.r26 .lib-g>li.w3{grid-column:span 3!important}
-.r26 .lib-g>li.w2{grid-column:span 2!important}
+/* qué resolvemos · índice editorial · marca del 30/11 (2/12/2026) */
+.r26{--bosque:#004833;--hielo:#DFE9EC;--papel:#F4F0E7;--pizarra:#5F7384;--tinta:#13201b;--gris:#5b6a64;--linea:rgba(19,32,27,.14);--acento:"DM Serif Display",Georgia,serif;--dmono:"DM Mono",ui-monospace,monospace;--dsans:"DM Sans",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+body>main.r26{padding-top:0;background:#fff}
+.r26 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(22px,6vw,80px)}
+.r26 .ac{font-family:var(--acento);font-style:italic;font-weight:400;letter-spacing:-.015em;color:var(--bosque)}
+.r26 .et{font:400 12px/1.3 var(--dmono);letter-spacing:.14em;text-transform:uppercase;color:var(--pizarra);margin:0}
+
+/* portada */
+.r26 .sv-hero{margin:0;border-radius:0;background:#fff;color:var(--tinta);padding:clamp(150px,15vw,200px) 0 0;overflow:visible}
+.r26 .sv-hero::before,.r26 .sv-hero::after{display:none}
+.r26 .hz{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,5vw,90px);align-items:end}
+.r26 .hz .hz-lead{margin-top:0}
+.r26 .sv-hero .lib-f{margin-top:clamp(48px,6vw,80px)}
+.r26 .sv-hero h1.em-h1{font:600 clamp(48px,6.4vw,100px)/.96 var(--dsans);letter-spacing:-.05em;margin:22px 0 0;color:var(--tinta);max-width:none}
+.r26 .sv-hero h1.em-h1 .ac{color:var(--bosque)}
+.r26 .hz-lead{font-size:clamp(18px,1.5vw,20px);line-height:1.5;color:#3c4a44;max-width:30em;margin:28px 0 0}
+.r26 .hz-note{font-size:14px;color:var(--gris);margin:12px 0 0;max-width:34em}
+/* índice = filtro */
+.r26 .lib-f{list-style:none;margin:0;padding:0;display:block;border-top:1px solid var(--tinta)}
+.r26 .lib-f li{margin:0;border-bottom:1px solid var(--linea)}
+.r26 .lib-f button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:56px minmax(0,1fr) auto 40px;align-items:center;gap:12px;padding:20px 4px;color:var(--tinta);transition:padding .35s var(--ease),color .25s}
+.r26 .lib-f button .n{font:400 12px var(--dmono);color:var(--pizarra);letter-spacing:.08em}
+.r26 .lib-f button .t{font:600 clamp(22px,2.2vw,32px)/1.1 var(--dsans);letter-spacing:-.025em}
+.r26 .lib-f button .m{font:400 12.5px var(--dmono);color:var(--gris);letter-spacing:.04em;text-align:right}
+.r26 .lib-f button .a{font-size:18px;color:var(--bosque);transition:transform .35s var(--ease)}
+.r26 .lib-f button:hover{padding-left:12px}
+.r26 .lib-f button:hover .a{transform:translateY(3px)}
+.r26 .lib-f button[aria-pressed="true"] .t{color:var(--bosque)}
+.r26 .lib-f button[aria-pressed="true"] .n::before{content:"● ";color:var(--bosque)}
+.r26 .lib-f li.todo button{grid-template-columns:56px minmax(0,1fr) auto;padding:14px 4px}
+.r26 .lib-f li.todo .t{font:400 14px var(--dsans);letter-spacing:0;color:var(--gris)}
+.r26 .lib-f li.todo button[aria-pressed="true"] .t{color:var(--tinta)}
+.r26 .lib-f button:focus-visible{outline:2px solid var(--bosque);outline-offset:2px}
+
+/* capítulos */
+.r26 .lib{padding:0 0 clamp(40px,5vw,80px);background:#fff}
+.r26 .lib .sv-in{max-width:none;padding:0}
+.r26 .lib-g{display:block!important;list-style:none;margin:0;padding:0}
+.r26 .lib-g>li{display:block;margin:0}
 .r26 .lib-g>li[hidden]{display:none!important}
-/* cabeceras de puerta */
-.r26 .gh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 28px;align-items:end;padding:clamp(40px,5vw,72px) 0 18px;border-bottom:1px solid rgba(19,32,27,.14);margin-bottom:8px!important;scroll-margin-top:100px}
-.r26 .lib-g>li.gh:first-child{padding-top:0}
-.r26 .gh-n{grid-row:1/3;font:400 12px var(--dmono);letter-spacing:.14em;color:var(--pizarra);margin:0;align-self:start;padding-top:12px}
-.r26 .gh h2{font:600 clamp(34px,4vw,58px)/1 "DM Sans",system-ui,sans-serif;letter-spacing:-.04em;margin:0;color:var(--tinta)}
-.r26 .gh h2 .ac{font-family:var(--acento);font-style:italic;font-weight:400;letter-spacing:-.015em;color:var(--bosque)}
-.r26 .gh-t{grid-column:2;margin:0;color:var(--gris);font-size:17px;max-width:38em}
-.r26 .gh-c{grid-row:1/3;grid-column:3;margin:0;font:400 12px var(--dmono);letter-spacing:.1em;text-transform:uppercase;color:var(--pizarra);white-space:nowrap}
-/* tarjetas */
-.r26 .tl:not(.gh)>a{display:flex;flex-direction:column;height:100%;text-decoration:none;color:var(--tinta);background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(19,32,27,.09);transition:box-shadow .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
-.r26 .tl:not(.gh)>a:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(19,32,27,.12),0 30px 60px -36px rgba(0,40,30,.45)}
-.r26 .tl:not(.gh)>a:focus-visible{outline:2px solid var(--bosque);outline-offset:3px}
-.r26 .tl-v{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;background:var(--hielo);border-radius:0;margin:0;padding:0}
-.r26 .w2 .tl-v{aspect-ratio:5/4}
-.r26 .c-tiempo .tl-v{background:var(--papel)}
-.r26 .c-marca .tl-v{background:var(--bosque)}
-.r26 .tl-v img{display:block}
-.r26 .tl-b{display:flex;flex-direction:column;gap:8px;padding:22px 24px 20px;flex:1}
-.r26 .tl-b>b{font:600 clamp(21px,1.7vw,25px)/1.15 "DM Sans",system-ui,sans-serif;letter-spacing:-.025em;color:var(--tinta)}
-.r26 .tl-d{color:var(--gris);font-size:16px;line-height:1.45}
-.r26 .tl-f{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:16px;border-top:1px solid rgba(19,32,27,.1)}
-.r26 .tl-f em{font:400 13px var(--dmono);letter-spacing:.04em;font-style:normal;color:var(--bosque)}
-.r26 .tl-f i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--bosque);color:#fff;font-style:normal;font-size:16px;transition:transform .3s}
-.r26 .tl:not(.gh)>a:hover .tl-f i{transform:translateX(3px)}
-/* etiqueta de cada maqueta */
-.r26 .m-tag{position:absolute;z-index:5;top:14px;left:14px;font:400 10.5px/1 var(--dmono);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.88);color:var(--gris);backdrop-filter:blur(8px)}
-.r26 .m-tag.r{background:var(--bosque);color:#fff}
-.r26 .c-marca .m-tag{background:rgba(255,255,255,.14);color:#fff}
-.r26 .c-marca .m-tag.r{background:#fff;color:var(--bosque)}
-/* maquetas */
-.r26 .tl-v>*:not(.m-tag){transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.r26 .tl:not(.gh)>a:hover .tl-v>*:not(.m-tag){transform:translateY(-6px)}
-.r26 .m-hoja{position:absolute;left:50%;top:15%;width:36%;margin-left:-18%;border-radius:4px;background:#fff;box-shadow:0 30px 60px -26px rgba(0,30,20,.5);rotate:-3deg}
-.r26 .m-busca{position:absolute;right:9%;top:34%;background:#fff;border-radius:999px;padding:10px 16px 10px 36px;font-size:14px;box-shadow:0 20px 40px -20px rgba(0,30,20,.4);rotate:2deg}
-.r26 .m-busca::before{content:"";position:absolute;left:14px;top:50%;width:10px;height:10px;margin-top:-7px;border:2px solid var(--pizarra);border-radius:50%}
-.r26 .m-kit{width:40%;margin-left:-20%;top:12%;rotate:2deg}
-.r26 .m-chat{position:absolute;inset:16% 11% auto;display:flex;flex-direction:column;gap:10px}
-.r26 .m-b{align-self:flex-start;max-width:86%;background:#fff;border-radius:16px 16px 16px 4px;padding:13px 15px;font-size:14.5px;line-height:1.4;box-shadow:0 18px 36px -22px rgba(0,30,20,.4)}
-.r26 .m-b u{color:var(--bosque);text-underline-offset:2px}
-.r26 .m-b.m-out{align-self:flex-end;background:var(--bosque);color:#fff;border-radius:16px 16px 4px 16px}
-.r26 .m-st{align-self:flex-start;display:flex;flex-direction:column;gap:2px;background:#fff;border-radius:12px;padding:10px 14px;font-size:13px;color:var(--gris);box-shadow:0 18px 36px -22px rgba(0,30,20,.4)}
-.r26 .m-st b{color:#c9962b;letter-spacing:3px;font-size:16px}
-.r26 .m-meta{align-self:flex-end;font:400 11px var(--dmono);letter-spacing:.06em;color:var(--pizarra)}
-.r26 .m-posts{position:absolute;left:50%;top:15%;width:84%;margin-left:-42%;height:66%}
-.r26 .m-posts img{position:absolute;top:0;width:40%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px;box-shadow:0 26px 50px -24px rgba(0,30,20,.5)}
-.r26 .m-posts img:nth-child(1){left:2%;rotate:-6deg;top:8%}
-.r26 .m-posts img:nth-child(2){left:30%;z-index:2}
-.r26 .m-posts img:nth-child(3){left:58%;rotate:6deg;top:8%}
-.r26 .m-prog{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:7px 8px 7px 16px;font-size:13px;color:var(--gris);white-space:nowrap;box-shadow:0 18px 36px -22px rgba(0,30,20,.4)}
-.r26 .tl:not(.gh)>a:hover .m-prog{transform:translateX(-50%) translateY(-6px)}
-.r26 .m-prog b{background:var(--bosque);color:#fff;border-radius:999px;padding:5px 11px;font-weight:500;font-size:12px}
-.r26 .m-web{position:absolute;left:9%;right:9%;top:16%;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -28px rgba(0,30,20,.5)}
-.r26 .m-bar{display:flex;gap:5px;align-items:center;height:22px;padding:0 10px;background:#eef1f3}
-.r26 .m-bar i{width:7px;height:7px;border-radius:50%;background:#cfd6da}
-.r26 .m-web img{width:100%;height:auto}
-.r26 .w2 .m-web{left:7%;right:-30%;top:20%}
-.r26 .m-notis{position:absolute;inset:18% 9% auto;display:flex;flex-direction:column;gap:10px}
-.r26 .m-n{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:11px 13px;font-size:13px;color:var(--gris);line-height:1.3;box-shadow:0 18px 36px -22px rgba(0,30,20,.4)}
-.r26 .m-n:nth-child(2){margin-left:7%}.r26 .m-n:nth-child(3){margin-left:14%}
-.r26 .m-n em{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--hielo);color:var(--bosque);font-style:normal;font-size:16px}
-.r26 .m-n b{display:block;color:var(--tinta);font-weight:600;font-size:14px}
-.r26 .m-seg,.r26 .m-fac{position:absolute;inset:20% 9% auto;display:flex;flex-direction:column;gap:10px}
-.r26 .m-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.35;box-shadow:0 18px 36px -22px rgba(0,30,20,.4)}
-.r26 .m-row b{flex:none;font-weight:500;font-size:12px;background:var(--hielo);color:var(--bosque);border-radius:999px;padding:5px 10px}
-.r26 .m-row b.g{background:var(--bosque);color:#fff}
-.r26 .m-seg .m-row:last-child{background:transparent;box-shadow:none;border:1px dashed rgba(19,32,27,.25);font-style:italic;color:var(--gris)}
-.r26 .m-on{outline:2px solid var(--bosque);outline-offset:-2px}
-.r26 .m-fac .m-row:first-child{justify-content:flex-start}
-.r26 .m-pdf{flex:none;font:500 10px var(--dmono);background:#8c3b2a;color:#fff;border-radius:5px;padding:7px 6px}
-.r26 .m-flecha{align-self:center;color:var(--pizarra);font-size:18px;line-height:1}
-.r26 .m-movil{position:absolute;left:50%;top:10%;width:38%;margin-left:-19%;border-radius:22px;overflow:hidden;border:6px solid #0d1512;background:#000;box-shadow:0 34px 60px -26px rgba(0,30,20,.55)}
-.r26 .m-movil img{width:100%;height:auto}
-.r26 .m-foto{position:absolute;left:8%;right:8%;top:16%;width:84%;height:auto;border-radius:6px;box-shadow:0 30px 60px -26px rgba(0,0,0,.6)}
-/* bloque «a medida» */
-.r26 .lib-m{grid-column:span 6!important;margin-top:clamp(40px,5vw,64px)!important}
-.r26 .lib-m a{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:clamp(28px,4vw,44px);border-radius:10px;background:var(--papel);color:var(--tinta);text-decoration:none}
-.r26 .lib-m b{display:block;font:600 clamp(24px,2.4vw,34px)/1.1 "DM Sans",system-ui,sans-serif;letter-spacing:-.03em}
-.r26 .lib-m a>span>span{display:block;color:var(--gris);margin-top:8px}
-.r26 .lib-m em{font-style:normal;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--bosque);color:#fff;font-weight:500}
+.r26 .cap{padding:clamp(72px,9vw,140px) 0 0;scroll-margin-top:60px}
+.r26 .cap-top{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:end}
+.r26 .cap h2{font:600 clamp(40px,5vw,76px)/.98 var(--dsans);letter-spacing:-.045em;margin:18px 0 0;color:var(--tinta)}
+.r26 .cap-t{color:#3c4a44;font-size:18px;line-height:1.5;margin:22px 0 0;max-width:26em}
+.r26 .cap-m{font:400 12.5px var(--dmono);letter-spacing:.06em;color:var(--gris);margin:22px 0 0}
+/* imagen del capítulo */
+.r26 .cap-fig{margin:0}
+.r26 .cap-img{position:relative;display:block;overflow:hidden;border-radius:6px;aspect-ratio:16/10}
+.r26 .cap-img img{display:block}
+.r26 .cap-fig figcaption{display:flex;justify-content:space-between;gap:20px;align-items:baseline;margin-top:14px;font-size:14px;color:var(--gris);line-height:1.45}
+.r26 .cap-fig figcaption b{color:var(--tinta);font-weight:600}
+.r26 .cap-fig figcaption a{flex:none;color:var(--bosque);text-underline-offset:4px;font-weight:500}
+/* 01: la web, en grande */
+.r26 .ci-web{background:var(--hielo)}
+.r26 .ci-web .nav{position:absolute;left:7%;right:7%;top:9%;bottom:-2px;border-radius:8px 8px 0 0;overflow:hidden;background:#fff;box-shadow:0 40px 80px -40px rgba(0,30,20,.55)}
+.r26 .ci-web .bar{display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;background:#eef1f3}
+.r26 .ci-web .bar i{width:9px;height:9px;border-radius:50%;background:#cfd6da}
+.r26 .ci-web .bar span{margin-left:12px;font:400 11px var(--dmono);color:#8a979c;background:#fff;border-radius:5px;padding:3px 10px}
+.r26 .ci-web .nav img{width:100%;height:auto}
+/* 02: dos móviles sobre papel */
+.r26 .ci-apps{background:var(--papel)}
+.r26 .ci-apps .tel{position:absolute;top:9%;width:31%;border-radius:26px;overflow:hidden;box-shadow:0 40px 70px -34px rgba(40,30,10,.55)}
+.r26 .ci-apps .tel img{width:100%;height:auto}
+.r26 .ci-apps .t1{left:16%;top:12%;width:30%;rotate:-3deg}
+.r26 .ci-apps .t2{right:16%;top:22%;width:30%;border:7px solid #0d1512;background:#000;rotate:3deg}
+/* 03: la foto manda */
+.r26 .ci-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.r26 .cap-img .ci-in{transition:transform 1.1s var(--ease)}
+.r26 .cap-fig:hover .ci-in{transform:scale(1.02)}
+
+/* filas de tareas */
+.r26 .rows{list-style:none;margin:clamp(48px,6vw,80px) 0 0;padding:0;border-top:1px solid var(--tinta);counter-reset:r}
+.r26 .rows li{border-bottom:1px solid var(--linea);margin:0}
+.r26 .rows a{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) 300px 150px 40px;align-items:center;gap:16px;padding:26px 4px;text-decoration:none;color:var(--tinta);transition:padding .4s var(--ease),background .3s}
+.r26 .rows .rn{font:400 12px var(--dmono);letter-spacing:.08em;color:var(--pizarra)}
+.r26 .rows .rt b{display:block;font:600 clamp(20px,1.8vw,26px)/1.15 var(--dsans);letter-spacing:-.025em;text-wrap:balance}
+.r26 .rows .rt span{display:block;color:var(--gris);font-size:16px;line-height:1.45;margin-top:6px;max-width:34em}
+.r26 .rows .rp{font:400 13px var(--dmono);letter-spacing:.04em;color:var(--bosque);text-align:right}
+.r26 .rows .ra{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--linea);color:var(--bosque);font-size:16px;transition:background .3s,color .3s,border-color .3s,transform .35s var(--ease)}
+.r26 .rows a:hover{padding-left:14px}
+.r26 .rows a:hover .ra{background:var(--bosque);border-color:var(--bosque);color:#fff;transform:translateX(3px)}
+.r26 .rows a:focus-visible{outline:2px solid var(--bosque);outline-offset:2px}
+/* vista previa al pasar el ratón */
+.r26 .rv{position:relative;height:0;align-self:center}
+.r26 .rv>span{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%) rotate(-2deg) scale(.96);opacity:0;pointer-events:none;transition:opacity .3s,transform .55s var(--ease);z-index:4}
+.r26 .rows a:hover .rv>span,.r26 .rows a:focus-visible .rv>span{opacity:1;transform:translateY(-50%) rotate(-2deg)}
+.r26 .pv{display:block;border-radius:6px;overflow:hidden;background:var(--hielo);box-shadow:0 30px 60px -28px rgba(0,30,20,.5)}
+.r26 .pv img{display:block;width:100%;height:auto}
+.r26 .pv-tag{display:block;margin-top:8px;font:400 10.5px var(--dmono);letter-spacing:.1em;text-transform:uppercase;color:var(--pizarra);text-align:left}
+.r26 .pv-d{padding:14px;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.35}
+.r26 .pv-d .b{align-self:flex-start;max-width:90%;background:#fff;border-radius:12px 12px 12px 3px;padding:9px 11px}
+.r26 .pv-d .b.o{align-self:flex-end;background:var(--bosque);color:#fff;border-radius:12px 12px 3px 12px}
+.r26 .pv-d .b u{color:var(--bosque)}
+.r26 .pv-d .s{align-self:flex-start;background:#fff;border-radius:10px;padding:7px 10px;color:var(--gris);font-size:12px}
+.r26 .pv-d .s b{color:#c9962b;letter-spacing:2px;margin-right:6px}
+.r26 .pv-d .r{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;border-radius:10px;padding:9px 11px}
+.r26 .pv-d .r em{font-style:normal;flex:none;font-size:11px;background:var(--bosque);color:#fff;border-radius:999px;padding:3px 8px}
+.r26 .pv.papel{background:var(--papel)}
+.r26 .pv.oscuro{background:#0d1512}
+.r26 .pv.alto{width:62%;margin:0 auto}
+/* a medida */
+.r26 .lib-m{margin-top:clamp(80px,10vw,140px)!important}
+.r26 .lib-m a{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:clamp(36px,5vw,64px) clamp(28px,4vw,56px);border-radius:6px;background:var(--papel);color:var(--tinta);text-decoration:none;box-shadow:none;transition:background .3s}
+.r26 .lib-m a:hover{background:#ece6d8;color:var(--tinta)}
+.r26 .lib-m b{display:block;font:600 clamp(28px,3.2vw,46px)/1.02 var(--dsans);letter-spacing:-.04em}
+.r26 .lib-m a>span>span{display:block;color:var(--gris);margin-top:10px;font-size:17px;opacity:1}
+.r26 .lib-m em{font-style:normal;display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;background:var(--bosque);color:#fff;font-weight:500}
 /* contacto */
 .r26 .ng-contact{margin:0;border-radius:0;background:#04140f}
-.r26 .ng-contact h2{font:600 clamp(44px,5.6vw,84px)/1 "DM Sans",system-ui,sans-serif;letter-spacing:-.045em}
-@media (max-width:900px){
- .r26 .lib-g>li.w2,.r26 .lib-g>li.w3{grid-column:span 3!important}
- .r26 .w2 .tl-v{aspect-ratio:16/10}
- .r26 .w2 .m-web{left:9%;right:9%;top:16%}
+.r26 .ng-contact h2{font:600 clamp(44px,5.6vw,84px)/1 var(--dsans);letter-spacing:-.045em}
+
+@media (max-width:1080px){
+ .r26 .rows a{grid-template-columns:44px minmax(0,1fr) 130px 40px}
+ .r26 .rv{display:none}
+}
+@media (max-width:860px){
+ .r26 .hz,.r26 .cap-top{grid-template-columns:1fr}
+ .r26 .hz{gap:44px}
+ .r26 .cap-fig{order:2}
+ .r26 .cap-img{aspect-ratio:4/3}
+ .r26 .ci-apps .tel{width:38%}.r26 .ci-apps .t1{left:9%}.r26 .ci-apps .t2{right:9%}
+ .r26 .cap-fig figcaption{flex-direction:column;gap:6px}
 }
 @media (max-width:620px){
- .r26 .lib-g>li.w2,.r26 .lib-g>li.w3{grid-column:span 6!important}
- .r26 .gh{grid-template-columns:1fr;gap:8px}
- .r26 .gh-n,.r26 .gh-c,.r26 .gh-t{grid-row:auto;grid-column:auto;padding:0}
- .r26 .m-b,.r26 .m-row,.r26 .m-n{font-size:12.5px}
- .r26 .m-chat,.r26 .m-notis,.r26 .m-seg,.r26 .m-fac{inset:17% 7% auto}
- .r26 .tl-b{padding:18px 18px 16px}
+ .r26 .rows a{grid-template-columns:minmax(0,1fr) 40px;gap:6px 14px;padding:22px 0}
+ .r26 .rows .rn{display:none}
+ .r26 .rows .rp{grid-column:1;grid-row:2;text-align:left}
+ .r26 .rows .ra{grid-column:2;grid-row:1/3}
+ .r26 .rows a:hover{padding-left:0}
+ .r26 .lib-f button{grid-template-columns:34px minmax(0,1fr) 24px;padding:18px 0}
+ .r26 .lib-f button .m{grid-column:2;grid-row:2;text-align:left;margin-top:4px}
+ .r26 .lib-f button .a{grid-column:3;grid-row:1/3}
+ .r26 .lib-f li.todo button{grid-template-columns:34px 1fr}
+ .r26 .ci-web .nav{left:5%;right:5%;top:8%}
 }
-@media (prefers-reduced-motion:reduce){.r26 .tl-v>*,.r26 .tl>a{transition:none!important}}
-/* neutralizar el estilo anterior de tarjetas */
-.r26 .lib .sv-in{max-width:1240px;margin:0 auto;padding:0 clamp(22px,6vw,80px)}
-.r26 .tl{display:block}
-.r26 .tl:not(.gh)>a{min-height:0;padding:0;border-radius:10px;isolation:auto}
-.r26 .tl.d-encontrar>a,.r26 .tl.d-tiempo>a,.r26 .tl.d-marca>a,.r26 .tl:not(.gh)>a{background:#fff;color:var(--tinta)}
-.r26 .tl-v{flex:none;min-height:0}
-.r26 .tl-b>b{text-wrap:balance}
-.r26 .tl-d{opacity:1;max-width:30em}
-.r26 .tl-f em{font-weight:400}
-.r26 .tl-f i,.r26 .d-marca .tl-f i{background:var(--bosque);color:#fff}
-.r26 .tl>a:hover .tl-f i{transform:translateX(3px)}
-.r26 .lib-m a{box-shadow:none;border-radius:10px}
-.r26 .lib-m a:hover{background:#ebe5d8;color:var(--tinta)}
-.r26 .lib-m span{opacity:1}
-.r26 .m-posts img{width:31%}
-.r26 .m-posts img:nth-child(1){left:3%}.r26 .m-posts img:nth-child(2){left:34.5%;top:-2%}.r26 .m-posts img:nth-child(3){left:66%}
-.r26 .m-movil{width:34%;margin-left:-17%;top:12%}
-.r26 .tl.gh{display:grid}@media (max-width:620px){.r26 .tl.gh{display:block}.r26 .gh>*+*{margin-top:8px}}
+@media (prefers-reduced-motion:reduce){.r26 *{transition:none!important}}
 </style>
 <link rel="stylesheet" href="/css/shared/pie-2026.css"></head>
 <body>
 <link rel="stylesheet" href="/css/shared/menu-2026.css"><nav class="vnav std" aria-label="Main"><a class="vlogo" href="/en/" aria-label="amable home">amable<i class="vpt"></i></a><ul><li class="msub"><a href="/en/what-we-solve">What we solve</a><div class="msub-p"><a class="msub-d d1" href="/en/what-we-solve#found"><b>I want to be found</b><span>Website, Google, social media and reviews</span></a><a class="msub-d d2" href="/en/what-we-solve#time"><b>I want to waste less time</b><span>Bookings, automation, apps and software</span></a><a class="msub-d d3" href="/en/what-we-solve#brand"><b>I want a brand that measures up</b><span>Brand, logo and a new website</span></a><p class="msub-x"><a href="/en/custom-software">Custom apps</a><a href="/en/services">All services</a></p></div></li><li><a href="/en/projects">Projects</a></li><li><a href="/en/services">Services</a></li></ul><a class="lang" href="/resolvemos" hreflang="es" lang="es" aria-label="Versión en español">ES</a><a class="vbtn" href="https://calendar.app.google/tx5x6KwxiNUhJSyn9" target="_blank" rel="noopener">Book 15 min</a></nav>
 <main class="sv ng em rs rs-lib r26">
-<section class="sv-hero"><div class="sv-in"><div class="h26"><p class="sv-eye">amable · what we solve</p><h1 class="em-h1">What do you want to solve?</h1><p class="sv-lead">Twelve tasks we leave up and running in your business, each with its price. Pick by what you want to achieve.</p><p class="lib-note">Prices are “from”, excluding VAT and agreed before we start. Anything not listed here, we build to measure.</p></div>
-<ul class="lib-f" aria-label="Filter by goal"><li><button type="button" data-d="all" aria-pressed="true">All<b>12</b></button></li><li><button type="button" data-d="encontrar" data-h="found" aria-pressed="false">Get found<b>4</b></button></li><li><button type="button" data-d="tiempo" data-h="time" aria-pressed="false">Waste less time<b>5</b></button></li><li><button type="button" data-d="marca" data-h="brand" aria-pressed="false">A brand that measures up<b>3</b></button></li></ul></div></section>
-<section class="lib" id="tareas"><div class="sv-in"><ul class="lib-g"><li class="tl sv-f gh gh-encontrar" data-d="encontrar" id="found"><p class="gh-n">01</p><h2>Get <span class="ac">found.</span></h2><p class="gh-t">Website, Google, social media and reviews: so people looking for you find you and choose you.</p><p class="gh-c">4 tasks</p></li><li class="tl sv-f c-encontrar w3 k1" data-d="encontrar"><a href="/en/google-business-profile-management"><span class="tl-v" aria-hidden="true"><span class="m-tag r">Real case · Ram² Immobilien</span><img class="m-hoja" src="/img/ram2-seo/resumen.webp" alt="" loading="lazy" width="1100" height="1555"><span class="m-busca">Immobilienmakler Mödling</span></span><span class="tl-b"><b>Show up on Google when people search nearby</b><span class="tl-d">Your profile and your website, ready for local searches.</span><span class="tl-f"><em>from €150</em><i aria-hidden="true">→</i></span></span></a></li><li class="tl sv-f c-encontrar w3 k2" data-d="encontrar"><a href="/en/business-automation"><span class="tl-v" aria-hidden="true"><span class="m-tag">Example</span><span class="m-chat"><span class="m-b">How was your visit? A quick review on Google helps us a lot: <u>leave a review</u></span><span class="m-st"><b>★★★★★</b>New Google review</span></span></span><span class="tl-b"><b>Get reviews after every visit</b><span class="tl-d">The message asking for a review goes out on its own.</span><span class="tl-f"><em>from €350</em><i aria-hidden="true">→</i></span></span></a></li><li class="tl sv-f c-encontrar w3 k3" data-d="encontrar"><a href="/en/social-media-management"><span class="tl-v" aria-hidden="true"><span class="m-tag">Example · social templates</span><span class="m-posts"><img src="/img/portada/redes-post-2.webp" alt="" loading="lazy"><img src="/img/portada/redes-post-1.webp" alt="" loading="lazy"><img src="/img/portada/redes-post-3.webp" alt="" loading="lazy"></span><span class="m-prog">Mon · Wed · Fri <b>Scheduled</b></span></span><span class="tl-b"><b>Post every week without thinking about it</b><span class="tl-d">Eight posts a month, in your brand and scheduled.</span><span class="tl-f"><em>from €350/month</em><i aria-hidden="true">→</i></span></span></a></li><li class="tl sv-f c-encontrar w3 k4" data-d="encontrar"><a href="/en/what-we-solve/answer-enquiries"><span class="tl-v" aria-hidden="true"><span class="m-tag">Example</span><span class="m-chat"><span class="m-b m-in">Do you have a slot this week for a check-up?</span><span class="m-b m-out">Hi! Yes: Thursday at 12:30 or Friday at 10:00. Which suits you best?</span><span class="m-meta">Answered in 2 min</span></span></span><span class="tl-b"><b>Answer website enquiries in minutes</b><span class="tl-d">Every enquiry is saved, flagged to you and acknowledged.</span><span class="tl-f"><em>from €350</em><i aria-hidden="true">→</i></span></span></a></li><li class="tl sv-f gh gh-tiempo" data-d="tiempo" id="time"><p class="gh-n">02</p><h2>Waste less <span class="ac">time.</span></h2><p class="gh-t">Bookings, automations and custom apps: so repetitive work runs on its own.</p><p class="gh-c">5 tasks</p></li><li class="tl sv-f c-tiempo w2 k5" data-d="tiempo"><a href="/en/what-we-solve/take-bookings"><span class="tl-v" aria-hidden="true"><span class="m-tag r">Real case · mountain guide website</span><span class="m-web"><span class="m-bar"><i></i><i></i><i></i></span><img src="/img/portada/montana-salidas.webp" alt="" loading="lazy" width="1200" height="712"></span></span><span class="tl-b"><b>Take bookings at any hour</b><span class="tl-d">Customers book themselves and it lands in your calendar.</span><span class="tl-f"><em>from €600</em><i aria-hidden="true">→</i></span></span></a></li><li class="tl sv-f c-tiempo w2 k6" data-d="tiempo"><a href="/en/online-booking"><span class="tl-v" aria-hidden="true"><span class="m-tag">Example</span><span class="m-notis"><span class="m-n"><em>✓</em><span><b>Appointment confirmed</b>Thursday, 12:30 · Check-up</span></span><span class="m-n"><em>⏰</em><span><b>See you tomorrow</b>Thursday, 12:30 · Still on?</span></span><span class="m-n"><em>↺</em><span><b>Appointment moved</b>Friday, 10:00</span></span></span></span><span class="tl-b"><b>Remind people so nobody misses an appointment</b><span class="tl-d">Confirmation on booking and a reminder the day before.</span><span class="tl-f"><em>from €600</em><i aria-hidden="true">→</i></span></span></a></li><li class="tl sv-f c-tiempo w2 k7" data-d="tiempo"><a href="/en/business-automation"><span class="tl-v" aria-hidden="true"><span class="m-tag">Example</span><span class="m-seg"><span class="m-row"><span>Quote 0412 · Bathroom refit</span><b class="g">Sent</b></span><span class="m-row m-on"><span>No reply in 5 days</span><b>Follow-up sent</b></span><span class="m-row"><span>“Did you get a chance to look? Happy to adjust it.”</span></span></span></span><span class="tl-b"><b>Chase the quotes that got no reply</b><span class="tl-d">A timely nudge for every quote you send.</span><span class="tl-f"><em>from €350</em><i aria-hidden="true">→</i></span></span></a></li><li class="tl sv-f c-tiempo w3 k8" data-d="tiempo"><a href="/en/custom-software"><span class="tl-v" aria-hidden="true"><span class="m-tag r">Real case · voice quotes</span><span class="m-movil"><img src="/img/portada/presupuestos-movil.webp" alt="" loading="lazy" width="780" height="988"></span></span><span class="tl-b"><b>Write quotes in minutes</b><span class="tl-d">A custom tool for quoting from your phone.</span><span class="tl-f"><em>from €3,000</em><i aria-hidden="true">→</i></span></span></a></li><li class="tl sv-f c-tiempo w3 k9" data-d="tiempo"><a href="/en/what-we-solve/log-invoices"><span class="tl-v" aria-hidden="true"><span class="m-tag">Example</span><span class="m-fac"><span class="m-row"><span class="m-pdf">PDF</span><span>Invoice_0423.pdf</span></span><span class="m-flecha">↓</span><span class="m-row"><span>Supplier · €1,240.00</span><b class="g">Logged</b></span></span></span><span class="tl-b"><b>Log invoices automatically</b><span class="tl-d">AI reads each invoice and passes it to your accounts.</span><span class="tl-f"><em>from €3,000</em><i aria-hidden="true">→</i></span></span></a></li><li class="tl sv-f gh gh-marca" data-d="marca" id="brand"><p class="gh-n">03</p><h2>A brand that <span class="ac">measures up.</span></h2><p class="gh-t">Logo, colours and a website people recognise everywhere.</p><p class="gh-c">3 tasks</p></li><li class="tl sv-f c-marca w2 k10" data-d="marca"><a href="/en/kit/"><span class="tl-v" aria-hidden="true"><span class="m-tag">Example · from the kit</span><img class="m-hoja m-kit" src="/img/portada/kit-hoja.webp" alt="" loading="lazy" width="700" height="992"></span><span class="tl-b"><b>Launch a brand and a website in a day</b><span class="tl-d">The kit for doing it yourself, step by step, with AI.</span><span class="tl-f"><em>from €200</em><i aria-hidden="true">→</i></span></span></a></li><li class="tl sv-f c-marca w2 k11" data-d="marca"><a href="/en/logo-design"><span class="tl-v" aria-hidden="true"><span class="m-tag r">Real case · Vereda</span><img class="m-foto" src="/img/vereda/identidad.webp" alt="" loading="lazy" width="1800" height="1200"></span><span class="tl-b"><b>Refresh your brand without losing people who know you</b><span class="tl-d">A new identity that’s still recognisable.</span><span class="tl-f"><em>from €600</em><i aria-hidden="true">→</i></span></span></a></li><li class="tl sv-f c-marca w2 k12" data-d="marca"><a href="/en/web-design"><span class="tl-v" aria-hidden="true"><span class="m-tag r">Real case · mountain guide website</span><span class="m-web"><span class="m-bar"><i></i><i></i><i></i></span><img src="/img/portada/montana-panel.webp" alt="" loading="lazy" width="1300" height="642"></span></span><span class="tl-b"><b>Update your website without calling anyone</b><span class="tl-d">An editor so you can change what changes often.</span><span class="tl-f"><em>from €300</em><i aria-hidden="true">→</i></span></span></a></li><li class="lib-m sv-f"><a href="#contacto"><span><b>Can’t see yours? We build it to measure.</b><span>Tell us your case and we give you a fixed price before we start.</span></span><em>Tell us about your case</em></a></li></ul></div></section>
+<section class="sv-hero"><div class="wrap"><div class="hz"><div><p class="et sv-eye">amable · what we solve</p><h1 class="em-h1">What do you want to solve?</h1></div><div><p class="hz-lead">Twelve tasks we leave up and running in your business, each with its price. Start with what you want to achieve.</p><p class="hz-note">Prices are “from”, excluding VAT and agreed before we start. Anything not listed here, we build to measure.</p></div></div>
+<ul class="lib-f" aria-label="Filter by goal"><li class="todo"><button type="button" data-d="all" aria-pressed="true"><span class="n">00</span><span class="t">See all twelve tasks</span></button></li><li><button type="button" data-d="encontrar" data-h="found" aria-pressed="false"><span class="n">01</span><span class="t">Get found</span><span class="m">4 tasks · from €150</span><span class="a" aria-hidden="true">↓</span></button></li><li><button type="button" data-d="tiempo" data-h="time" aria-pressed="false"><span class="n">02</span><span class="t">Waste less time</span><span class="m">5 tasks · from €350</span><span class="a" aria-hidden="true">↓</span></button></li><li><button type="button" data-d="marca" data-h="brand" aria-pressed="false"><span class="n">03</span><span class="t">A brand that measures up</span><span class="m">3 tasks · from €200</span><span class="a" aria-hidden="true">↓</span></button></li></ul></div></section>
+<section class="lib" id="tareas"><div class="sv-in"><ul class="lib-g"><li class="tl sv-f cap" data-d="encontrar" id="found"><div class="wrap"><div class="cap-top"><div><p class="et">01 · Get found</p><h2>Get <span class="ac">found.</span></h2><p class="cap-t">Website, Google, social media and reviews: so people looking for you find you and choose you.</p><p class="cap-m">4 tasks</p></div><figure class="cap-fig"><span class="cap-img ci-web"><span class="ci-in nav" style="display:block"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><span>mountain & climbing guide</span></span><img src="/img/portada/montana-web.webp" alt="Home page of a mountain and climbing guide website built by amable" width="1400" height="795" loading="lazy"></span></span><figcaption><span><b>Real case</b> · Website for a mountain and climbing guide: trips, bookings and a panel to update it without calling anyone.</span><a href="/en/case-mountain-guide-website">See the case →</a></figcaption></figure></div><ol class="rows"><li><a href="/en/google-business-profile-management"><span class="rn">01</span><span class="rt"><b>Show up on Google when people search nearby</b><span>Your profile and your website, ready for local searches.</span></span><span class="rv" aria-hidden="true"><span><span class="pv"><img src="/img/portada/ram2-resumen-arriba.webp" alt="" loading="lazy" width="980" height="600"></span><span class="pv-tag">Real case · Ram²</span></span></span><span class="rp">from €150</span><span class="ra" aria-hidden="true">→</span></a></li><li><a href="/en/business-automation"><span class="rn">02</span><span class="rt"><b>Get reviews after every visit</b><span>The message asking for a review goes out on its own.</span></span><span class="rv" aria-hidden="true"><span><span class="pv pv-d"><span class="b">How was your visit? A quick Google review helps us a lot: <u>leave a review</u></span><span class="s"><b>★★★★★</b>New review</span></span><span class="pv-tag">Example</span></span></span><span class="rp">from €350</span><span class="ra" aria-hidden="true">→</span></a></li><li><a href="/en/social-media-management"><span class="rn">03</span><span class="rt"><b>Post every week without thinking about it</b><span>Eight posts a month, in your brand and scheduled.</span></span><span class="rv" aria-hidden="true"><span><span class="pv alto"><img src="/img/portada/redes-post-1.webp" alt="" loading="lazy" width="576" height="720"></span><span class="pv-tag">Example · social template</span></span></span><span class="rp">from €350/month</span><span class="ra" aria-hidden="true">→</span></a></li><li><a href="/en/what-we-solve/answer-enquiries"><span class="rn">04</span><span class="rt"><b>Answer website enquiries in minutes</b><span>Every enquiry is saved, flagged to you and acknowledged.</span></span><span class="rv" aria-hidden="true"><span><span class="pv pv-d"><span class="b">Do you have a slot this week?</span><span class="b o">Yes: Thursday at 12:30 or Friday at 10:00.</span></span><span class="pv-tag">Example</span></span></span><span class="rp">from €350</span><span class="ra" aria-hidden="true">→</span></a></li></ol></div></li><li class="tl sv-f cap" data-d="tiempo" id="time"><div class="wrap"><div class="cap-top"><div><p class="et">02 · Waste less time</p><h2>Waste less <span class="ac">time.</span></h2><p class="cap-t">Bookings, automations and custom apps: so repetitive work runs on its own.</p><p class="cap-m">5 tasks</p></div><figure class="cap-fig"><span class="cap-img ci-apps"><span class="tel t1"><img src="/img/portada/sua-inicio.webp" alt="sua app: home screen with the day’s classes" width="420" height="939" loading="lazy"></span><span class="tel t2"><img src="/img/portada/presupuestos-movil.webp" alt="Voice quotes app: list of quotes and their status" width="780" height="988" loading="lazy"></span></span><figcaption><span><b>Voice quotes</b> for an installer (real case) and <b>sua</b>, a pilates class app (an amable project).</span><a href="/en/custom-software">See custom apps →</a></figcaption></figure></div><ol class="rows"><li><a href="/en/what-we-solve/take-bookings"><span class="rn">05</span><span class="rt"><b>Take bookings at any hour</b><span>Customers book themselves and it lands in your calendar.</span></span><span class="rv" aria-hidden="true"><span><span class="pv papel"><img src="/img/portada/montana-salidas.webp" alt="" loading="lazy" width="1200" height="712"></span><span class="pv-tag">Real case · mountain guide</span></span></span><span class="rp">from €600</span><span class="ra" aria-hidden="true">→</span></a></li><li><a href="/en/online-booking"><span class="rn">06</span><span class="rt"><b>Remind people so nobody misses an appointment</b><span>Confirmation on booking and a reminder the day before.</span></span><span class="rv" aria-hidden="true"><span><span class="pv pv-d papel"><span class="r">Appointment confirmed · Thu 12:30<em>✓</em></span><span class="r">Reminder · the day before<em>Sent</em></span></span><span class="pv-tag">Example</span></span></span><span class="rp">from €600</span><span class="ra" aria-hidden="true">→</span></a></li><li><a href="/en/business-automation"><span class="rn">07</span><span class="rt"><b>Chase the quotes that got no reply</b><span>A timely nudge for every quote you send.</span></span><span class="rv" aria-hidden="true"><span><span class="pv pv-d papel"><span class="r">Quote 0412 · 5 days, no reply<em>Nudge</em></span><span class="b">Did you get a chance to look? Happy to adjust it.</span></span><span class="pv-tag">Example</span></span></span><span class="rp">from €350</span><span class="ra" aria-hidden="true">→</span></a></li><li><a href="/en/custom-software"><span class="rn">08</span><span class="rt"><b>Write quotes in minutes</b><span>A custom tool for quoting from your phone.</span></span><span class="rv" aria-hidden="true"><span><span class="pv oscuro alto"><img src="/img/portada/presupuestos-movil.webp" alt="" loading="lazy" width="780" height="988"></span><span class="pv-tag">Real case · voice quotes</span></span></span><span class="rp">from €3,000</span><span class="ra" aria-hidden="true">→</span></a></li><li><a href="/en/what-we-solve/log-invoices"><span class="rn">09</span><span class="rt"><b>Log invoices automatically</b><span>AI reads each invoice and passes it to your accounts.</span></span><span class="rv" aria-hidden="true"><span><span class="pv pv-d papel"><span class="r">Invoice_0423.pdf<em>PDF</em></span><span class="r">Supplier · €1,240.00<em>Logged</em></span></span><span class="pv-tag">Example</span></span></span><span class="rp">from €3,000</span><span class="ra" aria-hidden="true">→</span></a></li></ol></div></li><li class="tl sv-f cap" data-d="marca" id="brand"><div class="wrap"><div class="cap-top"><div><p class="et">03 · A brand that measures up</p><h2>A brand that <span class="ac">measures up.</span></h2><p class="cap-t">Logo, colours and a website people recognise everywhere.</p><p class="cap-m">3 tasks</p></div><figure class="cap-fig"><span class="cap-img ci-foto"><img class="ci-in" src="/img/vereda/botellas.webp" alt="Three bottles of Vereda olive oil with their labels" width="1800" height="1200" loading="lazy"></span><figcaption><span><b>An amable project</b> · Vereda, an olive oil brand: logo, labels and hand-drawn illustrations.</span><a href="/en/case-olive-oil-brand">See the case →</a></figcaption></figure></div><ol class="rows"><li><a href="/en/kit/"><span class="rn">10</span><span class="rt"><b>Launch a brand and a website in a day</b><span>The kit for doing it yourself, step by step, with AI.</span></span><span class="rv" aria-hidden="true"><span><span class="pv alto"><img src="/img/portada/kit-hoja.webp" alt="" loading="lazy" width="700" height="992"></span><span class="pv-tag">Example · kit sheet</span></span></span><span class="rp">from €200</span><span class="ra" aria-hidden="true">→</span></a></li><li><a href="/en/logo-design"><span class="rn">11</span><span class="rt"><b>Refresh your brand without losing people who know you</b><span>A new identity that’s still recognisable.</span></span><span class="rv" aria-hidden="true"><span><span class="pv"><img src="/img/vereda/identidad.webp" alt="" loading="lazy" width="1800" height="1200"></span><span class="pv-tag">Real case · Vereda</span></span></span><span class="rp">from €600</span><span class="ra" aria-hidden="true">→</span></a></li><li><a href="/en/web-design"><span class="rn">12</span><span class="rt"><b>Update your website without calling anyone</b><span>An editor so you can change what changes often.</span></span><span class="rv" aria-hidden="true"><span><span class="pv"><img src="/img/portada/montana-panel.webp" alt="" loading="lazy" width="1300" height="642"></span><span class="pv-tag">Real case · mountain guide</span></span></span><span class="rp">from €300</span><span class="ra" aria-hidden="true">→</span></a></li></ol></div></li><li class="lib-m sv-f"><div class="wrap"><a href="#contacto"><span><b>Can’t see yours? We build it to measure.</b><span>Tell us your case and we give you a fixed price before we start.</span></span><em>Tell us about your case</em></a></div></li></ul></div></section>
 <section class="ng-contact" id="contacto"><div class="sv-in ng-cg"><div><p class="sv-num">01</p><h2>Shall we talk about your case?</h2><p class="ng-cp">Tell us what’s costing you time or customers. In 15 minutes we’ll tell you how we’d do it, with a clear price. Free, no commitment.</p><div class="sv-btns ng-cb"><a class="sv-btn ng-w1" href="https://calendar.app.google/tx5x6KwxiNUhJSyn9" target="_blank" rel="noopener">Book 15 min</a><a class="sv-btn ng-w2" href="https://wa.me/447469892325?text=Hi%2C%20I%27d%20like%20to%20tell%20you%20about%20my%20project" target="_blank" rel="noopener">WhatsApp</a></div></div>
 <form id="f" class="ng-form" novalidate><input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
 <fieldset><legend>What are you looking for?</legend><div class="ng-vias"><label><input type="radio" name="busca" value="Web, marca o reservas" checked><span>Website, brand or bookings</span></label><label><input type="radio" name="busca" value="Automatizar o software a medida"><span>Automation or software</span></label><label><input type="radio" name="busca" value="Aún no lo sé"><span>Not sure yet</span></label></div></fieldset>
