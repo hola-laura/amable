@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Client portal for mortgage brokers | Amable</title><meta name="description" content="Portals for independent mortgage brokers: your clients upload their documents and see where their mortgage is, and you have every case in one panel."><link rel="canonical" href="https://amableagencia.com/en/mortgage-brokers"><link rel="alternate" hreflang="es" href="https://amableagencia.com/brokers-hipotecarios"><link rel="alternate" hreflang="en" href="https://amableagencia.com/en/mortgage-brokers"><link rel="alternate" hreflang="x-default" href="https://amableagencia.com/brokers-hipotecarios"><meta name="theme-color" content="#004833"><meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta property="og:site_name" content="Amable"><meta property="og:title" content="Client portal for mortgage brokers | Amable"><meta property="og:description" content="Your clients upload their documents and see where their mortgage is. You have every case in one panel."><meta property="og:url" content="https://amableagencia.com/en/mortgage-brokers"><meta property="og:image" content="https://amableagencia.com/img/demo-brokers/en-panel-expedientes.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Serif+Display:ital@0;1&family=Young+Serif&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Client portal for mortgage brokers","serviceType":"Custom software for mortgage brokers","description":"Portals for independent mortgage brokers: the client uploads their documents and sees where their mortgage is, and the broker has every case in one panel.","url":"https://amableagencia.com/en/mortgage-brokers","inLanguage":"en","provider":{"@id":"https://amableagencia.com/#negocio","name":"Amable","url":"https://amableagencia.com/"},"areaServed":{"@type":"Country","name":"Spain"},"audience":{"@type":"BusinessAudience","name":"Independent mortgage brokers"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Amable","item":"https://amableagencia.com/en/"},{"@type":"ListItem","position":2,"name":"Mortgage brokers","item":"https://amableagencia.com/en/mortgage-brokers"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long does it take?","acceptedAnswer":{"@type":"Answer","text":"About 3 weeks from our first conversation to your clients using it."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"It depends on what you need: just the portal, the portal with your website, or everything with your brand. We give you a fixed price, excluding VAT, after a free first 15-minute conversation."}},{"@type":"Question","name":"Do my clients need to install anything?","acceptedAnswer":{"@type":"Answer","text":"No. The portal opens in the browser on their phone or computer, with their own login."}},{"@type":"Question","name":"Do I have to stop using my tools?","acceptedAnswer":{"@type":"Answer","text":"No. If you already use a CRM or a spreadsheet, we look at the start at whether it’s worth connecting it, and how."}},{"@type":"Question","name":"What if I already have a website?","acceptedAnswer":{"@type":"Answer","text":"That’s fine. The portal can have its own address, for example clients.yourbrand.es, and we link to it from your website."}},{"@type":"Question","name":"Does it carry my brand?","acceptedAnswer":{"@type":"Answer","text":"Yes. Your clients see your logo and your colours, not ours."}},{"@type":"Question","name":"Where are the documents stored?","acceptedAnswer":{"@type":"Answer","text":"On servers inside the European Union, encrypted, with access only for you and for each client to their own files. We sign the data processing agreement that the GDPR requires."}}]}]}</script>
+<link rel="stylesheet" href="/css/shared/language-switch.css">
+<link rel="stylesheet" href="/css/shared/responsive-navigation.css">
+<script src="/analytics-consent.js?v=3" defer></script>
+<link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/css/shared/pie-2026.css">
+<style id="brokers-2026">
+:root{
+  /* Marca del 30/11 (Bosque, Hielo, Papel, Pizarra). Historia: promesa con pantallas reales → el problema (hoy / con tu portal) → la cuenta con sus números → cómo funciona → la demo → qué incluye y 3 semanas → antes de amable → seguridad → preguntas → escríbenos. */
+  --bosque:#004833;--noche:#04140f;--hielo:#DFE9EC;--papel:#F4F0E7;--pizarra:#5F7384;
+  --menta:#7fd1b0;--azul:#8fb3d6;--tinta:#13201b;--gris:#56655f;--rojo:#a3402c;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"DM Serif Display",Georgia,serif;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.et{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.in{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2{font-weight:600;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,56px)}
+.ac{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.bt{display:inline-block;font:500 15px/1 var(--sans);text-decoration:none;padding:16px 22px;border-radius:999px;transition:transform .2s cubic-bezier(.2,.7,.2,1),background .2s}
+.bt:hover{transform:translateY(-2px)}
+.bt.claro{background:#fff;color:var(--bosque)}
+.bt.osc{background:var(--bosque);color:#fff}
+.bt.borde{border:1px solid rgba(255,255,255,.5);color:#fff}
+.bt.borde:hover{background:rgba(255,255,255,.1)}
+.botones{display:flex;gap:12px;flex-wrap:wrap}
+.sec{padding:clamp(80px,10vw,140px) 0}
+.sec.sin-arriba{padding-top:0}
+.sec.papel{background:var(--papel)}
+.cab{max-width:660px}
+.cab.centro{margin:0 auto;text-align:center}
+.cab h2{margin-top:14px}
+.cab p.l{margin-top:18px;color:var(--gris);font-size:clamp(17px,1.4vw,19px)}
+.cab.centro p.l{margin-inline:auto;max-width:54ch}
+/* capturas de la demo: recortar las esquinas al marco */
+.pan{border-radius:1.6%/2.5%;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.mov{border-radius:15%/7.8%;box-shadow:0 40px 70px -30px rgba(0,0,0,.6)}
+
+.aurora{position:absolute;inset:auto -10% -40% -10%;height:90%;pointer-events:none;filter:blur(60px);opacity:.85;
+  background:radial-gradient(35% 55% at 25% 50%,var(--menta),transparent 70%),radial-gradient(30% 50% at 55% 60%,var(--hielo),transparent 70%),radial-gradient(35% 55% at 82% 45%,var(--azul),transparent 70%);
+  animation:deriva 14s ease-in-out infinite alternate}
+@keyframes deriva{to{transform:translateX(4%) scale(1.06)}}
+
+/* 1 · portada */
+.portada-wrap{padding:12px 12px 0}
+.portada{position:relative;overflow:hidden;border-radius:28px;background:#030806;color:#fff;padding:clamp(120px,11vw,150px) 0 clamp(60px,7vw,100px)}
+.portada .aurora{bottom:-55%;height:85%;opacity:.7}
+.portada-in{position:relative;z-index:2;display:grid;grid-template-columns:.84fr 1.16fr;gap:clamp(30px,4vw,60px);align-items:center}
+.portada .et{color:rgba(255,255,255,.62)}
+.portada h1{font-size:clamp(42px,5vw,76px);margin:18px 0 22px}
+.portada .sub{font-size:clamp(17px,1.4vw,20px);max-width:44ch;color:rgba(255,255,255,.8);margin-bottom:32px}
+.chips{list-style:none;padding:0;margin:30px 0 0;display:flex;gap:8px;flex-wrap:wrap}
+.chips li{font-size:14px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.85)}
+.p-vis{position:relative;aspect-ratio:1.18/1}
+.duo{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s ease}
+.duo.on{opacity:1}
+.duo .pan{position:absolute;right:0;top:0;width:94%;transform:translateY(10px);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.duo .mov{position:absolute;left:-2%;bottom:2%;width:30%;transform:translateY(16px);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.duo.on .pan,.duo.on .mov{transform:none}
+.duo figcaption{position:absolute;right:0;bottom:4%;font-size:14px;background:rgba(255,255,255,.94);color:var(--tinta);border-radius:999px;padding:9px 15px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+.nota-ej{position:absolute;left:0;right:0;bottom:-30px;text-align:right;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+
+/* 2 · hoy / con tu portal */
+.antes-despues{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:clamp(40px,5vw,64px)}
+.ad{border-radius:28px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:22px}
+.ad.hoy{background:#f3efe9}
+.ad.manana{background:var(--hielo)}
+.ad-k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.manana .ad-k{color:var(--bosque)}
+.chat{display:flex;flex-direction:column;gap:9px;min-height:300px;justify-content:center}
+.burb{max-width:84%;border-radius:18px;padding:11px 14px;font-size:15px;line-height:1.35;background:#fff;align-self:flex-start;border-bottom-left-radius:5px;box-shadow:0 8px 20px -16px rgba(0,40,30,.5)}
+.burb small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--gris);margin-top:4px}
+.burb.yo{align-self:flex-end;background:#5b6a64;color:#fff;border-bottom-left-radius:18px;border-bottom-right-radius:5px}
+.burb.yo small{color:rgba(255,255,255,.65)}
+.burb.adj{display:flex;align-items:center;gap:10px}
+.burb.adj span{flex:none;width:30px;height:36px;border-radius:5px;background:#e9edeb;position:relative}
+.burb.adj span::after{content:"PDF";position:absolute;bottom:4px;left:3px;font-family:var(--mono);font-size:8px;color:#b3261e}
+.ad-img{height:300px;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.ad-img img{width:210px;border-radius:32px 32px 0 0;box-shadow:0 30px 60px -30px rgba(0,40,30,.5)}
+.lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:16px}
+.lista li{display:flex;gap:12px;align-items:flex-start}
+.lista li::before{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;margin-top:1px}
+.lista.mal li::before{content:"✕";background:#ead9d3;color:var(--rojo)}
+.lista.bien li::before{content:"✓";background:var(--bosque);color:#fff}
+
+/* 3 · calculadora */
+.calc{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.calc-caja{background:#fff;border-radius:28px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:22px;box-shadow:0 30px 60px -40px rgba(0,40,30,.35)}
+.campo{display:flex;flex-direction:column;gap:10px}
+.campo span{display:flex;justify-content:space-between;gap:16px;font-size:16px}
+.campo output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.campo input{width:100%;accent-color:var(--bosque);height:28px;cursor:pointer}
+.resultado{border-top:1px solid rgba(0,72,51,.15);padding-top:22px}
+.r-k{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.r-n{font-size:clamp(44px,5vw,68px);font-weight:600;letter-spacing:-.045em;line-height:1;margin-top:10px;color:var(--bosque);font-variant-numeric:tabular-nums}
+.r-n small{font-size:18px;font-weight:400;letter-spacing:0;color:var(--gris)}
+.r-a{margin-top:10px;font-size:17px;color:var(--gris)}
+.r-a b{color:var(--tinta);font-weight:600}
+.calc-nota{font-size:13px;color:var(--gris)}
+
+/* 4 · cómo funciona */
+.tres{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:16px;margin-top:clamp(40px,5vw,64px)}
+.pas{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pas-img{height:330px;border-radius:24px;background:var(--hielo);overflow:hidden;display:flex;justify-content:center;align-items:flex-start;padding-top:30px;margin-bottom:10px}
+.pas-img img{width:200px;border-radius:30px 30px 0 0;box-shadow:0 30px 60px -30px rgba(0,40,30,.45)}
+.pas-img.ancho{padding:30px 0 0 30px;justify-content:flex-start}
+.pas-img.ancho img{width:auto;max-width:none;height:120%;border-radius:12px 0 0 0}
+.pas .n{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--pizarra)}
+.pas h3{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.pas p{color:var(--gris);font-size:16px}
+
+/* 5 · demo */
+.demo{position:relative;overflow:hidden;border-radius:28px;background:var(--noche);color:#fff;display:grid;grid-template-columns:.85fr 1.15fr;gap:30px;align-items:center;padding:clamp(36px,5vw,70px);text-decoration:none;min-height:480px}
+.demo .aurora{opacity:.5;bottom:-60%}
+.demo>*:not(.aurora){position:relative;z-index:2}
+.demo .et{color:rgba(255,255,255,.6)}
+.demo h2{margin:14px 0 18px;font-size:clamp(30px,3.6vw,48px)}
+.demo-txt p{color:rgba(255,255,255,.78);max-width:46ch}
+.demo-txt .bt{margin-top:28px}
+.demo:hover .bt{transform:translateY(-2px)}
+.demo-vis{position:relative;aspect-ratio:1.25/1}
+.demo-vis .pan{position:absolute;right:-6%;top:6%;width:96%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.demo-vis .mov{position:absolute;left:4%;bottom:-4%;width:30%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.demo:hover .demo-vis .pan{transform:translate(-8px,-6px)}
+.demo:hover .demo-vis .mov{transform:translate(6px,-10px)}
+
+/* 6 · qué incluye y semanas */
+.inc{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.check li{background:#fff;border-radius:20px;padding:20px 22px;font-size:15px;color:var(--gris);display:flex;flex-direction:column;gap:4px}
+.check li b{font-size:17px;font-weight:600;color:var(--tinta);letter-spacing:-.01em}
+.check li::before{content:"✓";width:24px;height:24px;border-radius:50%;background:var(--bosque);color:#fff;display:grid;place-items:center;font-size:12px;margin-bottom:8px}
+.semanas{margin-top:clamp(70px,8vw,110px)}
+.semanas h2{margin-top:14px}
+.linea{list-style:none;margin:clamp(36px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.linea li{position:relative;border-top:2px solid var(--bosque);padding-top:24px}
+.linea li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bosque);box-shadow:0 0 0 5px var(--papel)}
+.linea .s{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--pizarra)}
+.linea h3{font-size:21px;font-weight:600;letter-spacing:-.02em;margin:8px 0 6px}
+.linea p{color:var(--gris);font-size:16px}
+
+/* 7 · antes de amable */
+.monzo{position:relative;overflow:hidden;border-radius:28px;background:var(--noche);color:#fff;padding:clamp(40px,6vw,80px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center}
+.monzo .aurora{opacity:.45;bottom:-60%}
+.monzo>*:not(.aurora){position:relative;z-index:2}
+.monzo .et{color:rgba(255,255,255,.6)}
+.monzo h2{margin:14px 0 18px;font-size:clamp(30px,3.6vw,46px)}
+.monzo p{color:rgba(255,255,255,.78);max-width:50ch}
+.monzo .bt{margin-top:28px}
+.kpi{border-top:1px solid rgba(255,255,255,.2);padding-top:22px}
+.kpi b{display:block;font-size:clamp(44px,5.4vw,72px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.kpi span{display:block;margin-top:10px;color:rgba(255,255,255,.8)}
+.kpi small{display:block;margin-top:14px;font-size:13px;color:rgba(255,255,255,.55)}
+.kpi small a{color:rgba(255,255,255,.75)}
+
+/* 8 · seguridad */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(36px,4vw,56px)}
+.seg div{border-top:1px solid rgba(0,72,51,.25);padding-top:20px}
+.seg h3{font-size:19px;font-weight:600;letter-spacing:-.015em;margin-bottom:8px}
+.seg p{color:var(--gris);font-size:16px}
+
+/* 9 · preguntas */
+.pq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px);align-items:start}
+.pq-grid h2{max-width:11ch;margin-top:14px}
+.faq{border-top:1px solid rgba(0,72,51,.2)}
+.faq details{border-bottom:1px solid rgba(0,72,51,.2)}
+.faq summary{cursor:pointer;list-style:none;padding:22px 0;font-size:clamp(18px,1.6vw,21px);font-weight:500;letter-spacing:-.015em;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);font-weight:400;color:var(--gris)}
+.faq details[open] summary::after{content:"−"}
+.faq p{padding:0 0 24px;max-width:56ch;color:var(--gris)}
+
+/* 10 · cierre */
+.cierre-wrap{padding:0 12px 12px}
+.cierre{position:relative;overflow:hidden;border-radius:28px;background:var(--noche);color:#fff;text-align:center;padding:clamp(90px,11vw,150px) 20px}
+.cierre .aurora{bottom:-50%;height:100%}
+.cierre>*:not(.aurora){position:relative;z-index:2}
+.cierre h2{margin:0 auto 20px;font-size:clamp(38px,5.6vw,78px)}
+.cierre p{max-width:46ch;margin:0 auto 34px;color:rgba(255,255,255,.8);font-size:clamp(17px,1.4vw,19px)}
+.cierre .botones{justify-content:center}
+
+@media (max-width:960px){
+  .portada-in,.calc,.inc,.demo,.monzo{grid-template-columns:1fr}
+  .p-vis{margin-top:20px}
+  .antes-despues,.tres,.seg,.linea{grid-template-columns:1fr}
+  .pq-grid{grid-template-columns:1fr}
+  .check{grid-template-columns:1fr}
+  .pas-img.ancho img{height:110%}
+  .demo{min-height:0}
+}
+@media (max-width:560px){
+  .duo figcaption{display:none}
+  .chat{min-height:0}
+  .check li{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){.aurora{animation:none}.bt,.duo,.duo .pan,.duo .mov,.demo-vis img{transition:none}}
+
+/* menú común (de page-foundation, que esta página no carga) */
+body.ap .vnav{--ink:#111;--dark:#004833;--c2:#EEF3FB;--line:rgba(17,17,17,.12);--serif:'Young Serif',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--punto:cubic-bezier(.2,.8,.2,1)}
+body.ap .vpt{display:inline-block;width:.16em;height:.16em;border-radius:50%;background:var(--dark);margin-left:.04em}
+body.ap .vbtn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--dark);color:#fff;text-decoration:none;font:500 16px var(--sans);transition:transform .25s var(--punto)}
+body.ap .vbtn:hover{transform:translateY(-2px)}
+body.ap .vnav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:clamp(8px,2vw,28px);width:min(calc(100% - 32px),860px);max-width:none;margin:0;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 30px -18px rgba(17,17,17,.35)}
+body.ap .vlogo{font:400 24px/1 var(--serif);text-decoration:none;color:var(--ink);display:flex;align-items:baseline}
+body.ap .vnav ul{list-style:none;display:flex;gap:2px;margin:0 auto;padding:0}
+body.ap .vnav li{margin:0}
+body.ap .vnav ul a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:15px;color:var(--ink)}
+body.ap .vnav ul a:hover{background:var(--c2)}
+body.ap .vnav .vbtn{min-height:44px;font-size:15px;padding:0 18px}
+@media (max-width:760px){body.ap .vnav ul{display:none}body.ap .vnav{justify-content:space-between}}
+main{overflow-x:clip}
+</style>
+</head><body class="ap">
+<link rel="stylesheet" href="/css/shared/menu-2026.css"><nav class="vnav" aria-label="Main"><a class="vlogo" href="/en/" aria-label="amable">amable<i class="vpt"></i></a><ul><li class="msub"><a href="/en/what-we-solve">What we solve</a><div class="msub-p"><a class="msub-d d1" href="/en/what-we-solve#found"><b>I want to be found</b><span>Website, Google, social media and reviews</span></a><a class="msub-d d2" href="/en/what-we-solve#time"><b>I want to waste less time</b><span>Bookings, automation, apps and software</span></a><a class="msub-d d3" href="/en/what-we-solve#brand"><b>I want a brand that measures up</b><span>Brand, logo and a new website</span></a><p class="msub-x"><a href="/en/custom-software">Custom apps</a><a href="/en/services">All services</a></p></div></li><li><a href="/en/projects">Projects</a></li><li><a href="/en/services">Services</a></li></ul><a class="lang" href="/brokers-hipotecarios" hreflang="es" lang="es" aria-label="Versión en español">ES</a><a class="vbtn" href="https://calendar.app.google/tx5x6KwxiNUhJSyn9" target="_blank" rel="noopener">Book 15 min</a></nav>
+<main>
+
+<!-- 1 · Portada: la promesa y el producto de verdad -->
+<div class="portada-wrap">
+  <header class="portada">
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="in portada-in">
+      <div class="p-txt">
+        <p class="et">For independent mortgage brokers</p>
+        <h1>Close cases without chasing <span class="ac">paperwork.</span></h1>
+        <p class="sub">Your client uploads their documents from their phone and sees where their mortgage is. You have every case in one panel, with what’s missing and who needs to send it.</p>
+        <div class="botones"><a class="bt claro" href="/en/mortgage-broker-demo">See the demo</a><a class="bt borde" href="https://calendar.app.google/tx5x6KwxiNUhJSyn9" target="_blank" rel="noopener">Book 15 min</a></div>
+        <ul class="chips"><li>Portal for your clients</li><li>Panel for you</li><li>With your brand</li></ul>
+      </div>
+      <div class="p-vis" aria-label="Demo screens: the broker’s panel and their clients’ phone">
+        <figure class="duo on" data-n="0">
+          <img class="pan" src="/img/demo-brokers/en-panel-expedientes.webp" alt="Broker panel with four cases and what each one is missing" width="1600" height="1037" fetchpriority="high">
+          <img class="mov" src="/img/demo-brokers/en-movil-documentos.webp" alt="Client’s phone with their document list" width="560" height="1065">
+          <figcaption>They upload their papers and you see it instantly</figcaption>
+        </figure>
+        <figure class="duo" data-n="1">
+          <img class="pan" src="/img/demo-brokers/en-panel-expediente.webp" alt="Case with the missing documents and the button to remind the client" width="1600" height="1037" loading="lazy">
+          <img class="mov" src="/img/demo-brokers/en-movil-aviso.webp" alt="Phone notification: we still need your employment record and your tax return" width="560" height="1065" loading="lazy">
+          <figcaption>If something’s missing, the reminder goes out by itself</figcaption>
+        </figure>
+        <figure class="duo" data-n="2">
+          <img class="pan" src="/img/demo-brokers/en-panel-ofertas.webp" alt="Bank replies in the broker’s panel" width="1600" height="1037" loading="lazy">
+          <img class="mov" src="/img/demo-brokers/en-movil-inicio.webp" alt="The client portal: their mortgage and the five steps" width="560" height="1065" loading="lazy">
+          <figcaption>They always know which step they’re on</figcaption>
+        </figure>
+        <p class="nota-ej">Demo screens · made-up broker, clients and offers</p>
+      </div>
+    </div>
+  </header>
+</div>
+
+<!-- 2 · El problema, con el antes y el después -->
+<section class="sec" id="problema">
+  <div class="in">
+    <div class="cab centro">
+      <p class="et" style="color:var(--pizarra)">Sound familiar?</p>
+      <h2>The case is going well. The paperwork, <span class="ac">not so much.</span></h2>
+      <p class="l">Every mortgage spends weeks between your client, several banks and the estate agent. And most of that time goes on asking, waiting and asking again.</p>
+    </div>
+    <div class="antes-despues">
+      <div class="ad hoy">
+        <p class="ad-k">Today</p>
+        <div class="chat" aria-label="Example WhatsApp conversation with a client">
+          <p class="burb adj"><span aria-hidden="true"></span>payslip_october (2).pdf<small>Client · 09:12</small></p>
+          <p class="burb">Sorry, was the tax return this year’s or last year’s?<small>Client · 09:14</small></p>
+          <p class="burb yo">The latest one. And we still need your employment record<small>You · 11:40</small></p>
+          <p class="burb">Hi, how’s mine going? Any news from the bank?<small>Client · the next day</small></p>
+        </div>
+        <ul class="lista mal">
+          <li>Papers by WhatsApp, by email and by hand</li>
+          <li>You ask for the same document twice</li>
+          <li>Calls asking how it’s going</li>
+          <li>Every case in a different folder</li>
+        </ul>
+      </div>
+      <div class="ad manana">
+        <p class="ad-k">With your portal</p>
+        <div class="ad-img"><img src="/img/demo-brokers/en-movil-documentos.webp" alt="The client’s document list: what’s in and what’s missing" width="560" height="1065" loading="lazy"></div>
+        <ul class="lista bien">
+          <li>One list per client, with what’s missing</li>
+          <li>If something’s missing, they get a reminder</li>
+          <li>Your client sees which step they’re on</li>
+          <li>All your cases in one panel</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Lo que cuesta: calculadora con sus números -->
+<section class="sec papel" id="cuenta">
+  <div class="in calc">
+    <div class="cab">
+      <p class="et" style="color:var(--pizarra)">Do the maths</p>
+      <h2>How much are you leaving on the <span class="ac">table?</span></h2>
+      <p class="l">A case that drags on is a client who might go to another broker. Put in your numbers and see what it adds up to in a year.</p>
+    </div>
+    <form class="calc-caja" id="calc" onsubmit="return false">
+      <label class="campo"><span>Cases you handle a month <output id="o-exp">8</output></span><input type="range" id="c-exp" min="1" max="40" value="8"></label>
+      <label class="campo"><span>What you charge per case <output id="o-hon">€2,500</output></span><input type="range" id="c-hon" min="500" max="6000" step="100" value="2500"></label>
+      <label class="campo"><span>Cases that fall through or leave each month <output id="o-caen">1</output></span><input type="range" id="c-caen" min="0" max="10" value="1"></label>
+      <div class="resultado" aria-live="polite">
+        <p class="r-k">What’s left on the table</p>
+        <p class="r-n"><span id="r-mes">€2,500</span> <small>a month</small></p>
+        <p class="r-a">That’s <b id="r-ano">€30,000</b> a year in fees that never come in.</p>
+      </div>
+      <p class="calc-nota">A rough estimate, made only with your numbers.</p>
+    </form>
+  </div>
+</section>
+
+<!-- 4 · Cómo funciona, con pantallas -->
+<section class="sec" id="como">
+  <div class="in">
+    <div class="cab">
+      <p class="et" style="color:var(--pizarra)">How it works</p>
+      <h2>One place for every <span class="ac">case.</span></h2>
+    </div>
+    <div class="tres">
+      <article class="pas">
+        <div class="pas-img"><img src="/img/demo-brokers/en-movil-documentos.webp" alt="" width="560" height="1065" loading="lazy"></div>
+        <span class="n">01</span>
+        <h3>Your client uploads their documents</h3>
+        <p>From their phone, with the list of what you need for their case. Nothing to install.</p>
+      </article>
+      <article class="pas">
+        <div class="pas-img"><img src="/img/demo-brokers/en-movil-estudio.webp" alt="" width="560" height="1065" loading="lazy"></div>
+        <span class="n">02</span>
+        <h3>They see where their mortgage is</h3>
+        <p>Documents, banks, offers, binding offer and signing. They know what comes next and stop calling to ask.</p>
+      </article>
+      <article class="pas">
+        <div class="pas-img ancho"><img src="/img/demo-brokers/en-panel-expediente.webp" alt="" width="1600" height="1037" loading="lazy"></div>
+        <span class="n">03</span>
+        <h3>You have it all in one panel</h3>
+        <p>What each case is missing, and from whom. One click on “Remind” and the reminder goes out by itself.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · La demo -->
+<section class="sec sin-arriba">
+  <div class="in">
+    <a class="demo" href="/en/mortgage-broker-demo">
+      <div class="aurora" aria-hidden="true"></div>
+      <div class="demo-txt">
+        <p class="et">Demo</p>
+        <h2>See it with one case from start to <span class="ac">finish.</span></h2>
+        <p>Ferrán and Carlota are buying their first home. You see what the broker does in their panel and what reaches the couple’s phone, step by step, from the invitation to the signing.</p>
+        <span class="bt claro">Open the demo →</span>
+      </div>
+      <div class="demo-vis" aria-hidden="true">
+        <img class="pan" src="/img/demo-brokers/en-panel-ofertas.webp" alt="" width="1600" height="1037" loading="lazy">
+        <img class="mov" src="/img/demo-brokers/en-movil-ofertas.webp" alt="" width="560" height="1065" loading="lazy">
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- 6 · Qué incluye y cómo lo montamos -->
+<section class="sec papel" id="incluye">
+  <div class="in inc">
+    <div class="cab">
+      <p class="et" style="color:var(--pizarra)">What’s included</p>
+      <h2>Your portal, with your <span class="ac">brand.</span></h2>
+      <p class="l">Three ways to start: just the portal, the portal with your website, or everything with your brand. We give you a fixed price, excluding VAT, after a free first 15-minute conversation.</p>
+    </div>
+    <ul class="check">
+      <li><b>Portal for your clients</b>Each with their own login, from phone or computer.</li>
+      <li><b>Panel for you</b>All your cases, with what each one is missing.</li>
+      <li><b>Your document list</b>By type of purchase and by applicant.</li>
+      <li><b>Automatic reminders</b>When a paper is missing or the status changes.</li>
+      <li><b>Your logo and colours</b>Your clients see your brand, not ours.</li>
+      <li><b>Data in the European Union</b>Encrypted files and a data protection agreement.</li>
+    </ul>
+  </div>
+  <div class="in semanas">
+    <p class="et" style="color:var(--pizarra)">How we build it</p>
+    <h2>In about 3 <span class="ac">weeks.</span></h2>
+    <ol class="linea">
+      <li><span class="s">Week 1</span><h3>You tell us how you work</h3><p>We look at your cases, your documents and your banks, and design the portal with your brand.</p></li>
+      <li><span class="s">Week 2</span><h3>We build it</h3><p>You try it with sample cases and tell us what to change.</p></li>
+      <li><span class="s">Week 3</span><h3>You open it to your clients</h3><p>We check security, make the final tweaks and launch it.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7 · Antes de amable -->
+<section class="sec">
+  <div class="in">
+    <div class="monzo">
+      <div class="aurora" aria-hidden="true"></div>
+      <div>
+        <p class="et">Before amable</p>
+        <h2>Mortgages, from the <span class="ac">customer’s side.</span></h2>
+        <p>Laura Sampedro, founder of amable, worked in the mortgages team at Monzo, the UK digital bank. The team designed how people track their mortgage in the app and how they hand it to a broker when it’s time to switch.</p>
+        <a class="bt claro" href="/en/case-monzo-mortgages">See the case</a>
+      </div>
+      <div class="kpi">
+        <b>300K → 550K+</b>
+        <span>people track their mortgage in Monzo, from April 2025 to May 2026.</span>
+        <small>Public Monzo figures; these are whole-team results. Sources: <a href="https://www.mortgagesolutions.co.uk/news/2025/04/03/homeowners-could-save-2-3bn-in-mortgage-interest-each-year-by-making-overpayments/" target="_blank" rel="noopener">Mortgage Solutions</a> and <a href="https://ffnews.com/newsarticle/from-pocket-money-to-pensions-monzo-tops-15m-customers-including-1m-under-16s-as-it-supports-customers-through-every-stage-of-their-financial-lives/" target="_blank" rel="noopener">FF News</a>.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Seguridad -->
+<section class="sec sin-arriba">
+  <div class="in">
+    <div class="cab">
+      <p class="et" style="color:var(--pizarra)">Security</p>
+      <h2>IDs, payslips and tax returns, kept <span class="ac">safe.</span></h2>
+      <p class="l">This is very personal data. We treat it that way from day one.</p>
+    </div>
+    <div class="seg">
+      <div><h3>In the European Union</h3><p>Documents are stored on servers inside the EU.</p></div>
+      <div><h3>Each to their own</h3><p>Encrypted files and a separate login for each client. Only you see every case.</p></div>
+      <div><h3>With a contract</h3><p>We sign the data processing agreement that the GDPR requires.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Preguntas -->
+<section class="sec papel">
+  <div class="in pq-grid">
+    <div>
+      <p class="et" style="color:var(--pizarra)">Questions</p>
+      <h2>What people usually <span class="ac">ask.</span></h2>
+    </div>
+    <div class="faq">
+      <details open><summary>How long does it take?</summary><p>About 3 weeks from our first conversation to your clients using it.</p></details>
+      <details><summary>How much does it cost?</summary><p>It depends on what you need: just the portal, the portal with your website, or everything with your brand. We give you a fixed price, excluding VAT, after a free first 15-minute conversation.</p></details>
+      <details><summary>Do my clients need to install anything?</summary><p>No. The portal opens in the browser on their phone or computer, with their own login.</p></details>
+      <details><summary>Do I have to stop using my tools?</summary><p>No. If you already use a CRM or a spreadsheet, we look at the start at whether it’s worth connecting it, and how.</p></details>
+      <details><summary>What if I already have a website?</summary><p>That’s fine. The portal can have its own address, for example clients.yourbrand.es, and we link to it from your website.</p></details>
+      <details><summary>Does it carry my brand?</summary><p>Yes. Your clients see your logo and your colours, not ours.</p></details>
+      <details><summary>Where are the documents stored?</summary><p>On servers inside the European Union, encrypted, with access only for you and for each client to their own files. We sign the data processing agreement that the GDPR requires.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · Escríbenos -->
+<div class="cierre-wrap">
+  <section class="cierre">
+    <div class="aurora" aria-hidden="true"></div>
+    <h2>Shall we talk for 15 <span class="ac">minutes?</span></h2>
+    <p>Tell us how you handle your cases today and we’ll tell you what we’d do, no strings attached.</p>
+    <div class="botones"><a class="bt claro" href="/en/#contacto">Tell us about your case</a><a class="bt borde" href="https://calendar.app.google/tx5x6KwxiNUhJSyn9" target="_blank" rel="noopener">Book a free 15 min</a></div>
+  </section>
+</div>
+
+</main>
+
+<footer class="pie26"><div class="ftm"><div class="ftm-brand"><p>Product design, custom apps and software, and AI automation.</p></div><nav class="ftm-links" aria-label="Footer"><a href="/en/what-we-solve">What we solve</a><a href="/en/projects">Projects</a><a href="/en/services">Services</a><a href="/en/privacy">Privacy</a></nav></div><a class="pie-marca" href="/en/" aria-label="amable, home"><span aria-hidden="true"><b>a</b><b>m</b><b>a</b><b>b</b><b>l</b><b>e</b><i></i></span></a><div class="ftm-bottom"><span>© 2026 amable</span></div></footer>
+<script>
+(function(){
+  var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var duos=[].slice.call(document.querySelectorAll('.duo')),k=0;
+  if(!quieto&&duos.length>1) setInterval(function(){duos[k].classList.remove('on');k=(k+1)%duos.length;duos[k].classList.add('on');},4200);
+  var e=document.getElementById('c-exp'),h=document.getElementById('c-hon'),c=document.getElementById('c-caen');
+  function eur(n){return '€'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+  function cuenta(){
+    var caen=Math.min(+c.value,+e.value); if(+c.value>+e.value) c.value=caen;
+    document.getElementById('o-exp').textContent=e.value;
+    document.getElementById('o-hon').textContent=eur(+h.value);
+    document.getElementById('o-caen').textContent=caen;
+    var mes=caen*(+h.value);
+    document.getElementById('r-mes').textContent=eur(mes);
+    document.getElementById('r-ano').textContent=eur(mes*12);
+  }
+  [e,h,c].forEach(function(x){x.addEventListener('input',cuenta);}); cuenta();
+})();
+</script>
+
+<script src="/js/page-language-switch.js"></script><script src="/menu.js" defer></script>
+<script src="/js/pie.js" defer></script>
+</body></html>
