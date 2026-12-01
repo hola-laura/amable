@@ -320,7 +320,7 @@ main{overflow-x:clip}
 .c0.on .pz:nth-of-type(2){transition-delay:.15s}.c0.on .pz:nth-of-type(3){transition-delay:.3s}.c0.on .pz:nth-of-type(4){transition-delay:.45s}
 .pz .tag{position:absolute;z-index:2;bottom:calc(100% + 7px);left:2px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--bosque);white-space:nowrap}
 .pz-web{left:3%;top:15%;width:80%;z-index:1}
-.pz .bt{white-space:nowrap;flex:none;margin-left:auto;font:500 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--bosque);font-style:normal}
+.pz .bt{white-space:nowrap;flex:none;margin:0 2px 0 10px;font:500 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--bosque);font-style:normal}
 .pz-res .rt{margin:0 0 8px;font:400 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--pizarra)}
 .pz-web .bar{height:24px;background:#eef1f3;border-radius:8px 8px 0 0;display:flex;gap:5px;align-items:center;padding:0 10px}
 .pz-web .bar i{width:7px;height:7px;border-radius:50%;background:#cfd6da}
@@ -335,15 +335,48 @@ main{overflow-x:clip}
 .pz-ig .igi svg{width:15px;height:15px;fill:none;stroke:var(--tinta);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pz-ig .igi svg:last-child{margin-left:auto}
 .pz-ig p{display:none}
-.pz-inf{left:4%;bottom:6%;width:40%;--r:-2deg;z-index:2}
-.pz-inf img{display:block;width:100%;height:auto;border-radius:6px;background:#fff;box-shadow:0 30px 60px -24px rgba(0,30,20,.5)}
-.pz-res{left:48%;bottom:9%;width:27%;z-index:4;--r:1.5deg;background:#fff;border-radius:12px;padding:13px 14px;box-shadow:0 30px 60px -24px rgba(0,30,20,.45)}
+.pz-inf{left:5%;bottom:5%;width:25%;--r:-3deg;z-index:2;background:#f7f8fb;border-radius:14px;padding:8px;box-shadow:0 34px 70px -30px rgba(0,30,20,.5)}
+.pz-inf img{display:block;width:100%;height:auto;border-radius:9px;background:#fff;box-shadow:0 8px 20px -10px rgba(0,30,20,.3)}
+.pz-res{left:36%;bottom:8%;width:27%;z-index:4;--r:1.5deg;background:#fff;border-radius:12px;padding:13px 14px;box-shadow:0 30px 60px -24px rgba(0,30,20,.45)}
 .pz-res .nueva{display:flex;flex-direction:column;gap:3px;margin:0;font-size:12.5px;line-height:1.3}
 .pz-res .nueva b{color:#c9962b;letter-spacing:2px;font-size:15px}
 .pz-res .nueva span{color:var(--gris)}
 .pz-res .msg-r{margin:10px 0 0;font-size:12.5px;line-height:1.4;color:var(--tinta);border-top:1px solid #e6ece9;padding-top:9px}
 .pz-res .msg-r u{color:var(--bosque);text-underline-offset:2px}
-@media (max-width:860px){.pz .tag{font-size:8.5px;letter-spacing:.1em;bottom:calc(100% + 4px)}.pz-web{top:16%;width:84%;left:2%}.pz-ig{width:30%;top:26%}.pz-ig .igh{font-size:8.5px;padding:5px 7px}.pz-ig .igh i{width:14px;height:14px;font-size:7px;line-height:14px}.pz-ig .igi{display:none}.pz-inf{width:48%}.pz-res{left:52%;width:40%;padding:9px 10px}.pz .bt{font-size:7px;letter-spacing:.08em}.pz-ig .igh{font-size:0!important}.pz-ig .igh .bt{font-size:7px}.pz-web .bar span{max-width:58%}.pz-res .rt{font-size:7.5px}.pz-inf{left:2%;width:46%}.pz-res .nueva,.pz-res .msg-r{font-size:10px}.pz-res .nueva b{font-size:11px}}
+@media (max-width:860px){.pz .tag{font-size:8.5px;letter-spacing:.1em;bottom:calc(100% + 4px)}.pz-web{top:16%;width:84%;left:2%}.pz-ig{width:30%;top:26%}.pz-ig .igh{font-size:8.5px;padding:5px 7px}.pz-ig .igh i{width:14px;height:14px;font-size:7px;line-height:14px}.pz-ig .igi{display:none}.pz-inf{width:48%}.pz-res{left:36%;width:36%;padding:9px 10px}.pz .bt{font-size:7px;letter-spacing:.08em}.pz-ig .igh .bt{font-size:7px}.pz-web .bar span{max-width:58%}.pz-res .rt{font-size:7.5px}.pz-inf{left:3%;width:28%;padding:4px;border-radius:9px}.pz-inf img{border-radius:6px}.pz-res .nueva,.pz-res .msg-r{font-size:10px}.pz-res .nueva b{font-size:11px}}
+/* 03 · redes: el post dentro de un móvil, como en Instagram */
+.pz-ig{right:1%;top:9%;width:29%;--r:0deg;z-index:3;background:#111;border-radius:22px;padding:5px;box-shadow:0 40px 80px -30px rgba(0,30,20,.6)}
+.pz-ig .tag{bottom:calc(100% + 8px);left:4px}
+.pz-ig .scr{position:relative;background:#fff;border-radius:18px;overflow:hidden;padding-top:16px}
+.pz-ig .scr::before{content:"";position:absolute;top:5px;left:50%;width:34%;height:9px;margin-left:-17%;border-radius:6px;background:#111}
+.pz-ig .igh{display:flex;align-items:center;gap:6px;padding:7px 8px;font-size:9.5px;font-weight:600;color:var(--tinta);white-space:nowrap}
+.pz-ig .igh i{width:18px;height:18px;border-radius:50%;background:#233D32;color:#E9B7AC;font:italic 8px/18px var(--serif);text-align:center;flex:none}
+.pz-ig .igh .vf{width:7px;height:7px;border-radius:50%;background:#3797f0;flex:none}
+.pz-ig .igh em{margin-left:auto;font-style:normal;color:var(--tinta);letter-spacing:1px;font-weight:700}
+.pz-ig img{display:block;width:100%;height:auto}
+.pz-ig .igi{display:flex;gap:8px;padding:7px 8px 3px}
+.pz-ig .igi svg{width:14px;height:14px;fill:none;stroke:var(--tinta);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pz-ig .igi svg:last-child{margin-left:auto}
+.pz-ig .cap{display:block;margin:0;padding:0 8px;font-size:9px!important;line-height:1.35;color:var(--tinta)}
+.pz-ig .cap b{font-weight:600}
+.pz-ig .cap small{display:block;margin:3px 0 0;font:400 7px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#8e8e8e;padding-bottom:9px}
+.pz-ig .cap small:first-letter{text-transform:uppercase}
+@media (max-width:860px){.pz-ig{width:32%;top:12%;border-radius:14px;padding:3px}.pz-ig .scr{border-radius:11px;padding-top:9px}.pz-ig .scr::before{top:3px;height:5px}.pz-ig .igh{font-size:6.5px;padding:4px 5px;gap:4px}.pz-ig .igh i{width:11px;height:11px;font-size:5px;line-height:11px}.pz-ig .igh .vf{width:5px;height:5px}.pz-ig .igi{display:flex;padding:4px 5px 2px;gap:5px}.pz-ig .igi svg{width:9px;height:9px}.pz-ig .cap{font-size:6.5px!important;padding:0 5px}.pz-ig .cap small{font-size:5px;padding-bottom:5px}}
+
+.pz-inf{padding:24px 8px 8px}.pz-inf .tag{top:8px;bottom:auto;left:10px;font-size:9px}.pz-res .rt{white-space:nowrap;letter-spacing:.08em}
+@media (max-width:860px){.pz-inf{padding:14px 4px 4px}.pz-inf .tag{top:4px;left:6px;font-size:6.5px}}
+/* 04 · reseña con el aspecto de Google */
+.pz-res{left:36%;bottom:7%;width:31%;z-index:4;--r:1.5deg;background:#fff;border-radius:14px;padding:13px 14px 14px;box-shadow:0 30px 60px -24px rgba(0,30,20,.45);border:1px solid #e6e9ee}
+.pz-res .rt{margin:0 0 9px}
+.pz-res .gr{display:flex;align-items:center;gap:9px}
+.pz-res .av{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#7b5ea7;color:#fff;font:500 14px/1 Arial,sans-serif}
+.pz-res .gn{flex:1;min-width:0;font:700 12.5px/1.2 Arial,Helvetica,sans-serif;color:#202124}
+.pz-res .gn small{display:block;font-weight:400;font-size:11px;color:#70757a;margin-top:2px}
+.pz-res .gg{flex:none;width:17px;height:17px}
+.pz-res .gs{margin:9px 0 6px;color:#fbbc04;font-size:15px;letter-spacing:1px;line-height:1}
+.pz-res .gt{margin:0;font:400 12px/1.45 Arial,Helvetica,sans-serif;color:#202124}
+@media (max-width:860px){.pz-res{left:35%;width:40%;padding:8px 9px 9px;border-radius:10px}.pz-res .av{width:18px;height:18px;font-size:9px}.pz-res .gn{font-size:8px}.pz-res .gn small{font-size:7px}.pz-res .gg{width:11px;height:11px}.pz-res .gs{font-size:9px;margin:5px 0 3px}.pz-res .gt{font-size:7.5px}.pz-res .rt{margin-bottom:5px}}
+
 @media (prefers-reduced-motion:reduce){.c0 .pz{transition:none}}
 
 
@@ -533,10 +566,10 @@ main{overflow-x:clip}
         <ol class="marcador" aria-hidden="true"><li class="on">01 Found</li><li>02 Time</li><li>03 Brand</li></ol>
         <!-- 01 · informe de Ram² -->
         <div class="cuadro c0 on">
-          <figure class="pz pz-web"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>mountain & climbing guide</span><b class="bt">01 · Website</b></div><img src="/img/portada/montana-web.webp" alt="Website for a mountain and climbing guide built by amable: home page with upcoming trips and bookings" width="1400" height="795" loading="lazy"></figure>
-          <figure class="pz pz-inf"><span class="tag">02 · Google</span><img src="/img/portada/ram2-resumen-arriba.webp" alt="Google visibility report for Ram² Immobilien: summary with three priority changes" width="980" height="600" loading="lazy"></figure>
-          <figure class="pz pz-ig"><div class="igh" aria-hidden="true"><i>LB</i><em class="bt">03 · Social</em></div><img src="/img/portada/redes-post.webp" alt="Instagram post from a restaurant template: «Un brindis por vernos» (a toast to seeing each other)" width="1080" height="1350" loading="lazy"><div class="igi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.3-6.5L20 4v4"/><path d="M4 20l2.5-3"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p><b>labeltrana</b> Un brindis por vernos.</p></figure>
-          <div class="pz pz-res"><p class="rt">04 · Reviews · example</p><p class="nueva"><b>★★★★★</b><span>New Google review</span></p></div>
+          <figure class="pz pz-web"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><b class="bt">01 · Website</b><span>mountain & climbing guide</span></div><img src="/img/portada/montana-web.webp" alt="Website for a mountain and climbing guide built by amable: home page with upcoming trips and bookings" width="1400" height="795" loading="lazy"></figure>
+          <figure class="pz pz-inf"><span class="tag">02 · Google</span><img src="/img/ram2-seo/portada.webp" alt="Cover of the Google visibility report for Ram² Immobilien: “More owners calling Ram² to sell”" width="1100" height="1555" loading="lazy"></figure>
+          <figure class="pz pz-ig"><span class="tag">03 · Social</span><div class="scr"><div class="igh" aria-hidden="true"><i>LB</i>labeltrana<span class="vf"></span><em>···</em></div><img src="/img/portada/redes-post.webp" alt="Instagram post from a restaurant template: «Un brindis por vernos» (a toast to seeing each other)" width="1080" height="1350" loading="lazy"><div class="igi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-4-7.2 8.5 8.5 0 0 1 4 7.2zM20.5 20.5l-2.2-4.4"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p class="cap" aria-hidden="true"><b>labeltrana</b> Un brindis por vernos.<small>2 hours ago</small></p></div></figure>
+          <div class="pz pz-res"><p class="rt">04 · Reviews · example</p><div class="gr"><span class="av" aria-hidden="true">M</span><p class="gn">Maria L.<small>2 days ago</small></p><svg class="gg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div><p class="gs" aria-label="5/5">★★★★★</p><p class="gt">Lovely service and booking was so easy. We’ll definitely be back.</p></div>
         </div>
         <!-- 02 · citas que se organizan solas -->
         <div class="cuadro c1" aria-hidden="true">
