@@ -1,8 +1,8 @@
 # Amable
 
-Amable (Amable Agencia) es un estudio de diseño y tecnología: software a medida y automatización con IA para empresas, y diseño de marca, webs, reservas online y gestión de redes para negocios.
+Amable (Amable Agencia) es un estudio de diseño y tecnología: apps y software a medida y automatización con IA, y diseño de marca, webs, reservas online y gestión de redes para negocios.
 
-Precios sin IVA: web sencilla 800€, reservas online 600€, gestión básica de redes 350€/mes, automatización sencilla 350€, calendario de contenidos 200€, 4 publicaciones 160€. Gestión del Perfil de Empresa de Google: puesta a punto 150€ y cuidado mensual 60€/mes. Los proyectos de software a medida para empresas empiezan en 3.000€. El diseño de logos y material gráfico se presupuesta a medida.
+Precios sin IVA: web sencilla 800€, reservas online 600€, gestión básica de redes 350€/mes, automatización sencilla 350€, calendario de contenidos 200€, 4 publicaciones 160€. Gestión del Perfil de Empresa de Google: puesta a punto 150€ y cuidado mensual 60€/mes. Los proyectos de software a medida empiezan en 3.000€. El diseño de logos y material gráfico se presupuesta a medida.
 
 La experiencia del estudio incluye proyectos de diseño de producto para Monzo, Just Eat y RLDatix, además de una app propia: Drivo Test.
 
@@ -30,7 +30,7 @@ Amable trabaja en remoto con empresas de toda España y,, también en persona.
 - [Qué resolvemos](https://amableagencia.com/resolvemos): tareas concretas que amable deja funcionando, cada una con su ejemplo y su precio.
 - [Contestar las consultas de la web en minutos](https://amableagencia.com/resolvemos/contestar-consultas): cada consulta se guarda sola, avisa por correo y recibe respuesta al momento; automatización sencilla desde 350 €, sin IVA.
 - [Recibir reservas a cualquier hora](https://amableagencia.com/resolvemos/recibir-reservas): reservas desde el móvil, cita en el calendario, confirmación y recordatorio el día antes; 600 €, sin IVA.
-- [Apuntar las facturas solas](https://amableagencia.com/resolvemos/apuntar-facturas): la IA lee las facturas del correo y las apunta en las cuentas, con revisión humana de lo que no cuadra; proyecto para empresas desde 3.000 €, sin IVA.
+- [Apuntar las facturas solas](https://amableagencia.com/resolvemos/apuntar-facturas): la IA lee las facturas del correo y las apunta en las cuentas, con revisión humana de lo que no cuadra; proyecto a medida desde 3.000 €, sin IVA.
 
 ## Sectores
 - [Web para peluquerías y estética](https://amableagencia.com/web-para-peluquerias)
@@ -122,7 +122,7 @@ Amable trabaja en remoto con empresas de toda España y,, también en persona.
 
 ## English version
 The whole site is also available in English under https://amableagencia.com/en/ (same content, translated).
-- [Design, custom software and AI automation for businesses and companies](https://amableagencia.com/en/)
+- [Design, custom apps, software and AI automation](https://amableagencia.com/en/)
 - [Design, website and app projects](https://amableagencia.com/en/projects)
 - [About amable](https://amableagencia.com/en/about)
 - [Privacy · amable.](https://amableagencia.com/en/privacy)
@@ -139,7 +139,7 @@ The whole site is also available in English under https://amableagencia.com/en/ 
 - [What we solve](https://amableagencia.com/en/what-we-solve): specific tasks amable leaves running, each with an example and a price.
 - [Answer website enquiries in minutes](https://amableagencia.com/en/what-we-solve/answer-enquiries): simple automation from €350, excl. VAT.
 - [Take bookings at any hour](https://amableagencia.com/en/what-we-solve/take-bookings): online booking with confirmation and a reminder the day before, €600 excl. VAT.
-- [Log invoices automatically](https://amableagencia.com/en/what-we-solve/log-invoices): AI invoice logging with human review, a project for companies from €3,000 excl. VAT.
+- [Log invoices automatically](https://amableagencia.com/en/what-we-solve/log-invoices): AI invoice logging with human review, a custom project from €3,000 excl. VAT.
 - [Case study: website with a content manager for a mountain guide](https://amableagencia.com/en/case-mountain-guide-website)
 - [Case study: quoting app for construction](https://amableagencia.com/en/case-construction-quotes)
 - [Case study: appointment automation for an agency](https://amableagencia.com/en/case-appointment-automation)
