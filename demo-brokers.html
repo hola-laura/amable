@@ -26,7 +26,8 @@ h1,h2,h3,p{margin:0}
 .top .vuelta{font-size:14px;text-decoration:none;padding:9px 14px;border-radius:999px;border:1px solid rgba(0,72,51,.25)}
 
 /* escenario */
-.escena{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;padding:4px 24px 0;width:min(1440px,100%);margin:0 auto;align-items:start}
+.lienzo{flex:1;display:flex;justify-content:center;align-items:flex-start;padding-top:8px;overflow:hidden}
+.escena{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;width:1392px;flex:none;align-items:start;transform-origin:top center}
 .rot{display:flex;align-items:center;gap:10px;margin:0 0 10px 4px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
 .rot b{font-weight:500;color:var(--tinta)}
 .rot i{width:8px;height:8px;border-radius:50%;background:var(--l-vio)}
@@ -36,7 +37,7 @@ h1,h2,h3,p{margin:0}
 .nav-bar{height:38px;background:#f3f2f7;display:flex;align-items:center;gap:7px;padding:0 14px}
 .nav-bar i{width:10px;height:10px;border-radius:50%;background:#d9d7e3}
 .nav-bar span{margin-left:14px;flex:1;max-width:340px;height:24px;border-radius:7px;background:#fff;font-size:12px;color:var(--l-gris);display:flex;align-items:center;padding:0 10px}
-.app{display:grid;grid-template-columns:200px 1fr;height:min(640px,calc(100vh - 262px));min-height:520px;color:var(--l-tinta)}
+.app{display:grid;grid-template-columns:200px 1fr;height:600px;color:var(--l-tinta)}
 .lado{border-right:1px solid var(--l-lin);padding:20px 14px;display:flex;flex-direction:column;gap:4px}
 .marca{display:flex;align-items:center;gap:9px;font-weight:600;font-size:19px;letter-spacing:-.02em;margin:0 6px 18px}
 .marca svg{flex:none}
@@ -111,8 +112,8 @@ h1,h2,h3,p{margin:0}
 @keyframes sube{from{opacity:0;transform:translateY(12px)}}
 
 /* móvil del cliente */
-.cliente{position:sticky;top:12px}
-.movil{width:360px;height:min(700px,calc(100vh - 226px));min-height:560px;border-radius:52px;background:#0d0d14;padding:10px;box-shadow:0 40px 80px -40px rgba(20,20,60,.6),0 0 0 1.5px #2c2c38 inset;margin:0 auto}
+.cliente{position:relative}
+.movil{width:350px;height:666px;border-radius:52px;background:#0d0d14;padding:10px;box-shadow:0 40px 80px -40px rgba(20,20,60,.6),0 0 0 1.5px #2c2c38 inset;margin:0 auto}
 .pant{position:relative;width:100%;height:100%;border-radius:43px;overflow:hidden;background:#fff;color:var(--l-tinta);display:flex;flex-direction:column}
 .isla{position:absolute;z-index:5;top:10px;left:50%;transform:translateX(-50%);width:104px;height:30px;border-radius:20px;background:#0d0d14}
 .estado-bar{display:flex;justify-content:space-between;padding:16px 28px 0;font-size:13px;font-weight:600;position:relative;z-index:4}
@@ -167,7 +168,7 @@ h1,h2,h3,p{margin:0}
 .fiesta .llave{width:84px;height:84px;border-radius:26px;background:var(--l-lav);display:grid;place-items:center;margin:0 auto 6px}
 
 /* barra de pasos */
-.guia{position:sticky;bottom:0;z-index:30;margin-top:22px;background:rgba(244,240,231,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(0,72,51,.12)}
+.guia{position:sticky;bottom:0;z-index:30;margin-top:16px;background:rgba(244,240,231,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(0,72,51,.12)}
 .guia-in{width:min(1440px,100%);margin:0 auto;padding:16px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
 .puntos{display:flex;gap:6px}
 .puntos button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,72,51,.25);background:transparent;font:500 12px var(--mono);color:var(--gris);padding:0}
@@ -180,6 +181,7 @@ h1,h2,h3,p{margin:0}
 .flechas button{border-radius:999px;padding:14px 22px;font-weight:500;font-size:15px;border:1px solid rgba(0,72,51,.3);background:transparent}
 .flechas .sig{background:var(--bosque);border-color:var(--bosque);color:#fff}
 .flechas button:disabled{opacity:.35;cursor:default}
+@media (min-width:1700px){.guia-in{width:min(2200px,100%)}.texto h2{font-size:clamp(21px,1.25vw,30px)}.texto p{font-size:clamp(15px,.9vw,20px)}.texto .k2{font-size:clamp(11px,.6vw,14px)}.flechas button{font-size:clamp(15px,.85vw,19px);padding:clamp(14px,.9vw,20px) clamp(22px,1.4vw,32px)}.puntos button{width:clamp(30px,1.8vw,40px);height:clamp(30px,1.8vw,40px);font-size:clamp(12px,.7vw,15px)}}
 
 /* cierre */
 .final{position:fixed;inset:0;z-index:40;background:rgba(4,20,15,.55);display:none;align-items:center;justify-content:center;padding:20px}
@@ -202,7 +204,10 @@ h1,h2,h3,p{margin:0}
 /* pantallas pequeñas: pestañas */
 .pestanas{display:none}
 @media (max-width:1000px){
-  .escena{grid-template-columns:1fr;padding:0 14px}
+  .lienzo{display:block;padding:0}
+  .escena{grid-template-columns:1fr;padding:0 14px;width:auto}
+  .app{height:auto}
+  .movil{height:640px}
   .pestanas{display:flex;gap:6px;padding:0 14px 12px;width:100%}
   .pestanas button{flex:1;border:1px solid rgba(0,72,51,.25);background:transparent;border-radius:999px;padding:11px;font-size:14px;font-weight:500}
   .pestanas button.on{background:var(--bosque);color:#fff;border-color:var(--bosque)}
@@ -240,7 +245,7 @@ h1,h2,h3,p{margin:0}
   <button type="button" data-ver="cliente" role="tab" aria-selected="false">Lo que ven Ferrán y Carlota</button>
 </div>
 
-<main class="escena">
+<div class="lienzo" id="lienzo"><main class="escena" id="escena">
   <section class="col-broker" aria-label="Lo que ve el broker">
     <p class="rot"><i></i><b>Lo que ve Light</b> · el broker, en su ordenador</p>
     <div class="nav">
@@ -264,7 +269,7 @@ h1,h2,h3,p{margin:0}
     <p class="rot"><i></i><b>Lo que ven Ferrán y Carlota</b> · en su móvil</p>
     <div class="movil"><div class="pant" id="cliente" aria-live="polite"></div></div>
   </section>
-</main>
+</main></div>
 
 <nav class="guia" aria-label="Pasos de la demo">
   <div class="guia-in">
@@ -370,7 +375,17 @@ h1,h2,h3,p{margin:0}
   document.getElementById('otra').addEventListener('click',function(){fin.classList.remove('on');i=0;pinta();});
   addEventListener('keydown',function(e){ if(fin.classList.contains('on')){ if(e.key==='Escape') fin.classList.remove('on'); return; } if(e.key==='ArrowRight') avanza(); if(e.key==='ArrowLeft') vuelve(); });
   [].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(b){b.addEventListener('click',function(){document.body.dataset.v=b.dataset.ver;[].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b);});});});
-  pinta();
+  var lz=document.getElementById('lienzo'),es=document.getElementById('escena');
+  function ajusta(){
+    if(innerWidth<=1000){es.style.transform='';lz.style.height='';return;}
+    var arriba=document.querySelector('.top').offsetHeight, abajo=document.querySelector('.guia').offsetHeight;
+    var alto=es.offsetHeight, hueco=innerHeight-arriba-abajo-40;
+    var esc=Math.min((innerWidth-48)/1392, hueco/alto); esc=Math.max(esc,.55);
+    es.style.transform='scale('+esc+')'; lz.style.height=Math.ceil(alto*esc+16)+'px';
+  }
+  addEventListener('resize',ajusta);
+  pinta(); ajusta();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(ajusta);
 })();
 </script>
 </body></html>
