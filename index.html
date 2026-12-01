@@ -314,6 +314,36 @@ main{overflow-x:clip}
 .msg span{font-size:14px;color:var(--gris)}
 .foto{position:absolute;left:4%;top:8%;width:78%;border-radius:18px;box-shadow:0 40px 80px -30px rgba(0,30,20,.45)}
 .ficha{position:absolute;right:2%;bottom:6%;width:46%;border-radius:12px;box-shadow:0 30px 60px -24px rgba(0,30,20,.45);transform:rotate(3deg)}
+/* 01 · encontrar: web, Google, redes y reseñas */
+.c0 .pz{position:absolute;margin:0;opacity:0;transform:translateY(22px) rotate(var(--r,0deg));transition:opacity .6s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.c0.on .pz{opacity:1;transform:rotate(var(--r,0deg))}
+.c0.on .pz:nth-of-type(2){transition-delay:.12s}.c0.on .pz:nth-of-type(3){transition-delay:.24s}.c0.on .pz:nth-of-type(4){transition-delay:.4s}
+.pz .tag{position:absolute;z-index:2;top:-11px;left:14px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:var(--bosque);color:#fff;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pz-web{left:5%;top:15%;width:64%;border-radius:12px;overflow:visible;box-shadow:0 34px 70px -30px rgba(0,30,20,.5)}
+.pz-web .bar{height:26px;background:#eef1f3;border-radius:12px 12px 0 0;display:flex;gap:5px;align-items:center;padding:0 10px}
+.pz-web .bar i{width:8px;height:8px;border-radius:50%;background:#cfd6da}
+.pz-web .bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%;margin-left:10px;font-family:var(--mono);font-size:10px;color:#8a979c;background:#fff;border-radius:5px;padding:2px 9px}
+.pz-web img{display:block;width:100%;height:auto;border-radius:0 0 12px 12px}
+.pz-inf{left:6%;bottom:5%;width:24%;--r:-5deg;z-index:2}
+.pz-inf img{display:block;width:100%;height:auto;border-radius:5px;background:#fff;box-shadow:0 28px 56px -24px rgba(0,30,20,.5)}
+.pz-ig{right:4%;top:9%;width:33%;z-index:2;--r:3deg;background:#fff;border-radius:14px;padding-bottom:10px;box-shadow:0 36px 70px -28px rgba(0,30,20,.55)}
+.pz-ig .igh{display:flex;align-items:center;gap:8px;padding:9px 11px;font-size:11.5px;font-weight:600}
+.pz-ig .igh i{width:22px;height:22px;border-radius:50%;background:#233D32;color:#E9B7AC;font:italic 11px/22px var(--serif);text-align:center;flex:none}
+.pz-ig .igh em{margin-left:auto;font-style:normal;color:var(--gris);letter-spacing:1px}
+.pz-ig img{display:block;width:100%;height:auto}
+.pz-ig .igi{display:flex;gap:10px;padding:9px 11px 4px}
+.pz-ig .igi svg{width:17px;height:17px;fill:none;stroke:var(--tinta);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pz-ig .igi svg:last-child{margin-left:auto}
+.pz-ig p{margin:0;padding:0 11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px!important;line-height:1.35;color:var(--tinta)}
+.pz-res{left:31%;bottom:5%;width:36%;z-index:3;background:#fff;border-radius:16px;padding:16px 16px 14px;box-shadow:0 30px 60px -24px rgba(0,30,20,.45)}
+.pz-res .msg-r{background:var(--hielo);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:12.5px;line-height:1.4;color:var(--tinta)}
+.pz-res .msg-r u{color:var(--bosque);text-underline-offset:2px}
+.pz-res .nueva{display:flex;flex-direction:column;gap:2px;margin-top:12px;font-size:12.5px;line-height:1.3}
+.pz-res .nueva b{color:#c9962b;letter-spacing:2px;font-size:14px}
+.pz-res .nueva span{color:var(--gris)}
+@media (max-width:860px){.pz .tag{font-size:9px;padding:3px 8px;top:-9px;left:10px}.pz-ig .igh,.pz-ig p{font-size:9.5px!important}.pz-ig .igi{display:none}.pz-res{padding:11px;left:36%;width:44%;bottom:3%}.pz-web{top:13%;width:66%}.pz-res .msg-r,.pz-res .nueva{font-size:10.5px}.pz-res .nueva b{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.c0 .pz{transition:none}}
+
 
 /* ── lo que dicen ── */
 .dicen{padding:clamp(90px,11vw,150px) 0 clamp(60px,8vw,110px);background:var(--papel)}
@@ -464,7 +494,7 @@ main{overflow-x:clip}
       <div class="paso" data-p="0">
         <p class="et num">01 · Quiero que me encuentren</p>
         <h2>Que te <span class="ac">encuentren.</span></h2>
-        <p>Una web clara, tu ficha de Google al día y reseñas que llegan solas.</p>
+        <p>Una web clara, tu ficha de Google al día, redes con criterio y reseñas que llegan solas.</p>
         <p class="precio">Web desde 800 €</p>
         <div class="caso-mini">
           <p class="et">Caso real · Ram² Immobilien</p>
@@ -501,10 +531,10 @@ main{overflow-x:clip}
         <ol class="marcador" aria-hidden="true"><li class="on">01 Encontrar</li><li>02 Tiempo</li><li>03 Marca</li></ol>
         <!-- 01 · informe de Ram² -->
         <div class="cuadro c0 on">
-          <img class="hoja h1" src="/img/ram2-seo/plan.webp" alt="Informe de SEO de Ram²: plan de doce semanas" width="1100" height="1555">
-          <img class="hoja h2" src="/img/ram2-seo/busquedas.webp" alt="Informe de SEO de Ram²: lo que escribe en Google quien quiere vender" width="1100" height="1555">
-          <img class="hoja h3" src="/img/ram2-seo/portada.webp" alt="Portada del informe de SEO de Ram²" width="1100" height="1555">
-          <div class="flota fa"><span class="k">Informe de SEO local</span><b>Qué cambiar primero</b><small>Ordenado en doce semanas</small></div>
+          <figure class="pz pz-web"><span class="tag">01 · Web</span><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>guía de montaña y escalada</span></div><img src="/img/portada/montana-web.webp" alt="Web de un guía de montaña y escalada hecha por amable: portada con próximas salidas y reservas" width="1400" height="795" loading="lazy"></figure>
+          <figure class="pz pz-inf"><span class="tag">02 · Google</span><img src="/img/ram2-seo/resumen.webp" alt="Informe de visibilidad en Google para Ram² Immobilien: resumen con tres cambios prioritarios" width="1100" height="1555" loading="lazy"></figure>
+          <figure class="pz pz-ig"><span class="tag">03 · Redes</span><div class="igh" aria-hidden="true"><i>LB</i>labeltrana<em>···</em></div><img src="/img/portada/redes-post.webp" alt="Publicación de Instagram de una plantilla de restaurante: «Un brindis por vernos.»" width="1080" height="1350" loading="lazy"><div class="igi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.3-6.5L20 4v4"/><path d="M4 20l2.5-3"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p><b>labeltrana</b> Un brindis por vernos.</p></figure>
+          <div class="pz pz-res"><span class="tag">04 · Reseñas · ejemplo</span><p class="msg-r">¿Qué tal la visita? Si nos dejas tu opinión en Google, nos ayudas mucho: <u>dejar reseña</u></p><p class="nueva"><b>★★★★★</b><span>Reseña nueva en Google</span></p></div>
         </div>
         <!-- 02 · citas que se organizan solas -->
         <div class="cuadro c1" aria-hidden="true">
