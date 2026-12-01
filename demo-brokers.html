@@ -196,6 +196,30 @@ h1,h2,h3,p{margin:0}
 .final-in .a2{border:1px solid rgba(0,72,51,.3);color:var(--bosque)}
 .final-in button{margin-top:18px;border:0;background:none;color:var(--gris);font-size:14px;text-decoration:underline}
 
+
+/* tour guiado (wizard) en ordenador */
+.foco{position:fixed;z-index:34;border-radius:16px;pointer-events:none;box-shadow:0 0 0 9999px rgba(8,10,28,.42),0 0 0 3px rgba(255,255,255,.9);opacity:0;transition:left .4s cubic-bezier(.2,.7,.2,1),top .4s cubic-bezier(.2,.7,.2,1),width .4s,height .4s,opacity .3s}
+.foco.on{opacity:1}
+.tour{position:fixed;z-index:36;width:330px;background:#fff;color:var(--tinta);border-radius:18px;padding:18px 20px 16px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
+.tour.on{opacity:1;transform:none;pointer-events:auto}
+.t-flecha{position:absolute;width:16px;height:16px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.tour[data-lado="izq"] .t-flecha{right:-7px;margin-top:-8px}
+.tour[data-lado="der"] .t-flecha{left:-7px;margin-top:-8px}
+.tour[data-lado="abajo"] .t-flecha{top:-7px;margin-left:-8px}
+.tour[data-lado="arriba"] .t-flecha{bottom:-7px;margin-left:-8px}
+.t-cab{display:flex;align-items:center;gap:12px}
+.t-n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);white-space:nowrap}
+.t-prog{flex:1;height:4px;border-radius:9px;background:var(--hielo);overflow:hidden}
+.t-prog i{display:block;height:100%;background:var(--bosque);border-radius:9px;transition:width .4s}
+.tour h3{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:12px 0 6px}
+.t-x{font-size:15px;line-height:1.45;color:var(--gris)}
+.t-b{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.t-b button{border-radius:999px;padding:10px 16px;font-weight:500;font-size:14px;border:1px solid rgba(0,72,51,.25);background:transparent}
+.t-b button:disabled{opacity:.35;cursor:default}
+.t-b .t-sig{background:var(--bosque);border-color:var(--bosque);color:#fff}
+@media (min-width:1001px){.guia{display:none}}
+@media (min-width:1700px){.tour{width:clamp(330px,19vw,460px);padding:22px 24px 20px}.tour h3{font-size:clamp(19px,1.15vw,26px)}.t-x{font-size:clamp(15px,.9vw,19px)}.t-n{font-size:clamp(11px,.6vw,13px)}.t-b button{font-size:clamp(14px,.8vw,17px);padding:clamp(10px,.6vw,13px) clamp(16px,1vw,22px)}}
+@media (max-width:1000px){.tour,.foco{display:none}}
 .brilla{animation:brilla 1.4s ease-out}
 @keyframes brilla{0%{box-shadow:0 0 0 0 rgba(90,62,230,.5)}100%{box-shadow:0 0 0 14px rgba(90,62,230,0)}}
 .entra{animation:entra .45s cubic-bezier(.2,.7,.2,1)}
@@ -279,6 +303,15 @@ h1,h2,h3,p{margin:0}
   </div>
 </nav>
 
+<div class="foco" id="foco" aria-hidden="true"></div>
+<div class="tour" id="tour" role="dialog" aria-live="polite" aria-labelledby="t-t">
+  <span class="t-flecha" id="t-flecha"></span>
+  <div class="t-cab"><p class="t-n" id="t-n"></p><div class="t-prog"><i id="t-barra"></i></div></div>
+  <h3 id="t-t"></h3>
+  <p class="t-x" id="t-x"></p>
+  <div class="t-b"><button type="button" id="t-ant">← Anterior</button><button type="button" class="t-sig" id="t-sig">Siguiente →</button></div>
+</div>
+
 <div class="final" id="final" role="dialog" aria-modal="true" aria-labelledby="f-t">
   <div class="final-in">
     <h2 id="f-t">¿Lo quieres así para tus <em>clientes?</em></h2>
@@ -319,20 +352,26 @@ h1,h2,h3,p{margin:0}
   var PASOS=[
     {t:'Light abre el expediente',p:'El broker da de alta a Ferrán y Carlota con los datos de la compra. Al pulsar «Enviar invitación», les llega un enlace a su portal.',
      b:function(){return '<p class="miga">Expedientes / <b>Nuevo expediente</b></p><h1>Nuevo expediente</h1><p class="sub">Con estos datos preparamos la lista de documentos de cada titular.</p><div class="form"><div class="campo"><label>Titular 1</label><div>Ferrán Soler</div></div><div class="campo"><label>Titular 2</label><div>Carlota Vidal</div></div><div class="campo"><label>Operación</label><div>Compra de primera vivienda</div></div><div class="campo"><label>Precio de la casa</label><div>340.000 €</div></div><div class="campo"><label>Aportan de ahorros</label><div>68.000 € + gastos</div></div><div class="campo"><label>Hipoteca que necesitan</label><div>272.000 € · 30 años</div></div><div class="campo ancho"><label>Enviar la invitación a</label><div>ferran.soler@correo.es · carlota.vidal@correo.es</div></div></div><div class="fila" style="margin-top:22px;justify-content:flex-end"><button type="button" class="btn pul" data-sig>Enviar invitación</button></div>';},
-     c:function(){return tel('',' <div class="bloqueo"><p class="hora">9:41</p><p class="dia">lunes, 2 de noviembre</p></div><div class="aviso abajo"><span class="ap">'+LOGO+'</span><div><b>Light <small>ahora</small></b><p>Ferrán, ya podéis empezar con vuestra hipoteca. Entrad aquí para ver qué necesitamos.</p></div></div>');}},
+     g:[{sel:'#broker [data-sig]',lado:'arriba',t:'Light abre el expediente',x:'Con los datos de la compra, el broker invita a Ferrán y Carlota. Pulsa «Enviar invitación».',accion:1},{sel:'#cliente .aviso',lado:'izq',t:'Les llega al momento',x:'Un aviso con el enlace a su portal. No tienen que instalar nada.'}],
+     c:function(h){return tel('',' <div class="bloqueo"><p class="hora">9:41</p><p class="dia">lunes, 2 de noviembre</p></div>'+(h?'<div class="aviso abajo"><span class="ap">'+LOGO+'</span><div><b>Light <small>ahora</small></b><p>Ferrán, ya podéis empezar con vuestra hipoteca. Entrad aquí para ver qué necesitamos.</p></div></div>':''));}},
     {t:'Ferrán y Carlota entran en su portal',p:'Sin instalar nada: se abre en el navegador del móvil. Ven su hipoteca, los cinco pasos que vienen y en cuál están.',
+     g:[{sel:'#cliente [data-sig]',lado:'izq',t:'Entran en su portal',x:'Ven su hipoteca y los 5 pasos que vienen. Pulsa «Empezar con los documentos».'}],
      b:function(){return '<div class="fila"><div><h1>Expedientes</h1><p class="sub">4 activos · 1 nuevo hoy</p></div><button type="button" class="btn sec">Nuevo expediente</button></div>'+tabla(['Documentos',0,'<span class="pill vio">Invitación abierta</span>']);},
      c:function(){return tel(cab()+'<h2 class="c-h">Hola, Ferrán y Carlota</h2><p class="c-p">Esto es lo que vamos a hacer juntos para vuestra primera casa.</p><div class="c-tarj"><p class="k">Vuestra hipoteca</p><p class="c-num" style="margin-top:8px">272.000 € <small>a 30 años</small></p><p class="c-p" style="margin-top:6px">Para una casa de 340.000 €</p></div><div class="c-tarj">'+lineaTiempo(0)+'</div><button type="button" class="c-btn" data-sig>Empezar con los documentos</button>');}},
     {t:'Suben sus papeles desde el móvil',p:'Cada uno ve su lista: lo que ya está y lo que falta. Light lo ve al momento en su panel, sin WhatsApp ni correos sueltos.',
+     g:[{sel:'#broker .tabla .tr:nth-child(2)',lado:'abajo',t:'Suben sus papeles desde el móvil',x:'Cada uno ve su lista a la derecha. Light ve el avance al momento en su panel: 7 de 10, sin WhatsApp ni correos sueltos.'}],
      b:function(){return '<div class="fila"><div><h1>Expedientes</h1><p class="sub">4 activos</p></div><button type="button" class="btn sec">Nuevo expediente</button></div>'+tabla(['Documentos',7,'<span class="pill am">Faltan 3</span>'])+'<div class="tarjeta entra" style="margin-top:16px"><p class="k">Hace un momento</p><div class="act"><p><i></i><span>Ferrán subió sus 3 últimas nóminas y su vida laboral<small>9:52</small></span></p><p><i></i><span>Carlota subió su DNI y sus nóminas<small>9:58</small></span></p></div></div>';},
-     c:function(){return tel(cab()+'<h2 class="c-h">Vuestros documentos</h2><p class="c-p">7 de 10. Os quedan 3.</p>'+listaC([5,7,9],true));}},
+     c:function(){return tel(cab()+'<h2 class="c-h">Vuestros documentos</h2><p class="c-p">7 de 10. Os quedan 3.</p>'+listaC([5,7,9],false));}},
     {t:'Light recuerda lo que falta, sin perseguir',p:'En el expediente, el broker ve qué falta de cada titular. Pulsa «Recordar» y a Carlota le llega el aviso con el enlace para subirlo.',
-     b:function(){return detCab('Documentos')+'<div class="det"><div class="tarjeta"><div class="fila"><p class="k">Documentos · 7 de 10</p><button type="button" class="btn pul" data-sig>Recordar lo que falta</button></div><div style="margin-top:8px">'+listaB([5,7,9])+'</div></div><div class="tarjeta"><p class="k">Actividad</p><div class="act"><p><i></i><span>Invitación abierta por Ferrán<small>Ayer, 9:44</small></span></p><p><i></i><span>7 documentos recibidos<small>Ayer, 9:58</small></span></p><p><i></i><span>Faltan 3 desde ayer<small>Hoy</small></span></p></div></div></div>';},
-     c:function(){return tel(cab()+'<h2 class="c-h">Vuestros documentos</h2><p class="c-p">7 de 10. Os quedan 3.</p>'+listaC([5,7,9],true),'<div class="aviso"><span class="ap">'+LOGO+'</span><div><b>Light <small>ahora</small></b><p>Carlota, te faltan tu vida laboral y tu declaración de la renta. Súbelas aquí en un minuto.</p></div></div>');}},
+     g:[{sel:'#broker [data-sig]',lado:'abajo',t:'Falta algo: un clic',x:'A Carlota le faltan papeles. Pulsa «Recordar lo que falta».',accion:1},{sel:'#cliente .aviso',lado:'izq',t:'Carlota recibe el aviso',x:'Con el enlace para subirlo en un minuto. Sin perseguirla por WhatsApp ni por teléfono.'}],
+     b:function(h){return detCab('Documentos')+'<div class="det"><div class="tarjeta"><div class="fila"><p class="k">Documentos · 7 de 10</p><button type="button" class="btn'+(h?' sec':' pul')+'" data-sig>'+(h?'Recordatorio enviado ✓':'Recordar lo que falta')+'</button></div><div style="margin-top:8px">'+listaB([5,7,9])+'</div></div><div class="tarjeta"><p class="k">Actividad</p><div class="act"><p><i></i><span>Invitación abierta por Ferrán<small>Ayer, 9:44</small></span></p><p><i></i><span>7 documentos recibidos<small>Ayer, 9:58</small></span></p><p><i></i><span>Faltan 3 desde ayer<small>Hoy</small></span></p>'+(h?'<p class="entra"><i></i><span>Recordatorio enviado a Carlota<small>Ahora</small></span></p>':'')+'</div></div></div>';},
+     c:function(h){return tel(cab()+'<h2 class="c-h">Vuestros documentos</h2><p class="c-p">7 de 10. Os quedan 3.</p>'+listaC([5,7,9],true),!h?'':'<div class="aviso"><span class="ap">'+LOGO+'</span><div><b>Light <small>ahora</small></b><p>Carlota, te faltan tu vida laboral y tu declaración de la renta. Súbelas aquí en un minuto.</p></div></div>');}},
     {t:'Papeles completos: a los bancos',p:'Con los 10 documentos, Light envía el expediente a Santander, CaixaBank e ING. Los clientes ven que está en estudio y que no tienen que hacer nada.',
+     g:[{sel:'#broker .bancos',lado:'abajo',t:'A los bancos',x:'Con los 10 papeles, Light envía el expediente a 3 bancos. Ferrán y Carlota ven que está en estudio y que no tienen que hacer nada.'}],
      b:function(){return detCab('Estudio en los bancos')+'<div class="tarjeta" style="margin-top:18px"><div class="fila"><p class="k">Documentos</p><span class="pill ok">10 de 10 · completos</span></div><div style="margin-top:12px">'+barra(10,10,true)+'</div></div><div class="bancos entra">'+[['Santander','santander'],['CaixaBank','caixabank'],['ING','ing']].map(function(x){var n=x[0];return '<div class="banco"><div class="fila"><b class="bn">'+logo(x[1],n)+n+'</b><span class="pill gr">Enviado hoy</span></div><p>Esperando respuesta</p></div>';}).join('')+'</div>'+'<div class="toast"><i>✓</i>Expediente enviado a 3 bancos</div>';},
      c:function(){return tel(cab()+'<h2 class="c-h">Lo estamos estudiando con 3 bancos</h2><p class="c-p">Ya tenemos todo. Ahora no tenéis que hacer nada: os avisamos en cuanto respondan.</p><div class="c-tarj">'+lineaTiempo(1)+'</div>');}},
     {t:'Llegan las ofertas',p:'Light compara las respuestas y comparte las dos mejores. Los clientes las ven explicadas en claro y eligen desde el móvil. (Ofertas inventadas: no son reales de estos bancos.)',
+     g:[{sel:'#cliente [data-sig]',lado:'izq',t:'Llegan las ofertas',x:'Light comparte las dos mejores, explicadas en claro. Pulsa «Elegimos la fija». (Ofertas inventadas para la demo.)'}],
      b:function(){return detCab('Ofertas')+'<div class="bancos">'+
        '<div class="banco elegida"><div class="fila"><b class="bn">'+logo('santander','Santander')+'Santander</b><span class="pill ok">Aprobada</span></div><p class="cifra">1.068 € <small>al mes</small></p><p>Fija al 2,45 % · 30 años</p></div>'+
        '<div class="banco"><div class="fila"><b class="bn">'+logo('caixabank','CaixaBank')+'CaixaBank</b><span class="pill ok">Aprobada</span></div><p class="cifra">1.019 € <small>al mes</small></p><p>Mixta: 2,10 % los 10 primeros años; después, euríbor + 0,75 %</p></div>'+
@@ -344,36 +383,78 @@ h1,h2,h3,p{margin:0}
        '<div class="oferta"><p class="k bn">'+logo('caixabank','CaixaBank')+'CaixaBank · Mixta</p><p class="c-num" style="margin-top:6px">1.019 € <small>al mes</small></p><p>Los 10 primeros años pagáis menos. Después, la cuota cambia con el euríbor.</p></div>'+
        '<button type="button" class="c-btn" data-sig>Elegimos la fija</button><p class="c-nota">Datos inventados para esta demo: no son ofertas reales de estos bancos ni trabajamos con ellos.</p>');}},
     {t:'Oferta vinculante y notaría',p:'El banco emite la oferta vinculante (FEIN). La ley da al menos 10 días para revisarla, y antes de firmar hay que pasar por la notaría. El portal se lo recuerda.',
+     g:[{sel:'#notaria',lado:'izq',t:'Oferta vinculante y notaría',x:'La ley da al menos 10 días para revisar la oferta. El portal les recuerda la cita en la notaría.'}],
      b:function(){return detCab('Oferta vinculante')+'<div class="det"><div class="tarjeta"><p class="k">Oferta elegida</p><p style="font-weight:300;font-size:30px;letter-spacing:-.03em;margin-top:8px">Santander · 1.068 € al mes</p><p class="sub">Fija al 2,45 % · 30 años</p><div class="hitos"><span class="pill ok">FEIN emitida · 20 nov</span><span class="pill vio">Notaría · 30 nov</span><span class="pill gr">Firma · 1 dic</span></div></div><div class="tarjeta"><p class="k">Actividad</p><div class="act"><p><i></i><span>Los clientes eligieron la oferta fija<small>18 nov</small></span></p><p><i></i><span>FEIN enviada a los clientes<small>20 nov</small></span></p><p><i></i><span>Recordatorio de notaría programado<small>29 nov</small></span></p></div></div></div>';},
-     c:function(){return tel(cab()+'<h2 class="c-h">Vuestra oferta vinculante</h2><p class="c-p">La ley os da al menos 10 días para revisarla con calma antes de firmar.</p><div class="c-tarj"><p class="k bn">'+logo('santander','Santander')+'Santander · Fija</p><p class="c-num" style="margin-top:6px">1.068 € <small>al mes</small></p><button type="button" class="c-btn sec" style="margin-top:12px">Ver la oferta (FEIN)</button></div><div class="c-tarj"><p class="k">Antes de firmar</p><p style="font-size:15px;margin-top:8px;font-weight:500">Cita en la notaría · lunes 30, 10:00</p><p class="c-p" style="margin-top:4px">El notario os explica la hipoteca y resuelve vuestras dudas.</p></div><div class="c-tarj">'+lineaTiempo(3)+'</div>');}},
+     c:function(){return tel(cab()+'<h2 class="c-h">Vuestra oferta vinculante</h2><p class="c-p">La ley os da al menos 10 días para revisarla con calma antes de firmar.</p><div class="c-tarj"><p class="k bn">'+logo('santander','Santander')+'Santander · Fija</p><p class="c-num" style="margin-top:6px">1.068 € <small>al mes</small></p><button type="button" class="c-btn sec" style="margin-top:12px">Ver la oferta (FEIN)</button></div><div class="c-tarj" id="notaria"><p class="k">Antes de firmar</p><p style="font-size:15px;margin-top:8px;font-weight:500">Cita en la notaría · lunes 30, 10:00</p><p class="c-p" style="margin-top:4px">El notario os explica la hipoteca y resuelve vuestras dudas.</p></div><div class="c-tarj">'+lineaTiempo(3)+'</div>');}},
     {t:'Firmada',p:'Ferrán y Carlota firman y tienen sus llaves. El expediente queda cerrado y con todo guardado en un solo sitio.',
+     g:[{sel:'#cliente .fiesta',lado:'izq',t:'¡Firmado!',x:'Ferrán y Carlota tienen su casa, y Light cierra el expediente con todo guardado en un solo sitio.'}],
      b:function(){return '<div class="fila"><div><h1>Expedientes</h1><p class="sub">3 activos · 1 cerrado hoy</p></div><button type="button" class="btn sec">Nuevo expediente</button></div>'+tabla(['Firmada',10,'<span class="pill ok">Cerrado ✓</span>'])+'<div class="toast"><i>✓</i>Ferrán y Carlota han firmado</div>';},
      c:function(){return tel(cab()+'<div class="fiesta"><div class="llave"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5a3ee6" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></div><h2 class="c-h">¡Enhorabuena, ya tenéis casa!</h2><p class="c-p">Firmado el 1 de diciembre. Todos vuestros documentos y la escritura quedan aquí guardados.</p></div><div class="c-tarj">'+lineaTiempo(5)+'</div><button type="button" class="c-btn sec">Valorar a Light</button>');}}
   ];
 
-  var i=0, N=PASOS.length;
+  var i=0, f=0, N=PASOS.length;
   var puntos=document.getElementById('puntos');
   puntos.innerHTML=PASOS.map(function(p,j){return '<button type="button" aria-label="Paso '+(j+1)+': '+p.t+'">'+(j+1)+'</button>';}).join('');
   var pb=[].slice.call(puntos.children);
   var ant=document.getElementById('ant'),sig=document.getElementById('sig'),fin=document.getElementById('final');
+  var tour=document.getElementById('tour'),foco=document.getElementById('foco');
+  function guia(){return PASOS[i].g[f];}
   function pinta(){
-    var p=PASOS[i];
-    B.innerHTML=p.b(); C.innerHTML=p.c();
+    var p=PASOS[i], h=f>0;
+    B.innerHTML=p.b(h); C.innerHTML=p.c(h);
     document.getElementById('g-n').textContent='Paso '+(i+1)+' de '+N;
     document.getElementById('g-t').textContent=p.t;
     document.getElementById('g-p').textContent=p.p;
     pb.forEach(function(b,j){b.classList.toggle('on',j===i);b.classList.toggle('hecho',j<i);b.setAttribute('aria-current',j===i?'step':'false');});
-    ant.disabled=i===0;
-    sig.textContent=i===N-1?'Terminar':'Siguiente →';
-    [].slice.call(document.querySelectorAll('[data-sig]')).forEach(function(el){el.addEventListener('click',avanza);});
+    ant.disabled=i===0; sig.textContent=i===N-1?'Terminar':'Siguiente →';
+    [].slice.call(document.querySelectorAll('[data-sig]')).forEach(function(el){el.addEventListener('click',sigue);});
     B.scrollTop=0;
+    var g=guia();
+    document.getElementById('t-n').textContent='Paso '+(i+1)+' de '+N;
+    document.getElementById('t-barra').style.width=Math.round((i+1)/N*100)+'%';
+    document.getElementById('t-t').textContent=g.t;
+    document.getElementById('t-x').textContent=g.x;
+    document.getElementById('t-ant').disabled=(i===0&&f===0);
+    document.getElementById('t-sig').textContent=(i===N-1&&f===p.g.length-1)?'Terminar':'Siguiente →';
+    tour.classList.remove('on'); foco.classList.remove('on');
+    setTimeout(coloca,60); setTimeout(coloca,520);
   }
-  function avanza(){ if(i<N-1){i++;pinta();} else {fin.classList.add('on');document.getElementById('otra').focus();} }
-  function vuelve(){ if(i>0){i--;pinta();} }
+  function coloca(){
+    if(fin.classList.contains('on')||innerWidth<=1000) return;
+    var g=guia(), el=document.querySelector(g.sel); if(!el) return;
+    var cu=el.closest('.cuerpo,.cont'); if(cu){ var cr=cu.getBoundingClientRect(), er=el.getBoundingClientRect(); if(er.bottom>cr.bottom-8||er.top<cr.top+8){ var y0=scrollY; el.scrollIntoView({block:'center'}); scrollTo(0,y0); } }
+    var r=el.getBoundingClientRect(), m=8;
+    foco.style.left=(r.left-m)+'px'; foco.style.top=(r.top-m)+'px'; foco.style.width=(r.width+2*m)+'px'; foco.style.height=(r.height+2*m)+'px';
+    var tw=tour.offsetWidth, th=tour.offsetHeight, sep=22, W=innerWidth, H=innerHeight, x, y, lado=g.lado;
+    function cabe(l){ if(l==='izq') return r.left-m-sep-tw>12; if(l==='der') return r.right+m+sep+tw<W-12; if(l==='abajo') return r.bottom+m+sep+th<H-12; return r.top-m-sep-th>12; }
+    var orden=[lado,'izq','abajo','arriba','der']; for(var k=0;k<orden.length;k++){ if(cabe(orden[k])){lado=orden[k];break;} }
+    if(lado==='izq'||lado==='der'){ x= lado==='izq'? r.left-m-sep-tw : r.right+m+sep; y=r.top+r.height/2-th/2; }
+    else { y= lado==='abajo'? r.bottom+m+sep : r.top-m-sep-th; x=r.left+r.width/2-tw/2; }
+    x=Math.max(12,Math.min(W-tw-12,x)); y=Math.max(12,Math.min(H-th-12,y));
+    tour.style.left=x+'px'; tour.style.top=y+'px'; tour.dataset.lado=lado;
+    var fl=document.getElementById('t-flecha');
+    if(lado==='izq'||lado==='der'){ fl.style.top=Math.max(18,Math.min(th-18,r.top+r.height/2-y))+'px'; fl.style.left=''; }
+    else { fl.style.left=Math.max(18,Math.min(tw-18,r.left+r.width/2-x))+'px'; fl.style.top=''; }
+    tour.classList.add('on'); foco.classList.add('on');
+  }
+  function sigue(){
+    var p=PASOS[i];
+    if(f<p.g.length-1){ f++; pinta(); return; }
+    if(i<N-1){ i++; f=0; pinta(); }
+    else { tour.classList.remove('on'); foco.classList.remove('on'); fin.classList.add('on'); document.getElementById('otra').focus(); }
+  }
+  function atras(){
+    if(f>0){ f--; pinta(); return; }
+    if(i>0){ i--; f=0; pinta(); }
+  }
+  function avanza(){ if(i<N-1){i++;f=0;pinta();} else {tour.classList.remove('on');foco.classList.remove('on');fin.classList.add('on');document.getElementById('otra').focus();} }
+  function vuelve(){ if(i>0){i--;f=0;pinta();} }
   sig.addEventListener('click',avanza); ant.addEventListener('click',vuelve);
-  pb.forEach(function(b,j){b.addEventListener('click',function(){i=j;pinta();});});
-  document.getElementById('otra').addEventListener('click',function(){fin.classList.remove('on');i=0;pinta();});
-  addEventListener('keydown',function(e){ if(fin.classList.contains('on')){ if(e.key==='Escape') fin.classList.remove('on'); return; } if(e.key==='ArrowRight') avanza(); if(e.key==='ArrowLeft') vuelve(); });
+  document.getElementById('t-sig').addEventListener('click',sigue);
+  document.getElementById('t-ant').addEventListener('click',atras);
+  pb.forEach(function(b,j){b.addEventListener('click',function(){i=j;f=0;pinta();});});
+  document.getElementById('otra').addEventListener('click',function(){fin.classList.remove('on');i=0;f=0;pinta();});
+  addEventListener('keydown',function(e){ if(fin.classList.contains('on')){ if(e.key==='Escape') fin.classList.remove('on'); return; } if(e.key==='ArrowRight') sigue(); if(e.key==='ArrowLeft') atras(); });
   [].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(b){b.addEventListener('click',function(){document.body.dataset.v=b.dataset.ver;[].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b);});});});
   var lz=document.getElementById('lienzo'),es=document.getElementById('escena');
   function ajusta(){
@@ -383,9 +464,9 @@ h1,h2,h3,p{margin:0}
     var esc=Math.min((innerWidth-48)/1392, hueco/alto); esc=Math.max(esc,.55);
     es.style.transform='scale('+esc+')'; lz.style.height=Math.ceil(alto*esc+16)+'px';
   }
-  addEventListener('resize',ajusta);
+  addEventListener('resize',function(){ajusta();coloca();});
   pinta(); ajusta();
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(ajusta);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ajusta();coloca();});
 })();
 </script>
 </body></html>
