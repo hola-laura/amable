@@ -378,13 +378,57 @@ main{overflow-x:clip}
 @media (max-width:860px){.pz-res{left:35%;width:40%;padding:8px 9px 9px;border-radius:10px}.pz-res .av{width:18px;height:18px;font-size:9px}.pz-res .gn{font-size:8px}.pz-res .gn small{font-size:7px}.pz-res .gg{width:11px;height:11px}.pz-res .gs{font-size:9px;margin:5px 0 3px}.pz-res .gt{font-size:7.5px}.pz-res .rt{margin-bottom:5px}}
 
 /* 01 · versión limpia: tres piezas, sin etiquetas */
-.c0 .pz-web{left:0;top:15%;width:76%}
+.c0 .pz-web{left:0;top:8%;width:76%}
 .c0 .pz-web .bar{height:22px}
-.c0 .pz-ig{right:0;top:24%;width:31%;--r:0deg}
+.c0 .pz-ig{right:0;top:17%;width:31%;--r:0deg}
 .c0 .pz-res{left:7%;right:auto;bottom:5%;width:40%;--r:0deg;border:0;border-radius:12px;box-shadow:0 30px 60px -26px rgba(0,30,20,.45)}
 .c0 .pz-res .ej{position:absolute;left:2px;top:calc(100% + 8px);font:400 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--pizarra)}
 .c0 .pz .tag,.c0 .pz .bt,.c0 .pz-res .rt{display:none}
-@media (max-width:860px){.c0 .pz-web{top:17%;width:80%}.c0 .pz-ig{width:34%;top:26%}.c0 .pz-res{left:4%;width:52%;bottom:10%}.c0 .pz-res .ej{font-size:7px;top:calc(100% + 4px)}}
+@media (max-width:860px){.c0 .pz-web{top:10%;width:80%}.c0 .pz-ig{width:34%;top:20%}.c0 .pz-res{left:4%;width:52%;bottom:10%}.c0 .pz-res .ej{font-size:7px;top:calc(100% + 4px)}}
+
+/* 03 · el móvil, con proporción de iPhone */
+.c0 .pz-ig{right:3%;top:6%;width:31%;aspect-ratio:9/19;padding:4px;border-radius:30px;background:#0e0e10;box-shadow:0 0 0 1px #2a2a2e inset,0 44px 80px -30px rgba(0,30,20,.6);display:flex}
+.c0 .pz-ig .scr{flex:1;display:flex;flex-direction:column;border-radius:26px;padding-top:0;overflow:hidden}
+.c0 .pz-ig .scr::before{top:7px;width:30%;height:10px;margin-left:-15%;border-radius:8px;z-index:2}
+.c0 .pz-ig .sb{display:flex;justify-content:space-between;align-items:center;padding:7px 14px 4px 16px;height:24px;font:600 8.5px/1 -apple-system,"SF Pro Text",var(--sans);color:#111}
+.c0 .pz-ig .sb span{display:flex;align-items:flex-end;gap:1.5px}
+.c0 .pz-ig .sb i{display:block;width:2px;background:#111;border-radius:1px}
+.c0 .pz-ig .sb i:nth-child(1){height:3px}.c0 .pz-ig .sb i:nth-child(2){height:4.5px}.c0 .pz-ig .sb i:nth-child(3){height:6px}
+.c0 .pz-ig .sb em{display:block;width:13px;height:6px;margin-left:4px;border:1px solid #111;border-radius:2px;background:linear-gradient(90deg,#111 70%,transparent 70%);background-clip:content-box;padding:1px}
+.c0 .pz-ig .igh{padding:6px 9px}
+.c0 .pz-ig .cap{padding:0 9px}
+.c0 .pz-ig .cap small{padding-bottom:0}
+.c0 .pz-ig .tb{margin-top:auto;display:flex;justify-content:space-around;align-items:center;padding:8px 6px 12px;border-top:1px solid #efefef}
+.c0 .pz-ig .tb svg{width:13px;height:13px;fill:none;stroke:#111;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c0 .pz-ig .tb .me{width:13px;height:13px;border-radius:50%;background:#233D32;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px #111}
+@media (max-width:860px){.c0 .pz-ig{right:3%;top:5%;width:32%;padding:3px;border-radius:18px}.c0 .pz-ig .scr{border-radius:15px}.c0 .pz-ig .scr::before{top:4px;height:6px}.c0 .pz-ig .sb{height:15px;padding:4px 9px 2px 10px;font-size:5.5px}.c0 .pz-ig .sb em{width:8px;height:4px}.c0 .pz-ig .sb i{width:1.5px}.c0 .pz-ig .igh{padding:3px 5px}.c0 .pz-ig .tb{padding:5px 4px 7px}.c0 .pz-ig .tb svg,.c0 .pz-ig .tb .me{width:8px;height:8px}.c0 .pz-ig .cap{padding:0 5px}}
+
+/* 03 · el post como se ve en Instagram en el móvil */
+.c0 .ig2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:#000}
+.c0 .ig2 .sb{height:22px;padding:8px 13px 0 17px;font-size:8.5px;font-weight:600}
+.c0 .ig2 .sb span{gap:1.2px;align-items:flex-end}
+.c0 .ig2 .sb i{width:1.8px}
+.c0 .ig2 .sb i:nth-child(1){height:2.5px}.c0 .ig2 .sb i:nth-child(2){height:3.8px}.c0 .ig2 .sb i:nth-child(3){height:5px}.c0 .ig2 .sb i:nth-child(4){height:6.3px}
+.c0 .ig2 .sb .wf{width:9px;height:8px;margin-left:3px;fill:none;stroke:#000;stroke-width:3;stroke-linecap:round}
+.c0 .ig2 .sb em{width:auto;height:auto;margin-left:3px;border:0;padding:0 2px;border-radius:2.5px;background:#000;color:#fff;font:700 6px/8px inherit;font-style:normal}
+.c0 .ig2 .tp{position:relative;display:flex;justify-content:center;align-items:center;height:30px}
+.c0 .ig2 .bk{position:absolute;left:7px;top:5px;width:20px;height:20px;border-radius:50%;background:#f3f3f3;display:grid;place-items:center;font-size:13px;line-height:1;color:#000}
+.c0 .ig2 .tt{text-align:center;font-size:6.5px;line-height:1.25;color:#111}
+.c0 .ig2 .tt b{display:block;font-size:8.5px;font-weight:700}
+.c0 .ig2 .igh{display:flex;align-items:center;gap:6px;padding:5px 8px 6px;font-size:8px;font-weight:400;color:#111}
+.c0 .ig2 .igh i{width:20px;height:20px;font-size:8px;line-height:20px}
+.c0 .ig2 .nm{flex:1;line-height:1.25;font-size:7px}
+.c0 .ig2 .nm b{display:block;font-size:8.5px;font-weight:600}
+.c0 .ig2 .mn{width:10px;height:5px;border-top:1.3px solid #000;border-bottom:1.3px solid #000;margin-right:2px}
+.c0 .ig2 .dt{display:flex;justify-content:center;gap:3px;padding:6px 0 2px}
+.c0 .ig2 .dt i{width:4px;height:4px;border-radius:50%;background:#c7c7c7}
+.c0 .ig2 .dt i.on{background:#3797f0}
+.c0 .ig2 .igi{display:flex;gap:9px;padding:3px 9px 5px}
+.c0 .ig2 .igi svg{width:13px;height:13px;stroke:#000;stroke-width:1.9}
+.c0 .ig2 .cap{font-size:8px!important;line-height:1.35;color:#000;padding:0 9px}
+.c0 .ig2 .cap b{font-weight:600}
+.c0 .pz-ig .scr.ig2::before{top:7px;width:24%;margin-left:-12%}
+@media (max-width:860px){.c0 .ig2 .sb{height:13px;padding:4px 7px 0 10px;font-size:5px}.c0 .ig2 .sb .wf{width:6px;height:5px}.c0 .ig2 .sb em{font-size:4px;line-height:5px}.c0 .ig2 .tp{height:18px}.c0 .ig2 .bk{width:12px;height:12px;left:4px;top:3px;font-size:8px}.c0 .ig2 .tt{font-size:4px}.c0 .ig2 .tt b{font-size:5px}.c0 .ig2 .igh{padding:3px 5px;gap:4px}.c0 .ig2 .igh i{width:12px;height:12px;font-size:5px;line-height:12px}.c0 .ig2 .nm{font-size:4.5px}.c0 .ig2 .nm b{font-size:5.5px}.c0 .ig2 .mn{width:6px;height:3px;border-width:1px}.c0 .ig2 .dt{gap:2px;padding:4px 0 1px}.c0 .ig2 .dt i{width:2.5px;height:2.5px}.c0 .ig2 .igi{gap:5px;padding:2px 5px 3px;display:flex}.c0 .ig2 .igi svg{width:8px;height:8px}.c0 .ig2 .cap{font-size:5px!important;padding:0 5px}}
 
 @media (prefers-reduced-motion:reduce){.c0 .pz{transition:none}}
 
@@ -572,11 +616,10 @@ main{overflow-x:clip}
     <div class="fijo">
       <div class="escena" id="escena" data-p="0">
         <div class="mancha" aria-hidden="true"></div>
-        <ol class="marcador" aria-hidden="true"><li class="on">01 Encontrar</li><li>02 Tiempo</li><li>03 Marca</li></ol>
         <!-- 01 · informe de Ram² -->
         <div class="cuadro c0 on">
           <figure class="pz pz-web"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>guía de montaña y escalada</span></div><img src="/img/portada/montana-web.webp" alt="Web de un guía de montaña y escalada hecha por amable: portada con próximas salidas y reservas" width="1400" height="795" loading="lazy"></figure>
-          <figure class="pz pz-ig"><div class="scr"><div class="igh" aria-hidden="true"><i>LB</i>labeltrana<span class="vf"></span><em>···</em></div><img src="/img/portada/redes-post.webp" alt="Publicación de Instagram de una plantilla de restaurante: «Un brindis por vernos.»" width="1080" height="1350" loading="lazy"><div class="igi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-4-7.2 8.5 8.5 0 0 1 4 7.2zM20.5 20.5l-2.2-4.4"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p class="cap" aria-hidden="true"><b>labeltrana</b> Un brindis por vernos.<small>Hace 2 horas</small></p></div></figure>
+          <figure class="pz pz-ig"><div class="scr ig2"><div class="sb" aria-hidden="true"><b>0:55</b><span><i></i><i></i><i></i><i></i><svg class="wf" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/></svg><em>90</em></span></div><div class="tp" aria-hidden="true"><span class="bk">‹</span><span class="tt"><b>Publicaciones</b>labeltrana</span></div><div class="igh" aria-hidden="true"><i>LB</i><span class="nm"><b>labeltrana</b>Hace 2 horas</span><span class="mn"></span></div><img src="/img/portada/redes-post.webp" alt="Publicación de Instagram de una plantilla de restaurante: «Un brindis por vernos.»" width="1080" height="1350" loading="lazy"><div class="dt" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div><div class="igi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-4-7.2 8.5 8.5 0 0 1 4 7.2zM20.5 20.5l-2.2-4.4"/></svg><svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p class="cap" aria-hidden="true"><b>labeltrana</b> Un brindis por vernos. Los buenos ratos se comparten.</p></div></figure>
           <div class="pz pz-res"><div class="gr"><span class="av" aria-hidden="true">M</span><p class="gn">María L.<small>hace 2 días</small></p><svg class="gg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div><p class="gs" aria-label="5/5">★★★★★</p><p class="gt">Nos atendieron genial y reservar fue facilísimo. Repetiremos seguro.</p><span class="ej">Ejemplo</span></div>
         </div>
         <!-- 02 · citas que se organizan solas -->
