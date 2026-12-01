@@ -17,8 +17,6 @@ Amable trabaja en remoto con empresas de toda España y,, también en persona.
 - [AI, but kind: free AI guide for your business](https://amableagencia.com/en/guide/): the same free guide in English, 86-page PDF, no sign-up.
 
 ## Servicios
-- [Webs, reservas y automatización para negocios](https://amableagencia.com/negocios)
-- [Software a medida y automatización con IA para empresas](https://amableagencia.com/empresas)
 - [Diseño web](https://amableagencia.com/diseno-web)
 - [Logos y marca](https://amableagencia.com/diseno-logos)
 - [Reservas online](https://amableagencia.com/reservas-online-negocios)
@@ -125,8 +123,6 @@ Amable trabaja en remoto con empresas de toda España y,, también en persona.
 ## English version
 The whole site is also available in English under https://amableagencia.com/en/ (same content, translated).
 - [Design, custom software and AI automation for businesses and companies](https://amableagencia.com/en/)
-- [Websites, booking and automation for businesses](https://amableagencia.com/en/businesses)
-- [Custom software and AI automation for companies](https://amableagencia.com/en/companies)
 - [Design, website and app projects](https://amableagencia.com/en/projects)
 - [About amable](https://amableagencia.com/en/about)
 - [Privacy · amable.](https://amableagencia.com/en/privacy)
