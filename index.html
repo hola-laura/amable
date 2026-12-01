@@ -378,6 +378,53 @@ main{overflow-x:clip}
   .circ .tres-p .vis{aspect-ratio:16/9}
 }
 @media (prefers-reduced-motion:reduce){.cuadro,.msg,.op,.escena{transition:none}}
+
+/* ── muestra bajo la portada: tres trabajos reales que se enderezan al bajar ── */
+.portada{padding-bottom:clamp(70px,8vw,104px)!important}
+.muestra{position:relative;height:clamp(400px,46vw,600px);margin-top:clamp(28px,3vw,44px);overflow:hidden}
+.mu-in{position:relative;width:min(1120px,100% - 40px);height:100%;margin:0 auto;transform-origin:50% 0%;
+  transform:perspective(1300px) rotateX(var(--mx,0deg)) scale(var(--ms,1));will-change:transform}
+.mu-web{position:absolute;left:14%;right:14%;top:0;border-radius:14px;overflow:hidden;background:#fff;
+  box-shadow:0 50px 100px -40px rgba(0,30,20,.45),0 0 0 1px rgba(0,30,20,.06)}
+.mu-web .bar{height:30px;background:#eef1f3;display:flex;gap:6px;align-items:center;padding:0 12px}
+.mu-web .bar i{width:9px;height:9px;border-radius:50%;background:#cfd6da}
+.mu-web .bar span{margin-left:12px;font-family:var(--mono);font-size:11px;color:#8a979c;background:#fff;border-radius:6px;padding:3px 10px}
+.mu-web img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.mu-movil{position:absolute!important;left:3%;top:22%;width:clamp(140px,15vw,210px)!important;transform:translateY(var(--p1,0px)) rotate(-4deg)}
+.mu-foto{position:absolute;right:1%;top:34%;width:30%;border-radius:16px;overflow:hidden;
+  box-shadow:0 40px 80px -30px rgba(0,30,20,.45);transform:translateY(var(--p2,0px)) rotate(4deg)}
+.mu-foto img{display:block;width:100%}
+.mu-etq{position:absolute;z-index:3;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-radius:14px;padding:9px 13px;font-size:12.5px;line-height:1.3;
+  box-shadow:0 20px 40px -18px rgba(0,30,20,.35);transform:translateY(var(--p3,0px))}
+.mu-etq b{display:block;font-weight:600;font-size:13.5px}
+.mu-etq span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.e1{left:9%;top:12%}.e2{left:42%;top:6%}.e3{right:3%;top:24%}
+.muestra::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,#fff);pointer-events:none}
+
+/* ── en qué respuesta estás ── */
+.marcador{position:absolute;z-index:4;top:calc(4% + 16px);left:16px;display:flex;gap:6px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius:999px;padding:6px}
+.marcador li{list-style:none;font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:6px 11px;border-radius:999px;color:var(--gris);transition:background .3s,color .3s}
+.marcador li.on{background:var(--bosque);color:#fff}
+.paso h2{font-size:clamp(38px,4.6vw,62px)}
+.paso .num{display:flex;align-items:center;gap:10px}
+.paso .num::before{content:"";width:22px;height:1px;background:currentColor;opacity:.6}
+
+/* ── detalles ── */
+.op blockquote b{font-family:var(--sans)}
+.op figcaption{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center}
+.op figcaption::before{content:attr(data-i);grid-row:1/3;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--hielo);color:var(--bosque);font-size:12px;font-weight:600}
+.dicen h2{font-size:clamp(40px,5vw,68px)}
+.circ h2{font-size:clamp(36px,4.4vw,60px)}
+
+@media (max-width:860px){
+  .muestra{height:300px}
+  .mu-in{transform:none}
+  .mu-web{left:6%;right:6%}
+  .mu-movil{width:96px!important;left:0;top:30%}
+  .mu-foto{width:38%;top:44%}
+  .mu-etq{display:none}
+  .marcador{display:none}
+}
 </style>
 </head><body class="ap">
 <link rel="stylesheet" href="/css/shared/menu-2026.css"><nav class="vnav" aria-label="Principal"><a class="vlogo" href="/" aria-label="amable">amable<i class="vpt"></i></a><ul><li class="msub"><a href="/resolvemos">Qué resolvemos</a><div class="msub-p"><a class="msub-d d1" href="/resolvemos#encontrar"><b>Quiero que me encuentren</b><span>Web, Google, redes y reseñas</span></a><a class="msub-d d2" href="/resolvemos#tiempo"><b>Quiero perder menos tiempo</b><span>Reservas, automatización, apps y software</span></a><a class="msub-d d3" href="/resolvemos#marca"><b>Quiero una marca a la altura</b><span>Marca, logo y web nueva</span></a><p class="msub-x"><a href="/aplicaciones-a-medida">Apps a medida</a><a href="/servicios">Todos los servicios</a></p></div></li><li><a href="/proyectos">Proyectos</a></li><li><a href="/servicios">Servicios</a></li></ul><a class="lang" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a><a class="vbtn" href="https://calendar.app.google/tx5x6KwxiNUhJSyn9" target="_blank" rel="noopener">Reservar 15 min</a></nav>
@@ -395,6 +442,18 @@ main{overflow-x:clip}
     </div>
   </header>
 </div>
+
+<!-- 1b · Trabajo real que se endereza al bajar -->
+<section class="muestra" aria-hidden="true">
+  <div class="mu-in" id="mu">
+    <div class="mu-web"><div class="bar"><i></i><i></i><i></i><span>informe · Ram² Immobilien</span></div><img src="/img/ram2-seo/portada-3x2.webp" alt="" width="1200" height="800"></div>
+    <div class="movil mu-movil"><div class="p"><img class="on" src="/img/drivo/inicio.webp" alt=""></div></div>
+    <div class="mu-foto"><img src="/img/vereda/botellas.webp" alt="" width="1800" height="1200"></div>
+    <div class="mu-etq e1"><span>App</span><b>Drivo Test</b></div>
+    <div class="mu-etq e2"><span>SEO local</span><b>Ram² Immobilien</b></div>
+    <div class="mu-etq e3"><span>Marca</span><b>Vereda</b></div>
+  </div>
+</section>
 
 <!-- 2 · Tres respuestas, cada una con su caso real -->
 <section class="hecho" id="resolvemos">
@@ -437,6 +496,7 @@ main{overflow-x:clip}
     <div class="fijo">
       <div class="escena" id="escena" data-p="0">
         <div class="mancha" aria-hidden="true"></div>
+        <ol class="marcador" aria-hidden="true"><li class="on">01 Encontrar</li><li>02 Tiempo</li><li>03 Marca</li></ol>
         <!-- 01 · informe de Ram² -->
         <div class="cuadro c0 on">
           <img class="hoja h1" src="/img/ram2-seo/plan.webp" alt="Informe de SEO de Ram²: plan de doce semanas" width="1100" height="1555">
@@ -468,10 +528,10 @@ main{overflow-x:clip}
     <p class="et" style="color:var(--pizarra);text-align:center">Lo que dicen</p>
     <h2 id="dicen-t">Clientes de <span class="ac">verdad.</span></h2>
     <div class="notas">
-      <figure class="op o1"><p class="est" aria-label="Cinco estrellas">★★★★★</p><blockquote><b>Un cambio enorme en nuestra forma de ofrecer nuestros servicios</b>“La rapidez y la calidad del resultado han transformado por completo nuestra manera de trabajar.”</blockquote><figcaption>David Cabezas<span>CEO de Arco Club Real Estate</span></figcaption></figure>
-      <figure class="op o2"><p class="est" aria-label="Cinco estrellas">★★★★★</p><blockquote><b>amable superó todas mis expectativas</b>“El resultado creativo fue mucho mejor de lo que imaginaba. Supieron entender lo que necesitábamos, aportar ideas originales y adaptarse con facilidad a los cambios, incluso cuando surgían a última hora.”</blockquote><figcaption>Elena Villar<span>CEO de Blue Brick</span></figcaption></figure>
-      <figure class="op o3"><p class="est" aria-label="Cinco estrellas">★★★★★</p><blockquote><b>Muchísimas posibilidades para nuestra marca</b>“Llegamos con unas fotografías hechas con el móvil y una idea bastante sencilla. Nunca imaginé que pudiéramos conseguir una app con un acabado tan profesional. El proceso fue fácil y el resultado, increíble.”</blockquote><figcaption>COO<span>Marca de ropa</span></figcaption></figure>
-      <figure class="op o4"><p class="est" aria-label="Cinco estrellas">★★★★★</p><blockquote><b>Creatividad, calidad y mucho tiempo ahorrado</b>“Trabajar con amable siempre es un placer. Lo que más destacaría es su capacidad para ofrecer soluciones creativas, cuidar cada detalle y adaptarse. Nos han permitido ahorrar muchísimo tiempo.”</blockquote><figcaption>Antonio Ramírez<span>Asset Manager de Ram²</span></figcaption></figure>
+      <figure class="op o1"><p class="est" aria-label="Cinco estrellas">★★★★★</p><blockquote><b>Un cambio enorme en nuestra forma de ofrecer nuestros servicios</b>“La rapidez y la calidad del resultado han transformado por completo nuestra manera de trabajar.”</blockquote><figcaption data-i="DC">David Cabezas<span>CEO de Arco Club Real Estate</span></figcaption></figure>
+      <figure class="op o2"><p class="est" aria-label="Cinco estrellas">★★★★★</p><blockquote><b>amable superó todas mis expectativas</b>“El resultado creativo fue mucho mejor de lo que imaginaba. Supieron entender lo que necesitábamos, aportar ideas originales y adaptarse con facilidad a los cambios, incluso cuando surgían a última hora.”</blockquote><figcaption data-i="EV">Elena Villar<span>CEO de Blue Brick</span></figcaption></figure>
+      <figure class="op o3"><p class="est" aria-label="Cinco estrellas">★★★★★</p><blockquote><b>Muchísimas posibilidades para nuestra marca</b>“Llegamos con unas fotografías hechas con el móvil y una idea bastante sencilla. Nunca imaginé que pudiéramos conseguir una app con un acabado tan profesional. El proceso fue fácil y el resultado, increíble.”</blockquote><figcaption data-i="CO">COO<span>Marca de ropa</span></figcaption></figure>
+      <figure class="op o4"><p class="est" aria-label="Cinco estrellas">★★★★★</p><blockquote><b>Creatividad, calidad y mucho tiempo ahorrado</b>“Trabajar con amable siempre es un placer. Lo que más destacaría es su capacidad para ofrecer soluciones creativas, cuidar cada detalle y adaptarse. Nos han permitido ahorrar muchísimo tiempo.”</blockquote><figcaption data-i="AR">Antonio Ramírez<span>Asset Manager de Ram²</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -555,17 +615,21 @@ catch(x){b.disabled=false;b.firstChild.textContent='Enviar';er.textContent='No s
   var cl=function(v,a,b){return Math.min(b,Math.max(a,v));};
   var pasos=[].slice.call(document.querySelectorAll('.paso')), escena=document.getElementById('escena');
   var cuadros=[].slice.call(document.querySelectorAll('.cuadro')), cz=document.getElementById('cz'), circ=document.getElementById('circ');
-  var actual=-1;
+  var actual=-1, marcas=[].slice.call(document.querySelectorAll('.marcador li')), mu=document.getElementById('mu'), suave=0, obj=0, corre=false;
+  function aplicaMu(){var ee=1-Math.pow(1-suave,2);mu.style.setProperty('--mx',(34*(1-ee))+'deg');mu.style.setProperty('--ms',.92+.08*ee);mu.style.setProperty('--p1',(60*(1-ee)-30)+'px');mu.style.setProperty('--p2',(80*(1-ee)-20)+'px');mu.style.setProperty('--p3',(30*(1-ee))+'px');}
+  function animaMu(){if(corre)return;corre=true;(function f(){suave+=(obj-suave)*.12;aplicaMu();if(Math.abs(obj-suave)>.001)requestAnimationFrame(f);else{suave=obj;aplicaMu();corre=false;}})();}
   function paso(i){
     if(i===actual) return; actual=i;
     pasos.forEach(function(x,j){x.classList.toggle('on',j===i);});
     cuadros.forEach(function(c,j){c.classList.toggle('on',j===i);});
     escena.dataset.p=i;
+    marcas.forEach(function(m,j){m.classList.toggle('on',j===i);});
   }
   function pinta(){
     var vh=innerHeight, i=0;
     pasos.forEach(function(x,j){ if(x.getBoundingClientRect().top<vh*.55) i=j; }); paso(i);
-    if(movil.matches||quieto){ circ.style.setProperty('--r','150%'); circ.style.setProperty('--o',1); escena.style.setProperty('--ex','0deg'); escena.style.setProperty('--es',1); return; }
+    if(movil.matches||quieto){ circ.style.setProperty('--r','150%'); circ.style.setProperty('--o',1); escena.style.setProperty('--ex','0deg'); escena.style.setProperty('--es',1); mu.style.setProperty('--mx','0deg'); mu.style.setProperty('--ms',1); return; }
+    var mr=mu.parentNode.getBoundingClientRect(); obj=cl((vh-mr.top)/(vh*.9),0,1); animaMu();
     var e=escena.getBoundingClientRect(), q=cl((vh-e.top)/(vh*.8),0,1), ee=1-Math.pow(1-q,2);
     escena.style.setProperty('--ex',(26*(1-ee))+'deg'); escena.style.setProperty('--es',.94+.06*ee);
     var z=cz.getBoundingClientRect(), t=cl(-z.top/(z.height-vh),0,1);
