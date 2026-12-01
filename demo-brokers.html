@@ -26,7 +26,8 @@ h1,h2,h3,p{margin:0}
 .top .vuelta{font-size:14px;text-decoration:none;padding:9px 14px;border-radius:999px;border:1px solid rgba(0,72,51,.25)}
 
 /* escenario */
-.escena{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;padding:4px 24px 0;width:min(1440px,100%);margin:0 auto;align-items:start}
+.lienzo{flex:1;display:flex;justify-content:center;align-items:flex-start;padding-top:8px;overflow:hidden}
+.escena{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;width:1392px;flex:none;align-items:start;transform-origin:top center}
 .rot{display:flex;align-items:center;gap:10px;margin:0 0 10px 4px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
 .rot b{font-weight:500;color:var(--tinta)}
 .rot i{width:8px;height:8px;border-radius:50%;background:var(--l-vio)}
@@ -36,7 +37,7 @@ h1,h2,h3,p{margin:0}
 .nav-bar{height:38px;background:#f3f2f7;display:flex;align-items:center;gap:7px;padding:0 14px}
 .nav-bar i{width:10px;height:10px;border-radius:50%;background:#d9d7e3}
 .nav-bar span{margin-left:14px;flex:1;max-width:340px;height:24px;border-radius:7px;background:#fff;font-size:12px;color:var(--l-gris);display:flex;align-items:center;padding:0 10px}
-.app{display:grid;grid-template-columns:200px 1fr;height:min(640px,calc(100vh - 262px));min-height:520px;color:var(--l-tinta)}
+.app{display:grid;grid-template-columns:200px 1fr;height:600px;color:var(--l-tinta)}
 .lado{border-right:1px solid var(--l-lin);padding:20px 14px;display:flex;flex-direction:column;gap:4px}
 .marca{display:flex;align-items:center;gap:9px;font-weight:600;font-size:19px;letter-spacing:-.02em;margin:0 6px 18px}
 .marca svg{flex:none}
@@ -99,6 +100,11 @@ h1,h2,h3,p{margin:0}
 .banco .cifra{font-weight:300;font-size:28px;letter-spacing:-.03em}
 .banco .cifra small{font-size:14px;color:var(--l-gris)}
 .banco p{font-size:13px;color:var(--l-gris)}
+.bn{display:inline-flex;align-items:center;gap:9px}
+.blogo{width:28px;height:28px;border-radius:8px;flex:none;object-fit:cover}
+.nota-b{border-style:dashed;justify-content:center}
+.nota-b p{font-size:12.5px}
+.c-nota{font-size:11.5px;color:var(--l-gris);text-align:center;margin-top:10px;line-height:1.4}
 .banco.elegida{border-color:var(--l-vio);box-shadow:0 0 0 3px rgba(90,62,230,.12)}
 .hitos{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
 .toast{position:absolute;right:24px;bottom:22px;background:var(--l-tinta);color:#fff;border-radius:14px;padding:12px 16px;font-size:13.5px;display:flex;gap:10px;align-items:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);animation:sube .5s cubic-bezier(.2,.7,.2,1)}
@@ -106,8 +112,8 @@ h1,h2,h3,p{margin:0}
 @keyframes sube{from{opacity:0;transform:translateY(12px)}}
 
 /* móvil del cliente */
-.cliente{position:sticky;top:12px}
-.movil{width:360px;height:min(700px,calc(100vh - 226px));min-height:560px;border-radius:52px;background:#0d0d14;padding:10px;box-shadow:0 40px 80px -40px rgba(20,20,60,.6),0 0 0 1.5px #2c2c38 inset;margin:0 auto}
+.cliente{position:relative}
+.movil{width:350px;height:666px;border-radius:52px;background:#0d0d14;padding:10px;box-shadow:0 40px 80px -40px rgba(20,20,60,.6),0 0 0 1.5px #2c2c38 inset;margin:0 auto}
 .pant{position:relative;width:100%;height:100%;border-radius:43px;overflow:hidden;background:#fff;color:var(--l-tinta);display:flex;flex-direction:column}
 .isla{position:absolute;z-index:5;top:10px;left:50%;transform:translateX(-50%);width:104px;height:30px;border-radius:20px;background:#0d0d14}
 .estado-bar{display:flex;justify-content:space-between;padding:16px 28px 0;font-size:13px;font-weight:600;position:relative;z-index:4}
@@ -162,7 +168,7 @@ h1,h2,h3,p{margin:0}
 .fiesta .llave{width:84px;height:84px;border-radius:26px;background:var(--l-lav);display:grid;place-items:center;margin:0 auto 6px}
 
 /* barra de pasos */
-.guia{position:sticky;bottom:0;z-index:30;margin-top:22px;background:rgba(244,240,231,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(0,72,51,.12)}
+.guia{position:sticky;bottom:0;z-index:30;margin-top:16px;background:rgba(244,240,231,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(0,72,51,.12)}
 .guia-in{width:min(1440px,100%);margin:0 auto;padding:16px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
 .puntos{display:flex;gap:6px}
 .puntos button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,72,51,.25);background:transparent;font:500 12px var(--mono);color:var(--gris);padding:0}
@@ -175,6 +181,7 @@ h1,h2,h3,p{margin:0}
 .flechas button{border-radius:999px;padding:14px 22px;font-weight:500;font-size:15px;border:1px solid rgba(0,72,51,.3);background:transparent}
 .flechas .sig{background:var(--bosque);border-color:var(--bosque);color:#fff}
 .flechas button:disabled{opacity:.35;cursor:default}
+@media (min-width:1700px){.guia-in{width:min(2200px,100%)}.texto h2{font-size:clamp(21px,1.25vw,30px)}.texto p{font-size:clamp(15px,.9vw,20px)}.texto .k2{font-size:clamp(11px,.6vw,14px)}.flechas button{font-size:clamp(15px,.85vw,19px);padding:clamp(14px,.9vw,20px) clamp(22px,1.4vw,32px)}.puntos button{width:clamp(30px,1.8vw,40px);height:clamp(30px,1.8vw,40px);font-size:clamp(12px,.7vw,15px)}}
 
 /* cierre */
 .final{position:fixed;inset:0;z-index:40;background:rgba(4,20,15,.55);display:none;align-items:center;justify-content:center;padding:20px}
@@ -197,7 +204,10 @@ h1,h2,h3,p{margin:0}
 /* pantallas pequeñas: pestañas */
 .pestanas{display:none}
 @media (max-width:1000px){
-  .escena{grid-template-columns:1fr;padding:0 14px}
+  .lienzo{display:block;padding:0}
+  .escena{grid-template-columns:1fr;padding:0 14px;width:auto}
+  .app{height:auto}
+  .movil{height:640px}
   .pestanas{display:flex;gap:6px;padding:0 14px 12px;width:100%}
   .pestanas button{flex:1;border:1px solid rgba(0,72,51,.25);background:transparent;border-radius:999px;padding:11px;font-size:14px;font-weight:500}
   .pestanas button.on{background:var(--bosque);color:#fff;border-color:var(--bosque)}
@@ -226,7 +236,7 @@ h1,h2,h3,p{margin:0}
 <body data-v="broker">
 <header class="top">
   <a class="logo" href="/" aria-label="amable">amable<i></i></a>
-  <span class="que">Demo · Portal de clientes para brokers · Broker y datos inventados</span>
+  <span class="que">Demo · Portal de clientes para brokers · Broker, clientes y ofertas inventados</span>
   <a class="vuelta" href="/brokers-hipotecarios">Volver a la página</a>
 </header>
 
@@ -235,7 +245,7 @@ h1,h2,h3,p{margin:0}
   <button type="button" data-ver="cliente" role="tab" aria-selected="false">Lo que ven Ferrán y Carlota</button>
 </div>
 
-<main class="escena">
+<div class="lienzo" id="lienzo"><main class="escena" id="escena">
   <section class="col-broker" aria-label="Lo que ve el broker">
     <p class="rot"><i></i><b>Lo que ve Light</b> · el broker, en su ordenador</p>
     <div class="nav">
@@ -259,7 +269,7 @@ h1,h2,h3,p{margin:0}
     <p class="rot"><i></i><b>Lo que ven Ferrán y Carlota</b> · en su móvil</p>
     <div class="movil"><div class="pant" id="cliente" aria-live="polite"></div></div>
   </section>
-</main>
+</main></div>
 
 <nav class="guia" aria-label="Pasos de la demo">
   <div class="guia-in">
@@ -283,11 +293,12 @@ h1,h2,h3,p{margin:0}
   var B=document.getElementById('broker'),C=document.getElementById('cliente');
   var LOGO='<svg width="22" height="22" viewBox="0 0 26 26"><rect width="26" height="26" rx="8" fill="#5a3ee6"/><path d="M13 5v4M13 17v4M5 13h4M17 13h4M7.3 7.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 7.3l-2.8 2.8M10.1 15.9l-2.8 2.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';
   var OK='✓', MAS='＋';
+  function logo(slug,n){return '<img class="blogo" src="/img/demo-brokers/'+slug+'.webp" alt="'+n+'" width="28" height="28">';}
   function barra(n,t,ok){return '<div class="prog"><div class="barra'+(ok?' okb':'')+'"><i style="width:'+Math.round(n/t*100)+'%"></i></div>'+n+' de '+t+' documentos</div>';}
   function tel(cuerpo,extra){return '<div class="isla"></div><div class="franjas"></div><div class="estado-bar"><span>9:41</span><span>●●● ▮</span></div>'+(extra||'')+'<div class="cuerpo entra">'+cuerpo+'</div>';}
   function cab(){return '<p class="c-marca">'+LOGO+'Light</p>';}
   function lineaTiempo(i){
-    var p=[['Documentos','Subís vuestros papeles'],['Estudio en los bancos','Lo pedimos a 4 bancos'],['Ofertas','Elegís la que os encaja'],['Oferta vinculante','10 días para revisarla'],['Firma en notaría','Y las llaves']];
+    var p=[['Documentos','Subís vuestros papeles'],['Estudio en los bancos','Lo pedimos a 3 bancos'],['Ofertas','Elegís la que os encaja'],['Oferta vinculante','10 días para revisarla'],['Firma en notaría','Y las llaves']];
     return '<div class="pasos">'+p.map(function(x,j){var c=j<i?'ok':(j===i?'ahora':'pend');return '<div class="paso '+c+'"><i>'+(j<i?OK:'')+'</i><div><b>'+x[0]+'</b><small>'+x[1]+'</small></div></div>';}).join('')+'</div>';
   }
   var DOCS=[['DNI','Ferrán'],['DNI','Carlota'],['3 últimas nóminas','Ferrán'],['3 últimas nóminas','Carlota'],['Vida laboral','Ferrán'],['Vida laboral','Carlota'],['Declaración de la renta','Ferrán'],['Declaración de la renta','Carlota'],['Contrato de arras','Los dos'],['Extractos del banco (6 meses)','Los dos']];
@@ -318,23 +329,23 @@ h1,h2,h3,p{margin:0}
     {t:'Light recuerda lo que falta, sin perseguir',p:'En el expediente, el broker ve qué falta de cada titular. Pulsa «Recordar» y a Carlota le llega el aviso con el enlace para subirlo.',
      b:function(){return detCab('Documentos')+'<div class="det"><div class="tarjeta"><div class="fila"><p class="k">Documentos · 7 de 10</p><button type="button" class="btn pul" data-sig>Recordar lo que falta</button></div><div style="margin-top:8px">'+listaB([5,7,9])+'</div></div><div class="tarjeta"><p class="k">Actividad</p><div class="act"><p><i></i><span>Invitación abierta por Ferrán<small>Ayer, 9:44</small></span></p><p><i></i><span>7 documentos recibidos<small>Ayer, 9:58</small></span></p><p><i></i><span>Faltan 3 desde ayer<small>Hoy</small></span></p></div></div></div>';},
      c:function(){return tel(cab()+'<h2 class="c-h">Vuestros documentos</h2><p class="c-p">7 de 10. Os quedan 3.</p>'+listaC([5,7,9],true),'<div class="aviso"><span class="ap">'+LOGO+'</span><div><b>Light <small>ahora</small></b><p>Carlota, te faltan tu vida laboral y tu declaración de la renta. Súbelas aquí en un minuto.</p></div></div>');}},
-    {t:'Papeles completos: a los bancos',p:'Con los 10 documentos, Light envía el expediente a 4 bancos. Los clientes ven que está en estudio y que no tienen que hacer nada.',
-     b:function(){return detCab('Estudio en los bancos')+'<div class="tarjeta" style="margin-top:18px"><div class="fila"><p class="k">Documentos</p><span class="pill ok">10 de 10 · completos</span></div><div style="margin-top:12px">'+barra(10,10,true)+'</div></div><div class="bancos entra">'+['Banco A','Banco B','Banco C','Banco D'].map(function(n){return '<div class="banco"><div class="fila"><b>'+n+'</b><span class="pill gr">Enviado hoy</span></div><p>Esperando respuesta</p></div>';}).join('')+'</div>'+'<div class="toast"><i>✓</i>Expediente enviado a 4 bancos</div>';},
-     c:function(){return tel(cab()+'<h2 class="c-h">Lo estamos estudiando con 4 bancos</h2><p class="c-p">Ya tenemos todo. Ahora no tenéis que hacer nada: os avisamos en cuanto respondan.</p><div class="c-tarj">'+lineaTiempo(1)+'</div>');}},
-    {t:'Llegan las ofertas',p:'Light compara las respuestas y comparte las dos mejores. Los clientes las ven explicadas en claro y eligen desde el móvil.',
+    {t:'Papeles completos: a los bancos',p:'Con los 10 documentos, Light envía el expediente a Santander, CaixaBank e ING. Los clientes ven que está en estudio y que no tienen que hacer nada.',
+     b:function(){return detCab('Estudio en los bancos')+'<div class="tarjeta" style="margin-top:18px"><div class="fila"><p class="k">Documentos</p><span class="pill ok">10 de 10 · completos</span></div><div style="margin-top:12px">'+barra(10,10,true)+'</div></div><div class="bancos entra">'+[['Santander','santander'],['CaixaBank','caixabank'],['ING','ing']].map(function(x){var n=x[0];return '<div class="banco"><div class="fila"><b class="bn">'+logo(x[1],n)+n+'</b><span class="pill gr">Enviado hoy</span></div><p>Esperando respuesta</p></div>';}).join('')+'</div>'+'<div class="toast"><i>✓</i>Expediente enviado a 3 bancos</div>';},
+     c:function(){return tel(cab()+'<h2 class="c-h">Lo estamos estudiando con 3 bancos</h2><p class="c-p">Ya tenemos todo. Ahora no tenéis que hacer nada: os avisamos en cuanto respondan.</p><div class="c-tarj">'+lineaTiempo(1)+'</div>');}},
+    {t:'Llegan las ofertas',p:'Light compara las respuestas y comparte las dos mejores. Los clientes las ven explicadas en claro y eligen desde el móvil. (Ofertas inventadas: no son reales de estos bancos.)',
      b:function(){return detCab('Ofertas')+'<div class="bancos">'+
-       '<div class="banco elegida"><div class="fila"><b>Banco A</b><span class="pill ok">Aprobada</span></div><p class="cifra">1.068 € <small>al mes</small></p><p>Fija al 2,45 % · 30 años</p></div>'+
-       '<div class="banco"><div class="fila"><b>Banco B</b><span class="pill ok">Aprobada</span></div><p class="cifra">1.019 € <small>al mes</small></p><p>Mixta: 2,10 % los 10 primeros años; después, euríbor + 0,75 %</p></div>'+
-       '<div class="banco"><div class="fila"><b>Banco C</b><span class="pill am">Estudiando</span></div><p>Respuesta prevista esta semana</p></div>'+
-       '<div class="banco"><div class="fila"><b>Banco D</b><span class="pill no">No aprobada</span></div><p>No financia más del 70 %</p></div></div>'+
-       '<div class="fila" style="margin-top:18px;justify-content:flex-end"><span class="pill vio">Compartidas con los clientes: A y B</span></div>';},
+       '<div class="banco elegida"><div class="fila"><b class="bn">'+logo('santander','Santander')+'Santander</b><span class="pill ok">Aprobada</span></div><p class="cifra">1.068 € <small>al mes</small></p><p>Fija al 2,45 % · 30 años</p></div>'+
+       '<div class="banco"><div class="fila"><b class="bn">'+logo('caixabank','CaixaBank')+'CaixaBank</b><span class="pill ok">Aprobada</span></div><p class="cifra">1.019 € <small>al mes</small></p><p>Mixta: 2,10 % los 10 primeros años; después, euríbor + 0,75 %</p></div>'+
+       '<div class="banco"><div class="fila"><b class="bn">'+logo('ing','ING')+'ING</b><span class="pill am">Estudiando</span></div><p>Respuesta prevista esta semana</p></div>'+
+       '<div class="banco nota-b"><p>Datos inventados para esta demo: no son ofertas reales de estos bancos ni trabajamos con ellos.</p></div></div>'+
+       '<div class="fila" style="margin-top:18px;justify-content:flex-end"><span class="pill vio">Compartidas con los clientes: Santander y CaixaBank</span></div>';},
      c:function(){return tel(cab()+'<h2 class="c-h">Tenéis 2 ofertas</h2><p class="c-p">Os las explicamos sin letra pequeña. Elegid la que os dé más tranquilidad.</p>'+
-       '<div class="oferta sel"><p class="k">Banco A · Fija</p><p class="c-num" style="margin-top:6px">1.068 € <small>al mes</small></p><p>Pagáis siempre lo mismo durante los 30 años, aunque suba el euríbor.</p></div>'+
-       '<div class="oferta"><p class="k">Banco B · Mixta</p><p class="c-num" style="margin-top:6px">1.019 € <small>al mes</small></p><p>Los 10 primeros años pagáis menos. Después, la cuota cambia con el euríbor.</p></div>'+
-       '<button type="button" class="c-btn" data-sig>Elegimos la fija</button>');}},
+       '<div class="oferta sel"><p class="k bn">'+logo('santander','Santander')+'Santander · Fija</p><p class="c-num" style="margin-top:6px">1.068 € <small>al mes</small></p><p>Pagáis siempre lo mismo durante los 30 años, aunque suba el euríbor.</p></div>'+
+       '<div class="oferta"><p class="k bn">'+logo('caixabank','CaixaBank')+'CaixaBank · Mixta</p><p class="c-num" style="margin-top:6px">1.019 € <small>al mes</small></p><p>Los 10 primeros años pagáis menos. Después, la cuota cambia con el euríbor.</p></div>'+
+       '<button type="button" class="c-btn" data-sig>Elegimos la fija</button><p class="c-nota">Datos inventados para esta demo: no son ofertas reales de estos bancos ni trabajamos con ellos.</p>');}},
     {t:'Oferta vinculante y notaría',p:'El banco emite la oferta vinculante (FEIN). La ley da al menos 10 días para revisarla, y antes de firmar hay que pasar por la notaría. El portal se lo recuerda.',
-     b:function(){return detCab('Oferta vinculante')+'<div class="det"><div class="tarjeta"><p class="k">Oferta elegida</p><p style="font-weight:300;font-size:30px;letter-spacing:-.03em;margin-top:8px">Banco A · 1.068 € al mes</p><p class="sub">Fija al 2,45 % · 30 años</p><div class="hitos"><span class="pill ok">FEIN emitida · 20 nov</span><span class="pill vio">Notaría · 30 nov</span><span class="pill gr">Firma · 1 dic</span></div></div><div class="tarjeta"><p class="k">Actividad</p><div class="act"><p><i></i><span>Los clientes eligieron la oferta fija<small>18 nov</small></span></p><p><i></i><span>FEIN enviada a los clientes<small>20 nov</small></span></p><p><i></i><span>Recordatorio de notaría programado<small>29 nov</small></span></p></div></div></div>';},
-     c:function(){return tel(cab()+'<h2 class="c-h">Vuestra oferta vinculante</h2><p class="c-p">La ley os da al menos 10 días para revisarla con calma antes de firmar.</p><div class="c-tarj"><p class="k">Banco A · Fija</p><p class="c-num" style="margin-top:6px">1.068 € <small>al mes</small></p><button type="button" class="c-btn sec" style="margin-top:12px">Ver la oferta (FEIN)</button></div><div class="c-tarj"><p class="k">Antes de firmar</p><p style="font-size:15px;margin-top:8px;font-weight:500">Cita en la notaría · lunes 30, 10:00</p><p class="c-p" style="margin-top:4px">El notario os explica la hipoteca y resuelve vuestras dudas.</p></div><div class="c-tarj">'+lineaTiempo(3)+'</div>');}},
+     b:function(){return detCab('Oferta vinculante')+'<div class="det"><div class="tarjeta"><p class="k">Oferta elegida</p><p style="font-weight:300;font-size:30px;letter-spacing:-.03em;margin-top:8px">Santander · 1.068 € al mes</p><p class="sub">Fija al 2,45 % · 30 años</p><div class="hitos"><span class="pill ok">FEIN emitida · 20 nov</span><span class="pill vio">Notaría · 30 nov</span><span class="pill gr">Firma · 1 dic</span></div></div><div class="tarjeta"><p class="k">Actividad</p><div class="act"><p><i></i><span>Los clientes eligieron la oferta fija<small>18 nov</small></span></p><p><i></i><span>FEIN enviada a los clientes<small>20 nov</small></span></p><p><i></i><span>Recordatorio de notaría programado<small>29 nov</small></span></p></div></div></div>';},
+     c:function(){return tel(cab()+'<h2 class="c-h">Vuestra oferta vinculante</h2><p class="c-p">La ley os da al menos 10 días para revisarla con calma antes de firmar.</p><div class="c-tarj"><p class="k bn">'+logo('santander','Santander')+'Santander · Fija</p><p class="c-num" style="margin-top:6px">1.068 € <small>al mes</small></p><button type="button" class="c-btn sec" style="margin-top:12px">Ver la oferta (FEIN)</button></div><div class="c-tarj"><p class="k">Antes de firmar</p><p style="font-size:15px;margin-top:8px;font-weight:500">Cita en la notaría · lunes 30, 10:00</p><p class="c-p" style="margin-top:4px">El notario os explica la hipoteca y resuelve vuestras dudas.</p></div><div class="c-tarj">'+lineaTiempo(3)+'</div>');}},
     {t:'Firmada',p:'Ferrán y Carlota firman y tienen sus llaves. El expediente queda cerrado y con todo guardado en un solo sitio.',
      b:function(){return '<div class="fila"><div><h1>Expedientes</h1><p class="sub">3 activos · 1 cerrado hoy</p></div><button type="button" class="btn sec">Nuevo expediente</button></div>'+tabla(['Firmada',10,'<span class="pill ok">Cerrado ✓</span>'])+'<div class="toast"><i>✓</i>Ferrán y Carlota han firmado</div>';},
      c:function(){return tel(cab()+'<div class="fiesta"><div class="llave"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5a3ee6" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></div><h2 class="c-h">¡Enhorabuena, ya tenéis casa!</h2><p class="c-p">Firmado el 1 de diciembre. Todos vuestros documentos y la escritura quedan aquí guardados.</p></div><div class="c-tarj">'+lineaTiempo(5)+'</div><button type="button" class="c-btn sec">Valorar a Light</button>');}}
@@ -364,7 +375,17 @@ h1,h2,h3,p{margin:0}
   document.getElementById('otra').addEventListener('click',function(){fin.classList.remove('on');i=0;pinta();});
   addEventListener('keydown',function(e){ if(fin.classList.contains('on')){ if(e.key==='Escape') fin.classList.remove('on'); return; } if(e.key==='ArrowRight') avanza(); if(e.key==='ArrowLeft') vuelve(); });
   [].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(b){b.addEventListener('click',function(){document.body.dataset.v=b.dataset.ver;[].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b);});});});
-  pinta();
+  var lz=document.getElementById('lienzo'),es=document.getElementById('escena');
+  function ajusta(){
+    if(innerWidth<=1000){es.style.transform='';lz.style.height='';return;}
+    var arriba=document.querySelector('.top').offsetHeight, abajo=document.querySelector('.guia').offsetHeight;
+    var alto=es.offsetHeight, hueco=innerHeight-arriba-abajo-40;
+    var esc=Math.min((innerWidth-48)/1392, hueco/alto); esc=Math.max(esc,.55);
+    es.style.transform='scale('+esc+')'; lz.style.height=Math.ceil(alto*esc+16)+'px';
+  }
+  addEventListener('resize',ajusta);
+  pinta(); ajusta();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(ajusta);
 })();
 </script>
 </body></html>
