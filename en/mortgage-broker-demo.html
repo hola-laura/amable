@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Demo: client portal for mortgage brokers | Amable</title><meta name="description" content="amable demo: how a mortgage broker works with a client portal, step by step. Made-up broker and data."><link rel="canonical" href="https://amableagencia.com/en/mortgage-broker-demo"><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#004833"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Serif+Display:ital@1&family=Young+Serif&display=swap" rel="stylesheet">
+<script src="/analytics-consent.js?v=3" defer></script>
+<style>
+/* Demo para brokers. Marco de amable (Bosque, Papel) y, dentro, la marca inventada «Light» (violeta y lavanda, titulares finos y franjas de color, con el aire de Lightyear, sin copiar su marca). */
+:root{
+  --bosque:#004833;--papel:#F4F0E7;--hielo:#DFE9EC;--tinta:#13201b;--gris:#5b6a64;
+  --l-tinta:#17172f;--l-gris:#6b6b85;--l-vio:#5a3ee6;--l-vio2:#7d66ee;--l-lav:#f1eefe;--l-lin:#e8e6f3;--l-ok:#1d7f4a;--l-okf:#e6f5ec;--l-no:#b3261e;--l-nof:#fbeaea;--l-am:#a86a00;--l-amf:#fdf3df;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--sans);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--l-vio);outline-offset:3px}
+
+/* barra de amable */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px}
+.top .logo{font:400 22px/1 "Young Serif",Georgia,serif;text-decoration:none;color:var(--tinta)}
+.top .logo i{display:inline-block;width:.16em;height:.16em;border-radius:50%;background:var(--bosque);margin-left:.04em}
+.top .que{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.top .vuelta{font-size:14px;text-decoration:none;padding:9px 14px;border-radius:999px;border:1px solid rgba(0,72,51,.25)}
+
+/* escenario */
+.lienzo{flex:1;display:flex;justify-content:center;align-items:flex-start;padding-top:8px;overflow:hidden}
+.escena{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;width:1392px;flex:none;align-items:start;transform-origin:top center}
+.rot{display:flex;align-items:center;gap:10px;margin:0 0 10px 4px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.rot b{font-weight:500;color:var(--tinta)}
+.rot i{width:8px;height:8px;border-radius:50%;background:var(--l-vio)}
+
+/* navegador del broker */
+.nav{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 30px 70px -40px rgba(20,20,60,.45),0 0 0 1px rgba(23,23,47,.06)}
+.nav-bar{height:38px;background:#f3f2f7;display:flex;align-items:center;gap:7px;padding:0 14px}
+.nav-bar i{width:10px;height:10px;border-radius:50%;background:#d9d7e3}
+.nav-bar span{margin-left:14px;flex:1;max-width:340px;height:24px;border-radius:7px;background:#fff;font-size:12px;color:var(--l-gris);display:flex;align-items:center;padding:0 10px}
+.app{display:grid;grid-template-columns:200px 1fr;height:600px;color:var(--l-tinta)}
+.lado{border-right:1px solid var(--l-lin);padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.marca{display:flex;align-items:center;gap:9px;font-weight:600;font-size:19px;letter-spacing:-.02em;margin:0 6px 18px}
+.marca svg{flex:none}
+.lado a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:14px;text-decoration:none;color:var(--l-gris)}
+.lado a.on{background:var(--l-lav);color:var(--l-vio);font-weight:500}
+.lado a em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:10.5px;background:var(--l-vio);color:#fff;border-radius:99px;padding:2px 7px}
+.lado .yo{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--l-gris);padding:8px}
+.lado .yo b{width:28px;height:28px;border-radius:50%;background:#dcd6fb;color:var(--l-vio);display:grid;place-items:center;font-size:12px}
+.cont{overflow:auto;padding:26px 30px;position:relative}
+.cont h1{font-weight:300;font-size:32px;letter-spacing:-.03em;line-height:1.1}
+.cont .sub{color:var(--l-gris);font-size:14px;margin-top:6px}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.miga{font-size:13px;color:var(--l-gris);margin-bottom:10px}
+.miga b{font-weight:500;color:var(--l-vio)}
+
+.tarjeta{border:1px solid var(--l-lin);border-radius:16px;padding:18px;background:#fff}
+.k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--l-gris)}
+.btn{border:0;border-radius:999px;padding:11px 18px;font-weight:500;font-size:14px;background:var(--l-vio);color:#fff;white-space:nowrap}
+.btn.sec{background:var(--l-lav);color:var(--l-vio)}
+.btn.pul{animation:pulso 1.8s ease-in-out infinite}
+@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(90,62,230,.45)}50%{box-shadow:0 0 0 8px rgba(90,62,230,0)}}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.pill.vio{background:var(--l-lav);color:var(--l-vio)}.pill.ok{background:var(--l-okf);color:var(--l-ok)}.pill.no{background:var(--l-nof);color:var(--l-no)}.pill.am{background:var(--l-amf);color:var(--l-am)}.pill.gr{background:#f1f1f4;color:var(--l-gris)}
+
+/* formulario */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo label{font-size:12.5px;color:var(--l-gris)}
+.campo div{border:1px solid var(--l-lin);border-radius:12px;padding:12px 14px;font-size:15px;background:#fcfcfe}
+.campo.ancho{grid-column:1/-1}
+
+/* tabla de expedientes */
+.tabla{margin-top:20px;border:1px solid var(--l-lin);border-radius:16px;overflow:hidden}
+.tr{display:grid;grid-template-columns:1.5fr 1fr 1.3fr 1.1fr;gap:12px;align-items:center;padding:14px 18px;border-top:1px solid var(--l-lin);font-size:14px}
+.tr:first-child{border-top:0}
+.tr.th{background:#faf9fd;font-size:12px;color:var(--l-gris);padding:10px 18px}
+.tr b{font-weight:500}
+.tr small{display:block;color:var(--l-gris);font-size:12px}
+.barra{height:6px;border-radius:99px;background:var(--l-lin);overflow:hidden}
+.barra i{display:block;height:100%;background:var(--l-vio);border-radius:99px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.barra.okb i{background:var(--l-ok)}
+.prog{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--l-gris)}
+
+/* detalle del expediente */
+.det{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:18px}
+.docs{display:flex;flex-direction:column}
+.doc{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--l-lin);font-size:14px}
+.doc:first-of-type{border-top:0}
+.doc .ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--l-okf);color:var(--l-ok);font-size:14px}
+.doc.falta .ic{background:var(--l-amf);color:var(--l-am)}
+.doc span{flex:1}
+.doc small{color:var(--l-gris);font-size:12px}
+.act{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.act p{font-size:13px;line-height:1.4;display:flex;gap:10px}
+.act p i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--l-vio);margin-top:6px}
+.act p small{display:block;color:var(--l-gris);font-size:11.5px}
+.bancos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.banco{border:1px solid var(--l-lin);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.banco .fila b{font-weight:500}
+.banco .cifra{font-weight:300;font-size:28px;letter-spacing:-.03em}
+.banco .cifra small{font-size:14px;color:var(--l-gris)}
+.banco p{font-size:13px;color:var(--l-gris)}
+.bn{display:inline-flex;align-items:center;gap:9px}
+.blogo{width:28px;height:28px;border-radius:8px;flex:none;object-fit:cover}
+.nota-b{border-style:dashed;justify-content:center}
+.nota-b p{font-size:12.5px}
+.c-nota{font-size:11.5px;color:var(--l-gris);text-align:center;margin-top:10px;line-height:1.4}
+.banco.elegida{border-color:var(--l-vio);box-shadow:0 0 0 3px rgba(90,62,230,.12)}
+.hitos{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.toast{position:absolute;right:24px;bottom:22px;background:var(--l-tinta);color:#fff;border-radius:14px;padding:12px 16px;font-size:13.5px;display:flex;gap:10px;align-items:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);animation:sube .5s cubic-bezier(.2,.7,.2,1)}
+.toast i{width:18px;height:18px;border-radius:50%;background:var(--l-ok);display:grid;place-items:center;font-style:normal;font-size:11px}
+@keyframes sube{from{opacity:0;transform:translateY(12px)}}
+
+/* móvil del cliente */
+.cliente{position:relative}
+.movil{width:350px;height:666px;border-radius:52px;background:#0d0d14;padding:10px;box-shadow:0 40px 80px -40px rgba(20,20,60,.6),0 0 0 1.5px #2c2c38 inset;margin:0 auto}
+.pant{position:relative;width:100%;height:100%;border-radius:43px;overflow:hidden;background:#fff;color:var(--l-tinta);display:flex;flex-direction:column}
+.isla{position:absolute;z-index:5;top:10px;left:50%;transform:translateX(-50%);width:104px;height:30px;border-radius:20px;background:#0d0d14}
+.estado-bar{display:flex;justify-content:space-between;padding:16px 28px 0;font-size:13px;font-weight:600;position:relative;z-index:4}
+.cuerpo{flex:1;overflow:auto;padding:18px 20px 22px;position:relative;z-index:2}
+.cuerpo::-webkit-scrollbar{display:none}
+.franjas{position:absolute;inset:0 0 auto 0;height:210px;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(125,102,238,.0) 0 14px,rgba(125,102,238,.22) 14px 22px,rgba(240,170,210,.18) 22px 30px,rgba(125,102,238,0) 30px 44px);
+  -webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);filter:blur(5px)}
+.c-marca{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.c-h{font-weight:300;font-size:30px;letter-spacing:-.03em;line-height:1.08;margin:18px 0 6px}
+.c-p{font-size:14px;color:var(--l-gris);line-height:1.45}
+.c-tarj{border:1px solid var(--l-lin);border-radius:18px;padding:15px;margin-top:14px;background:#fff}
+.c-num{font-weight:300;font-size:34px;letter-spacing:-.035em;line-height:1}
+.c-num small{font-size:14px;color:var(--l-gris);letter-spacing:0}
+.pasos{display:flex;flex-direction:column;gap:0;margin-top:6px}
+.paso{display:flex;gap:12px;align-items:flex-start;padding:9px 0;font-size:14px;position:relative}
+.paso::before{content:"";position:absolute;left:10px;top:30px;bottom:-9px;width:2px;background:var(--l-lin)}
+.paso:last-child::before{display:none}
+.paso i{flex:none;position:relative;z-index:1;width:22px;height:22px;border-radius:50%;border:2px solid #d6d4e2;background:#fff;display:grid;place-items:center;font-style:normal;font-size:11px}
+.paso.ok i{background:var(--l-vio);border-color:var(--l-vio);color:#fff}
+.paso.ok::before{background:var(--l-vio)}
+.paso.ahora i{border-color:var(--l-vio);box-shadow:0 0 0 4px rgba(90,62,230,.15)}
+.paso.ahora b{color:var(--l-vio)}
+.paso b{font-weight:500;display:block}
+.paso small{color:var(--l-gris);font-size:12.5px}
+.paso.pend{color:#9a99ad}
+.c-doc{display:flex;align-items:center;gap:11px;padding:10px 0;border-top:1px solid var(--l-lin);font-size:14px}
+.c-doc:first-child{border-top:0}
+.c-doc .ic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--l-okf);color:var(--l-ok);font-size:13px}
+.c-doc span{flex:1;line-height:1.3}
+.c-doc span small{display:block;font-size:11.5px;color:var(--l-gris)}
+.c-doc .subir{border:0;border-radius:99px;background:var(--l-vio);color:#fff;font-size:12.5px;font-weight:500;padding:7px 13px}
+.c-doc.falta .ic{background:var(--l-lav);color:var(--l-vio)}
+.c-btn{display:block;width:100%;border:0;border-radius:999px;background:var(--l-vio);color:#fff;font-weight:500;font-size:15px;padding:15px;margin-top:16px}
+.c-btn.sec{background:var(--l-lav);color:var(--l-vio)}
+.oferta{border:1px solid var(--l-lin);border-radius:18px;padding:14px;margin-top:12px}
+.oferta.sel{border-color:var(--l-vio);box-shadow:0 0 0 3px rgba(90,62,230,.12)}
+.oferta .c-num{font-size:30px}
+.oferta p{font-size:13px;color:var(--l-gris);margin-top:6px;line-height:1.4}
+.aviso{position:absolute;z-index:6;left:12px;right:12px;top:50px;background:rgba(250,250,252,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:22px;padding:12px 14px;box-shadow:0 20px 40px -18px rgba(0,0,0,.4);display:flex;gap:11px;animation:baja .6s cubic-bezier(.2,.7,.2,1)}
+.aviso .ap{flex:none;width:36px;height:36px;border-radius:10px;background:var(--l-vio);display:grid;place-items:center}
+.aviso b{font-size:13.5px;display:flex;justify-content:space-between;font-weight:600}
+.aviso b small{font-weight:400;color:var(--l-gris);font-size:12px}
+.aviso p{font-size:13.5px;line-height:1.35;margin-top:2px}
+@keyframes baja{from{opacity:0;transform:translateY(-16px)}}
+.aviso.abajo{top:auto;bottom:40%}
+.pant:has(.bloqueo) .estado-bar{color:#fff}
+.bloqueo{position:absolute;inset:0;z-index:3;background:linear-gradient(160deg,#2b2160,#5a3ee6 55%,#c98ab9);color:#fff;display:flex;flex-direction:column;align-items:center;padding-top:90px}
+.bloqueo .hora{font-weight:300;font-size:76px;letter-spacing:-.04em;line-height:1}
+.bloqueo .dia{font-size:15px;opacity:.85;margin-top:6px}
+.fiesta{text-align:center;padding-top:30px}
+.fiesta .llave{width:84px;height:84px;border-radius:26px;background:var(--l-lav);display:grid;place-items:center;margin:0 auto 6px}
+
+/* barra de pasos */
+.guia{position:sticky;bottom:0;z-index:30;margin-top:16px;background:rgba(244,240,231,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(0,72,51,.12)}
+.guia-in{width:min(1440px,100%);margin:0 auto;padding:16px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
+.puntos{display:flex;gap:6px}
+.puntos button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,72,51,.25);background:transparent;font:500 12px var(--mono);color:var(--gris);padding:0}
+.puntos button.on{background:var(--bosque);border-color:var(--bosque);color:#fff}
+.puntos button.hecho{background:var(--hielo);border-color:var(--hielo);color:var(--bosque)}
+.texto .k2{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.texto h2{font-size:21px;font-weight:600;letter-spacing:-.02em;margin-top:3px}
+.texto p{font-size:15px;color:var(--gris);margin-top:3px;max-width:70ch}
+.flechas{display:flex;gap:10px}
+.flechas button{border-radius:999px;padding:14px 22px;font-weight:500;font-size:15px;border:1px solid rgba(0,72,51,.3);background:transparent}
+.flechas .sig{background:var(--bosque);border-color:var(--bosque);color:#fff}
+.flechas button:disabled{opacity:.35;cursor:default}
+@media (min-width:1700px){.guia-in{width:min(2200px,100%)}.texto h2{font-size:clamp(21px,1.25vw,30px)}.texto p{font-size:clamp(15px,.9vw,20px)}.texto .k2{font-size:clamp(11px,.6vw,14px)}.flechas button{font-size:clamp(15px,.85vw,19px);padding:clamp(14px,.9vw,20px) clamp(22px,1.4vw,32px)}.puntos button{width:clamp(30px,1.8vw,40px);height:clamp(30px,1.8vw,40px);font-size:clamp(12px,.7vw,15px)}}
+
+/* cierre */
+.final{position:fixed;inset:0;z-index:40;background:rgba(4,20,15,.55);display:none;align-items:center;justify-content:center;padding:20px}
+.final.on{display:flex}
+.final-in{background:#fff;border-radius:28px;padding:44px;max-width:520px;text-align:center}
+.final-in h2{font-size:34px;font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.final-in h2 em{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+.final-in p{color:var(--gris);margin:14px 0 26px;font-size:16px;line-height:1.5}
+.final-in .bts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.final-in a{text-decoration:none;border-radius:999px;padding:15px 22px;font-weight:500;font-size:15px}
+.final-in .a1{background:var(--bosque);color:#fff}
+.final-in .a2{border:1px solid rgba(0,72,51,.3);color:var(--bosque)}
+.final-in button{margin-top:18px;border:0;background:none;color:var(--gris);font-size:14px;text-decoration:underline}
+
+
+/* tour guiado (wizard) en ordenador */
+.foco{position:fixed;z-index:34;border-radius:16px;pointer-events:none;box-shadow:0 0 0 9999px rgba(8,10,28,.42),0 0 0 3px rgba(255,255,255,.9);opacity:0;transition:left .4s cubic-bezier(.2,.7,.2,1),top .4s cubic-bezier(.2,.7,.2,1),width .4s,height .4s,opacity .3s}
+.foco.on{opacity:1}
+.tour{position:fixed;z-index:36;width:330px;background:#fff;color:var(--tinta);border-radius:18px;padding:18px 20px 16px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
+.tour.on{opacity:1;transform:none;pointer-events:auto}
+.t-flecha{position:absolute;width:16px;height:16px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.tour[data-lado="izq"] .t-flecha{right:-7px;margin-top:-8px}
+.tour[data-lado="der"] .t-flecha{left:-7px;margin-top:-8px}
+.tour[data-lado="abajo"] .t-flecha{top:-7px;margin-left:-8px}
+.tour[data-lado="arriba"] .t-flecha{bottom:-7px;margin-left:-8px}
+.t-cab{display:flex;align-items:center;gap:12px}
+.t-n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);white-space:nowrap}
+.t-prog{flex:1;height:4px;border-radius:9px;background:var(--hielo);overflow:hidden}
+.t-prog i{display:block;height:100%;background:var(--bosque);border-radius:9px;transition:width .4s}
+.tour h3{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:12px 0 6px}
+.t-x{font-size:15px;line-height:1.45;color:var(--gris)}
+.t-b{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.t-b button{border-radius:999px;padding:10px 16px;font-weight:500;font-size:14px;border:1px solid rgba(0,72,51,.25);background:transparent}
+.t-b button:disabled{opacity:.35;cursor:default}
+.t-b .t-sig{background:var(--bosque);border-color:var(--bosque);color:#fff}
+@media (min-width:1001px){.guia{display:none}}
+@media (min-width:1700px){.tour{width:clamp(330px,19vw,460px);padding:22px 24px 20px}.tour h3{font-size:clamp(19px,1.15vw,26px)}.t-x{font-size:clamp(15px,.9vw,19px)}.t-n{font-size:clamp(11px,.6vw,13px)}.t-b button{font-size:clamp(14px,.8vw,17px);padding:clamp(10px,.6vw,13px) clamp(16px,1vw,22px)}}
+@media (max-width:1000px){.tour,.foco{display:none}}
+.brilla{animation:brilla 1.4s ease-out}
+@keyframes brilla{0%{box-shadow:0 0 0 0 rgba(90,62,230,.5)}100%{box-shadow:0 0 0 14px rgba(90,62,230,0)}}
+.entra{animation:entra .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+
+/* pantallas pequeñas: pestañas */
+.pestanas{display:none}
+@media (max-width:1000px){
+  .lienzo{display:block;padding:0}
+  .escena{grid-template-columns:1fr;padding:0 14px;width:auto}
+  .app{height:auto}
+  .movil{height:640px}
+  .pestanas{display:flex;gap:6px;padding:0 14px 12px;width:100%}
+  .pestanas button{flex:1;border:1px solid rgba(0,72,51,.25);background:transparent;border-radius:999px;padding:11px;font-size:14px;font-weight:500}
+  .pestanas button.on{background:var(--bosque);color:#fff;border-color:var(--bosque)}
+  body[data-v="cliente"] .col-broker,body[data-v="broker"] .col-cliente{display:none}
+  .app{grid-template-columns:1fr;height:auto;min-height:0}
+  .lado{display:none}
+  .cont{padding:20px}
+  .det,.bancos,.form{grid-template-columns:1fr}
+  .tr{grid-template-columns:1.4fr 1fr;row-gap:8px}
+  .tr .c3,.tr .c4{display:none}
+  .tr.th .c3,.tr.th .c4{display:none}
+  .cliente{position:static}
+  .movil{width:min(360px,100%)}
+  .guia-in{grid-template-columns:1fr;gap:12px;padding:14px}
+  .puntos{display:none}
+  .texto p{display:none}
+  .texto h2{font-size:17px}
+  .flechas button{padding:12px 18px}
+  .rot{font-size:10.5px}
+  .flechas{justify-content:space-between}
+  .top .que{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-v="broker">
+<header class="top">
+  <a class="logo" href="/" aria-label="amable">amable<i></i></a>
+  <span class="que">Demo · Client portal for mortgage brokers · Made-up broker, clients and offers</span>
+  <a class="vuelta" href="/en/mortgage-brokers">Back to the page</a>
+</header>
+
+<div class="pestanas" role="tablist" aria-label="Which view to see">
+  <button type="button" data-ver="broker" class="on" role="tab" aria-selected="true">What Light sees</button>
+  <button type="button" data-ver="cliente" role="tab" aria-selected="false">What Ferrán and Carlota see</button>
+</div>
+
+<div class="lienzo" id="lienzo"><main class="escena" id="escena">
+  <section class="col-broker" aria-label="What the broker sees">
+    <p class="rot"><i></i><b>What Light sees</b> · the broker, on their computer</p>
+    <div class="nav">
+      <div class="nav-bar"><i></i><i></i><i></i><span>clients.light.es/panel</span></div>
+      <div class="app">
+        <aside class="lado" aria-hidden="true">
+          <p class="marca"><svg width="26" height="26" viewBox="0 0 26 26"><rect width="26" height="26" rx="8" fill="#5a3ee6"/><path d="M13 5v4M13 17v4M5 13h4M17 13h4M7.3 7.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 7.3l-2.8 2.8M10.1 15.9l-2.8 2.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>Light</p>
+          <a class="on" href="#">Cases <em id="n-exp">4</em></a>
+          <a href="#">Clients</a>
+          <a href="#">Banks</a>
+          <a href="#">Documents</a>
+          <a href="#">Settings</a>
+          <p class="yo"><b>LM</b>Lucía M. · Light</p>
+        </aside>
+        <div class="cont" id="broker" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="col-cliente cliente" aria-label="What the clients see">
+    <p class="rot"><i></i><b>Ferrán and Carlota</b> · on their phone</p>
+    <div class="movil"><div class="pant" id="cliente" aria-live="polite"></div></div>
+  </section>
+</main></div>
+
+<nav class="guia" aria-label="Demo steps">
+  <div class="guia-in">
+    <div class="puntos" id="puntos"></div>
+    <div class="texto"><p class="k2" id="g-n"></p><h2 id="g-t"></h2><p id="g-p"></p></div>
+    <div class="flechas"><button type="button" id="ant">← Back</button><button type="button" class="sig" id="sig">Next →</button></div>
+  </div>
+</nav>
+
+<div class="foco" id="foco" aria-hidden="true"></div>
+<div class="tour" id="tour" role="dialog" aria-live="polite" aria-labelledby="t-t">
+  <span class="t-flecha" id="t-flecha"></span>
+  <div class="t-cab"><p class="t-n" id="t-n"></p><div class="t-prog"><i id="t-barra"></i></div></div>
+  <h3 id="t-t"></h3>
+  <p class="t-x" id="t-x"></p>
+  <div class="t-b"><button type="button" id="t-ant">← Back</button><button type="button" class="t-sig" id="t-sig">Next →</button></div>
+</div>
+
+<div class="final" id="final" role="dialog" aria-modal="true" aria-labelledby="f-t">
+  <div class="final-in">
+    <h2 id="f-t">Want this for your <em>clients?</em></h2>
+    <p>We build it with your brand, your documents and the way you work, in about 3 weeks. Tell us how you handle your cases today.</p>
+    <div class="bts"><a class="a1" href="https://calendar.app.google/tx5x6KwxiNUhJSyn9" target="_blank" rel="noopener">Book 15 min</a><a class="a2" href="/en/mortgage-brokers">Back to the page</a></div>
+    <button type="button" id="otra">Watch the demo again</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var B=document.getElementById('broker'),C=document.getElementById('cliente');
+  var LOGO='<svg width="22" height="22" viewBox="0 0 26 26"><rect width="26" height="26" rx="8" fill="#5a3ee6"/><path d="M13 5v4M13 17v4M5 13h4M17 13h4M7.3 7.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 7.3l-2.8 2.8M10.1 15.9l-2.8 2.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  var OK='✓', MAS='＋';
+  function logo(slug,n){return '<img class="blogo" src="/img/demo-brokers/'+slug+'.webp" alt="'+n+'" width="28" height="28">';}
+  function barra(n,t,ok){return '<div class="prog"><div class="barra'+(ok?' okb':'')+'"><i style="width:'+Math.round(n/t*100)+'%"></i></div>'+n+' of '+t+' documents</div>';}
+  function tel(cuerpo,extra){return '<div class="isla"></div><div class="franjas"></div><div class="estado-bar"><span>9:41</span><span>●●● ▮</span></div>'+(extra||'')+'<div class="cuerpo entra">'+cuerpo+'</div>';}
+  function cab(){return '<p class="c-marca">'+LOGO+'Light</p>';}
+  function lineaTiempo(i){
+    var p=[['Documents','You upload your papers'],['With the banks','We ask 3 banks'],['Offers','You choose the one that fits'],['Binding offer','10 days to review it'],['Signing at the notary','And the keys']];
+    return '<div class="pasos">'+p.map(function(x,j){var c=j<i?'ok':(j===i?'ahora':'pend');return '<div class="paso '+c+'"><i>'+(j<i?OK:'')+'</i><div><b>'+x[0]+'</b><small>'+x[1]+'</small></div></div>';}).join('')+'</div>';
+  }
+  var DOCS=[['ID card (DNI)','Ferrán'],['ID card (DNI)','Carlota'],['Last 3 payslips','Ferrán'],['Last 3 payslips','Carlota'],['Employment record','Ferrán'],['Employment record','Carlota'],['Tax return','Ferrán'],['Tax return','Carlota'],['Deposit contract (arras)','Both'],['Bank statements (6 months)','Both']];
+  function listaB(faltan){return '<div class="docs">'+DOCS.map(function(d,j){var f=faltan.indexOf(j)>-1;return '<div class="doc'+(f?' falta':'')+'"><span class="ic">'+(f?'!':OK)+'</span><span>'+d[0]+' <small>· '+d[1]+'</small></span>'+(f?'<span class="pill am">Missing</span>':'<small>Checked</small>')+'</div>';}).join('')+'</div>';}
+  function listaC(faltan,boton){return '<div class="c-tarj">'+DOCS.map(function(d,j){var f=faltan.indexOf(j)>-1;return '<div class="c-doc'+(f?' falta':'')+'"><span class="ic">'+(f?MAS:OK)+'</span><span>'+d[0]+'<small>'+d[1]+(f?'':' · Received')+'</small></span>'+(f&&boton?'<button type="button" class="subir" data-sig>Upload</button>':'')+'</div>';}).join('')+'</div>';}
+  function tabla(fc){
+    var filas=[
+      ['Ferrán Soler and Carlota Vidal','First home · €272,000',fc[0],fc[1],fc[2]],
+      ['Marina Ortega','Remortgage · €145,000','With the banks',10,'<span class="pill vio">2 replies</span>'],
+      ['Hugo and Sara Castro','First home · €210,000','Documents',4,'<span class="pill am">6 missing</span>'],
+      ['Elena Prieto','Second home · €180,000','Signing at the notary',10,'<span class="pill ok">Signs on Thursday</span>']
+    ];
+    return '<div class="tabla"><div class="tr th"><span>Clients</span><span>Stage</span><span class="c3">Documents</span><span class="c4">Next step</span></div>'+
+      filas.map(function(f,j){return '<div class="tr'+(j===0?' entra':'')+'"><span><b>'+f[0]+'</b><small>'+f[1]+'</small></span><span>'+f[2]+'</span><span class="c3">'+barra(f[3],10,f[3]===10)+'</span><span class="c4">'+f[4]+'</span></div>';}).join('')+'</div>';
+  }
+  function detCab(fase){return '<p class="miga">Cases / <b>Ferrán Soler and Carlota Vidal</b></p><div class="fila"><div><h1>Ferrán and Carlota</h1><p class="sub">First home · €340,000 house · €272,000 mortgage over 30 years</p></div><span class="pill vio">'+fase+'</span></div>';}
+
+  var PASOS=[
+    {t:'Light opens the case',p:'The broker adds Ferrán and Carlota with the purchase details. When they press “Send invitation”, the couple get a link to their portal.',
+     b:function(){return '<p class="miga">Cases / <b>New case</b></p><h1>New case</h1><p class="sub">With these details we prepare each applicant’s document list.</p><div class="form"><div class="campo"><label>Applicant 1</label><div>Ferrán Soler</div></div><div class="campo"><label>Applicant 2</label><div>Carlota Vidal</div></div><div class="campo"><label>Purchase</label><div>First home</div></div><div class="campo"><label>House price</label><div>€340,000</div></div><div class="campo"><label>Their savings</label><div>€68,000 + costs</div></div><div class="campo"><label>Mortgage they need</label><div>€272,000 · 30 years</div></div><div class="campo ancho"><label>Send the invitation to</label><div>ferran.soler@correo.es · carlota.vidal@correo.es</div></div></div><div class="fila" style="margin-top:22px;justify-content:flex-end"><button type="button" class="btn pul" data-sig>Send invitation</button></div>';},
+     g:[{sel:'#broker [data-sig]',lado:'arriba',t:'Light opens the case',x:'With the purchase details, the broker invites Ferrán and Carlota. Press “Send invitation”.',accion:1},{sel:'#cliente .aviso',lado:'izq',t:'It reaches them instantly',x:'A notification with the link to their portal. Nothing to install.'}],
+     c:function(h){return tel('',' <div class="bloqueo"><p class="hora">9:41</p><p class="dia">Monday, 2 November</p></div>'+(h?'<div class="aviso abajo"><span class="ap">'+LOGO+'</span><div><b>Light <small>now</small></b><p>Ferrán, you can start on your mortgage now. Tap here to see what we need.</p></div></div>':''));}},
+    {t:'Ferrán and Carlota open their portal',p:'Nothing to install: it opens in the phone’s browser. They see their mortgage, the five steps ahead and which one they are on.',
+     g:[{sel:'#cliente [data-sig]',lado:'izq',t:'They open their portal',x:'They see their mortgage and the 5 steps ahead. Press “Start with the documents”.'}],
+     b:function(){return '<div class="fila"><div><h1>Cases</h1><p class="sub">4 active · 1 new today</p></div><button type="button" class="btn sec">New case</button></div>'+tabla(['Documents',0,'<span class="pill vio">Invitation opened</span>']);},
+     c:function(){return tel(cab()+'<h2 class="c-h">Hi, Ferrán and Carlota</h2><p class="c-p">This is what we’ll do together for your first home.</p><div class="c-tarj"><p class="k">Your mortgage</p><p class="c-num" style="margin-top:8px">€272,000 <small>over 30 years</small></p><p class="c-p" style="margin-top:6px">For a €340,000 house</p></div><div class="c-tarj">'+lineaTiempo(0)+'</div><button type="button" class="c-btn" data-sig>Start with the documents</button>');}},
+    {t:'They upload their papers from their phone',p:'Each of them sees their own list: what’s done and what’s missing. Light sees it instantly on the panel, with no WhatsApp or stray emails.',
+     g:[{sel:'#broker .tabla .tr:nth-child(2)',lado:'abajo',t:'They upload their papers from their phone',x:'Each of them sees their list on the right. Light sees progress instantly on the panel: 7 of 10, with no WhatsApp or stray emails.'}],
+     b:function(){return '<div class="fila"><div><h1>Cases</h1><p class="sub">4 active</p></div><button type="button" class="btn sec">New case</button></div>'+tabla(['Documents',7,'<span class="pill am">3 missing</span>'])+'<div class="tarjeta entra" style="margin-top:16px"><p class="k">Just now</p><div class="act"><p><i></i><span>Ferrán uploaded his last 3 payslips and his employment record<small>9:52</small></span></p><p><i></i><span>Carlota uploaded her ID and her payslips<small>9:58</small></span></p></div></div>';},
+     c:function(){return tel(cab()+'<h2 class="c-h">Your documents</h2><p class="c-p">7 of 10. 3 to go.</p>'+listaC([5,7,9],false));}},
+    {t:'Light chases what’s missing, without chasing',p:'In the case, the broker sees what each applicant is missing. They press “Remind” and Carlota gets a notification with the link to upload it.',
+     g:[{sel:'#broker [data-sig]',lado:'abajo',t:'Something’s missing: one click',x:'Carlota is missing some papers. Press “Remind them what’s missing”.',accion:1},{sel:'#cliente .aviso',lado:'izq',t:'Carlota gets the reminder',x:'With the link to upload it in a minute. No chasing her on WhatsApp or by phone.'}],
+     b:function(h){return detCab('Documents')+'<div class="det"><div class="tarjeta"><div class="fila"><p class="k">Documents · 7 of 10</p><button type="button" class="btn'+(h?' sec':' pul')+'" data-sig>'+(h?'Reminder sent ✓':'Remind them what’s missing')+'</button></div><div style="margin-top:8px">'+listaB([5,7,9])+'</div></div><div class="tarjeta"><p class="k">Activity</p><div class="act"><p><i></i><span>Invitation opened by Ferrán<small>Yesterday, 9:44</small></span></p><p><i></i><span>7 documents received<small>Yesterday, 9:58</small></span></p><p><i></i><span>3 missing since yesterday<small>Today</small></span></p>'+(h?'<p class="entra"><i></i><span>Reminder sent to Carlota<small>Now</small></span></p>':'')+'</div></div></div>';},
+     c:function(h){return tel(cab()+'<h2 class="c-h">Your documents</h2><p class="c-p">7 of 10. 3 to go.</p>'+listaC([5,7,9],true),!h?'':'<div class="aviso"><span class="ap">'+LOGO+'</span><div><b>Light <small>now</small></b><p>Carlota, we still need your employment record and your tax return. Upload them here in a minute.</p></div></div>');}},
+    {t:'Papers complete: off to the banks',p:'With all 10 documents, Light sends the case to Santander, CaixaBank and ING. The clients see it’s being reviewed and that they don’t need to do anything.',
+     g:[{sel:'#broker .bancos',lado:'abajo',t:'Off to the banks',x:'With all 10 papers, Light sends the case to 3 banks. Ferrán and Carlota see it’s being reviewed and that they don’t need to do anything.'}],
+     b:function(){return detCab('With the banks')+'<div class="tarjeta" style="margin-top:18px"><div class="fila"><p class="k">Documents</p><span class="pill ok">10 of 10 · complete</span></div><div style="margin-top:12px">'+barra(10,10,true)+'</div></div><div class="bancos entra">'+[['Santander','santander'],['CaixaBank','caixabank'],['ING','ing']].map(function(x){var n=x[0];return '<div class="banco"><div class="fila"><b class="bn">'+logo(x[1],n)+n+'</b><span class="pill gr">Sent today</span></div><p>Waiting for a reply</p></div>';}).join('')+'</div>'+'<div class="toast"><i>✓</i>Case sent to 3 banks</div>';},
+     c:function(){return tel(cab()+'<h2 class="c-h">We’re reviewing it with 3 banks</h2><p class="c-p">We have everything. You don’t need to do anything now: we’ll let you know as soon as they reply.</p><div class="c-tarj">'+lineaTiempo(1)+'</div>');}},
+    {t:'The offers arrive',p:'Light compares the replies and shares the two best. The clients see them explained plainly and choose from their phone. (Made-up offers: not real offers from these banks.)',
+     g:[{sel:'#cliente [data-sig]',lado:'izq',t:'The offers arrive',x:'Light shares the two best, explained plainly. Press “We’ll take the fixed one”. (Offers made up for the demo.)'}],
+     b:function(){return detCab('Offers')+'<div class="bancos">'+
+       '<div class="banco elegida"><div class="fila"><b class="bn">'+logo('santander','Santander')+'Santander</b><span class="pill ok">Approved</span></div><p class="cifra">€1,068 <small>a month</small></p><p>Fixed at 2.45% · 30 years</p></div>'+
+       '<div class="banco"><div class="fila"><b class="bn">'+logo('caixabank','CaixaBank')+'CaixaBank</b><span class="pill ok">Approved</span></div><p class="cifra">€1,019 <small>a month</small></p><p>Mixed: 2.10% for the first 10 years; then Euribor + 0.75%</p></div>'+
+       '<div class="banco"><div class="fila"><b class="bn">'+logo('ing','ING')+'ING</b><span class="pill am">Reviewing</span></div><p>Reply expected this week</p></div>'+
+       '<div class="banco nota-b"><p>Data made up for this demo: these are not real offers from these banks, and we don’t work with them.</p></div></div>'+
+       '<div class="fila" style="margin-top:18px;justify-content:flex-end"><span class="pill vio">Shared with the clients: Santander and CaixaBank</span></div>';},
+     c:function(){return tel(cab()+'<h2 class="c-h">You have 2 offers</h2><p class="c-p">Explained with no small print. Choose the one that gives you more peace of mind.</p>'+
+       '<div class="oferta sel"><p class="k bn">'+logo('santander','Santander')+'Santander · Fixed</p><p class="c-num" style="margin-top:6px">€1,068 <small>a month</small></p><p>You always pay the same for 30 years, even if Euribor goes up.</p></div>'+
+       '<div class="oferta"><p class="k bn">'+logo('caixabank','CaixaBank')+'CaixaBank · Mixed</p><p class="c-num" style="margin-top:6px">€1,019 <small>a month</small></p><p>You pay less for the first 10 years. After that, the payment moves with Euribor.</p></div>'+
+       '<button type="button" class="c-btn" data-sig>We’ll take the fixed one</button><p class="c-nota">Data made up for this demo: these are not real offers from these banks, and we don’t work with them.</p>');}},
+    {t:'Binding offer and notary',p:'The bank issues the binding offer (FEIN). Spanish law gives at least 10 days to review it, and before signing there’s a visit to the notary. The portal reminds them.',
+     g:[{sel:'#notaria',lado:'izq',t:'Binding offer and notary',x:'Spanish law gives at least 10 days to review the offer. The portal reminds them of the notary appointment.'}],
+     b:function(){return detCab('Binding offer')+'<div class="det"><div class="tarjeta"><p class="k">Chosen offer</p><p style="font-weight:300;font-size:30px;letter-spacing:-.03em;margin-top:8px">Santander · €1,068 a month</p><p class="sub">Fixed at 2.45% · 30 years</p><div class="hitos"><span class="pill ok">FEIN issued · 20 Nov</span><span class="pill vio">Notary · 30 Nov</span><span class="pill gr">Signing · 1 Dec</span></div></div><div class="tarjeta"><p class="k">Activity</p><div class="act"><p><i></i><span>The clients chose the fixed offer<small>18 Nov</small></span></p><p><i></i><span>FEIN sent to the clients<small>20 Nov</small></span></p><p><i></i><span>Notary reminder scheduled<small>29 Nov</small></span></p></div></div></div>';},
+     c:function(){return tel(cab()+'<h2 class="c-h">Your binding offer</h2><p class="c-p">The law gives you at least 10 days to review it calmly before signing.</p><div class="c-tarj"><p class="k bn">'+logo('santander','Santander')+'Santander · Fixed</p><p class="c-num" style="margin-top:6px">€1,068 <small>a month</small></p><button type="button" class="c-btn sec" style="margin-top:12px">See the offer (FEIN)</button></div><div class="c-tarj" id="notaria"><p class="k">Before signing</p><p style="font-size:15px;margin-top:8px;font-weight:500">Notary appointment · Monday 30, 10:00</p><p class="c-p" style="margin-top:4px">The notary explains the mortgage and answers your questions.</p></div><div class="c-tarj">'+lineaTiempo(3)+'</div>');}},
+    {t:'Signed',p:'Ferrán and Carlota sign and get their keys. The case is closed, with everything kept in one place.',
+     g:[{sel:'#cliente .fiesta',lado:'izq',t:'Signed!',x:'Ferrán and Carlota have their home, and Light closes the case with everything kept in one place.'}],
+     b:function(){return '<div class="fila"><div><h1>Cases</h1><p class="sub">3 active · 1 closed today</p></div><button type="button" class="btn sec">New case</button></div>'+tabla(['Signed',10,'<span class="pill ok">Closed ✓</span>'])+'<div class="toast"><i>✓</i>Ferrán and Carlota have signed</div>';},
+     c:function(){return tel(cab()+'<div class="fiesta"><div class="llave"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5a3ee6" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></div><h2 class="c-h">Congratulations, the home is yours!</h2><p class="c-p">Signed on 1 December. All your documents and the deeds are kept here.</p></div><div class="c-tarj">'+lineaTiempo(5)+'</div><button type="button" class="c-btn sec">Rate Light</button>');}}
+  ];
+
+  var i=0, f=0, N=PASOS.length;
+  var puntos=document.getElementById('puntos');
+  puntos.innerHTML=PASOS.map(function(p,j){return '<button type="button" aria-label="Step '+(j+1)+': '+p.t+'">'+(j+1)+'</button>';}).join('');
+  var pb=[].slice.call(puntos.children);
+  var ant=document.getElementById('ant'),sig=document.getElementById('sig'),fin=document.getElementById('final');
+  var tour=document.getElementById('tour'),foco=document.getElementById('foco');
+  function guia(){return PASOS[i].g[f];}
+  function pinta(){
+    var p=PASOS[i], h=f>0;
+    B.innerHTML=p.b(h); C.innerHTML=p.c(h);
+    document.getElementById('g-n').textContent='Step '+(i+1)+' of '+N;
+    document.getElementById('g-t').textContent=p.t;
+    document.getElementById('g-p').textContent=p.p;
+    pb.forEach(function(b,j){b.classList.toggle('on',j===i);b.classList.toggle('hecho',j<i);b.setAttribute('aria-current',j===i?'step':'false');});
+    ant.disabled=i===0; sig.textContent=i===N-1?'Finish':'Next →';
+    [].slice.call(document.querySelectorAll('[data-sig]')).forEach(function(el){el.addEventListener('click',sigue);});
+    B.scrollTop=0;
+    var g=guia();
+    document.getElementById('t-n').textContent='Step '+(i+1)+' of '+N;
+    document.getElementById('t-barra').style.width=Math.round((i+1)/N*100)+'%';
+    document.getElementById('t-t').textContent=g.t;
+    document.getElementById('t-x').textContent=g.x;
+    document.getElementById('t-ant').disabled=(i===0&&f===0);
+    document.getElementById('t-sig').textContent=(i===N-1&&f===p.g.length-1)?'Finish':'Next →';
+    tour.classList.remove('on'); foco.classList.remove('on');
+    setTimeout(coloca,60); setTimeout(coloca,520);
+  }
+  function coloca(){
+    if(fin.classList.contains('on')||innerWidth<=1000) return;
+    var g=guia(), el=document.querySelector(g.sel); if(!el) return;
+    var cu=el.closest('.cuerpo,.cont'); if(cu){ var cr=cu.getBoundingClientRect(), er=el.getBoundingClientRect(); if(er.bottom>cr.bottom-8||er.top<cr.top+8){ var y0=scrollY; el.scrollIntoView({block:'center'}); scrollTo(0,y0); } }
+    var r=el.getBoundingClientRect(), m=8;
+    foco.style.left=(r.left-m)+'px'; foco.style.top=(r.top-m)+'px'; foco.style.width=(r.width+2*m)+'px'; foco.style.height=(r.height+2*m)+'px';
+    var tw=tour.offsetWidth, th=tour.offsetHeight, sep=22, W=innerWidth, H=innerHeight, x, y, lado=g.lado;
+    function cabe(l){ if(l==='izq') return r.left-m-sep-tw>12; if(l==='der') return r.right+m+sep+tw<W-12; if(l==='abajo') return r.bottom+m+sep+th<H-12; return r.top-m-sep-th>12; }
+    var orden=[lado,'izq','abajo','arriba','der']; for(var k=0;k<orden.length;k++){ if(cabe(orden[k])){lado=orden[k];break;} }
+    if(lado==='izq'||lado==='der'){ x= lado==='izq'? r.left-m-sep-tw : r.right+m+sep; y=r.top+r.height/2-th/2; }
+    else { y= lado==='abajo'? r.bottom+m+sep : r.top-m-sep-th; x=r.left+r.width/2-tw/2; }
+    x=Math.max(12,Math.min(W-tw-12,x)); y=Math.max(12,Math.min(H-th-12,y));
+    tour.style.left=x+'px'; tour.style.top=y+'px'; tour.dataset.lado=lado;
+    var fl=document.getElementById('t-flecha');
+    if(lado==='izq'||lado==='der'){ fl.style.top=Math.max(18,Math.min(th-18,r.top+r.height/2-y))+'px'; fl.style.left=''; }
+    else { fl.style.left=Math.max(18,Math.min(tw-18,r.left+r.width/2-x))+'px'; fl.style.top=''; }
+    tour.classList.add('on'); foco.classList.add('on');
+  }
+  function sigue(){
+    var p=PASOS[i];
+    if(f<p.g.length-1){ f++; pinta(); return; }
+    if(i<N-1){ i++; f=0; pinta(); }
+    else { tour.classList.remove('on'); foco.classList.remove('on'); fin.classList.add('on'); document.getElementById('otra').focus(); }
+  }
+  function atras(){
+    if(f>0){ f--; pinta(); return; }
+    if(i>0){ i--; f=0; pinta(); }
+  }
+  function avanza(){ if(i<N-1){i++;f=0;pinta();} else {tour.classList.remove('on');foco.classList.remove('on');fin.classList.add('on');document.getElementById('otra').focus();} }
+  function vuelve(){ if(i>0){i--;f=0;pinta();} }
+  sig.addEventListener('click',avanza); ant.addEventListener('click',vuelve);
+  document.getElementById('t-sig').addEventListener('click',sigue);
+  document.getElementById('t-ant').addEventListener('click',atras);
+  pb.forEach(function(b,j){b.addEventListener('click',function(){i=j;f=0;pinta();});});
+  document.getElementById('otra').addEventListener('click',function(){fin.classList.remove('on');i=0;f=0;pinta();});
+  addEventListener('keydown',function(e){ if(fin.classList.contains('on')){ if(e.key==='Escape') fin.classList.remove('on'); return; } if(e.key==='ArrowRight') sigue(); if(e.key==='ArrowLeft') atras(); });
+  [].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(b){b.addEventListener('click',function(){document.body.dataset.v=b.dataset.ver;[].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b);});});});
+  var lz=document.getElementById('lienzo'),es=document.getElementById('escena');
+  function ajusta(){
+    if(innerWidth<=1000){es.style.transform='';lz.style.height='';return;}
+    var arriba=document.querySelector('.top').offsetHeight, abajo=document.querySelector('.guia').offsetHeight;
+    var alto=es.offsetHeight, hueco=innerHeight-arriba-abajo-40;
+    var esc=Math.min((innerWidth-48)/1392, hueco/alto); esc=Math.max(esc,.55);
+    es.style.transform='scale('+esc+')'; lz.style.height=Math.ceil(alto*esc+16)+'px';
+  }
+  addEventListener('resize',function(){ajusta();coloca();});
+  pinta(); ajusta();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ajusta();coloca();});
+})();
+</script>
+</body></html>
