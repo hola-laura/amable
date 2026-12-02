@@ -342,6 +342,17 @@ main{overflow-x:clip}
         <h2>Quotes you dictate by <span class="ac">voice.</span></h2>
         <p>For a self-employed installer. He describes the job into the mic and gets the quote, ready to send on WhatsApp.</p>
       </div>
+      <div class="paso" data-p="4" data-s="6">
+        <div class="tags"><span>Portal</span><span>Web</span><span>Demo</span></div>
+        <h2>A portal for mortgage <span class="ac">brokers.</span></h2>
+        <p>Clients upload their papers and see where their mortgage is, without anyone chasing them on WhatsApp. It’s a demo with a made-up broker, and you can try it.</p>
+        <p><a href="/en/mortgage-broker-demo">Try the demo</a></p>
+      </div>
+      <div class="paso" data-p="5" data-s="7">
+        <h2>And the broker gets every case in one <span class="ac">place.</span></h2>
+        <p>What’s missing, what each client has uploaded and where every case stands. Ready in about 3 weeks.</p>
+        <p><a href="/en/mortgage-brokers">See the portal for brokers</a></p>
+      </div>
       <div class="paso" data-p="2" data-s="5">
         <div class="tags"><span>Dashboard</span><span>Web</span><span>Before amable</span></div>
         <h2>A risk dashboard for <span class="ac">hospitals.</span></h2>
@@ -357,8 +368,11 @@ main{overflow-x:clip}
           <img src="/img/casos/apps/sua-3-inicio.jpg" alt="sua: home with today’s and this week’s classes">
           <img src="/img/casos/apps/sua-4-como-llegas.jpg" alt="sua: how are you feeling today?, answered Good">
           <img src="/img/casos/apps/presupuestos.webp" alt="Quoting app: describe the job by voice, and a list of quotes with their status">
+          <img src="/img/casos/apps/presupuestos.webp" alt="" aria-hidden="true">
+          <img src="/img/demo-brokers/en-movil-documentos.webp" alt="Mortgage broker portal demo: the client sees which documents are uploaded and which are missing">
         </div></div>
         <div class="pantalla" id="dash"><div class="bar"><i></i><i></i><i></i></div><img src="/img/casos/apps/rldatix-resumen.webp" alt="RLDatix risk overview: key figures, organisational objectives, likelihood by consequence matrix, staff recommendations and overdue actions" style="display:block;width:100%;height:calc(100% - 30px);object-fit:cover;object-position:top left"></div>
+        <div class="pantalla" id="dash2"><img src="/img/demo-brokers/en-panel-expedientes.webp" alt="Mortgage broker portal demo: dashboard with every case and its status" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top left"></div>
 
         <div class="flota f-a" data-s="0"><span class="k">App Store</span><b>★ 4.7 average</b><small>9 ratings</small></div>
         <div class="flota f-b" data-s="0"><span class="k">Mock exam</span><b>30 questions</b><small>3 mistakes at most</small></div>
@@ -372,6 +386,7 @@ main{overflow-x:clip}
         <div class="flota f-a" data-s="5" style="top:6%"><span class="k">Big picture first</span><b>Open, extreme and overdue risks</b><small>At a glance, right at the top</small></div>
         <div class="flota f-b" data-s="5" style="top:auto;bottom:6%"><span class="k">Set-up</span><b>3 flows → 1</b><small>With a preview</small></div>
         <div class="flota f-c" data-s="3"><span class="k">Teacher’s note</span><b>Keep it up</b><small>Great chest opening</small></div>
+        <div class="flota f-a" data-s="6"><span class="k">Demo · client</span><b>Upload your papers</b><small>And see where your mortgage is</small></div><div class="flota f-b" data-s="7" style="top:auto;bottom:6%"><span class="k">Demo · broker</span><b>Every case</b><small>What’s missing, at a glance</small></div>
       </div>
     </div>
   </div>
@@ -484,7 +499,7 @@ main{overflow-x:clip}
 
   var sub=document.getElementById('subida'),m1=document.getElementById('m1'),lados=[].slice.call(document.querySelectorAll('.lado')),top0=null;
   var pasos=[].slice.call(document.querySelectorAll('.paso')),imgs=[].slice.call(document.querySelectorAll('#m2 img'));
-  var m2=document.getElementById('m2'),lienzo=document.getElementById('lienzo'),dash=document.getElementById('dash');
+  var m2=document.getElementById('m2'),lienzo=document.getElementById('lienzo'),dash=document.getElementById('dash'); var dash2=document.getElementById('dash2');
   var flotas=[].slice.call(document.querySelectorAll('.flota'));
   var cz=document.getElementById('cz'),circ=document.getElementById('circ');
   var actual=-1, movil=matchMedia('(max-width:860px)');
@@ -519,8 +534,8 @@ main{overflow-x:clip}
     imgs.forEach(function(im,j){im.classList.toggle('on',j===s);});
     flotas.forEach(function(f){f.classList.toggle('on',+f.dataset.s===s);});
     lienzo.dataset.p=p;
-    var esDash=p==='2';
-    m2.classList.toggle('fuera-m',esDash); dash.classList.toggle('on',esDash);
+    var esDash=p==='2'||p==='5';
+    m2.classList.toggle('fuera-m',esDash); dash.classList.toggle('on',p==='2'); if(dash2) dash2.classList.toggle('on',p==='5');
     m2.style.setProperty('--fy',(i%2?-16:12)+'px');
     m2.style.setProperty('--fr',(i%2?2:-2)+'deg');
   }
