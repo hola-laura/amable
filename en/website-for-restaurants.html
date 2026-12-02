@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.pexels.com">
 <link rel="preconnect" href="https://videos.pexels.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Young+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Serif+Display:ital@0;1&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
 :root{--a:#004833;--on:#fff;--h:#004833;--ink:#111111;--mut:#4A5550;--soft:#A8C8F8;--dark:#004833;
 --yeso:#FFFFFF;--piedra:#F4F6F1;--line:rgba(17,17,17,.12);--rosa:var(--soft);--c2:#EEF3FB;--c3:#FCB0F8;
@@ -531,8 +531,9 @@ section.f{background-image:var(--grano),radial-gradient(55% 80% at 100% 0%,color
 .guia .g-e li::before{content:"\2715";position:absolute;left:18px;top:14px;color:#B0306A;font-weight:600}
 .guia .g-more{margin:28px 0 0;font-size:16px;color:#35413C}.guia .g-more a{color:var(--dark)}
 </style><link rel="stylesheet" href="/css/shared/estilo-2026.css">
-<link rel="stylesheet" href="/css/shared/pie-2026.css"></head>
-<body class="e26">
+<link rel="stylesheet" href="/css/shared/pie-2026.css"><link rel="stylesheet" href="/css/shared/sector-2026.css">
+</head>
+<body class="e26 w26">
 <link rel="stylesheet" href="/css/shared/menu-2026.css"><nav class="nav" aria-label="Main">
 <i class="prog" id="prog"></i>
 <a class="logo" href="/en/" aria-label="amable., home">amable<i class="pt"></i></a>
@@ -624,13 +625,13 @@ r.querySelectorAll('.srv-c').forEach(c=>{c.hidden=!(f==='todo'||c.classList.cont
 <div class="tit r"><h2>Clear prices<i class="pt"></i></h2><p class="lead">To start, we'd recommend: <strong id="rec" style="color:var(--ink);font-weight:600">Simple website with your menu</strong>.</p></div>
 <div class="planes">
 <article class="plan r"><header><h3>Get found</h3></header><p class="que">A simple website with what your customers are looking for.</p>
-<div class="precio"><b style="font-weight:400"><span>800</span>€</b></div><button class="btn claro" data-pide="Simple website">I want this one</button>
+<div class="precio"><b style="font-weight:400">€<span>800</span></b></div><button class="btn claro" data-pide="Simple website">I want this one</button>
 <ul><li>Your services, prices and opening hours</li><li>Designed for mobile</li><li>A clear button to get in touch</li></ul></article>
 <article class="plan top r"><header><h3>Get booked</h3><span class="pop">START HERE</span></header><p class="que">Online booking with a calendar and automatic emails.</p>
-<div class="precio"><b style="font-weight:400"><span>600</span>€</b></div><button class="btn" data-mag data-pide="Online booking">I want this one</button>
+<div class="precio"><b style="font-weight:400">€<span>600</span></b></div><button class="btn" data-mag data-pide="Online booking">I want this one</button>
 <ul><li>Your customers book from their phone</li><li>The appointment goes straight into your calendar</li><li>Automatic confirmation</li></ul></article>
 <article class="plan r"><header><h3>Get followed</h3></header><p class="que">Basic social media management, with 8 posts a month.</p>
-<div class="precio"><b style="font-weight:400"><span>350</span>€</b></div><span class="mono">a month</span>
+<div class="precio"><b style="font-weight:400">€<span>350</span></b></div><span class="mono">a month</span>
 <button class="btn claro" data-pide="Basic social media management">I want this one</button>
 <ul><li>We decide together what to post</li><li>We design it on brand</li><li>We schedule it</li></ul></article>
 </div>
@@ -670,7 +671,7 @@ r.querySelectorAll('.srv-c').forEach(c=>{c.hidden=!(f==='todo'||c.classList.cont
 </main>
 
 <section class="contacto" id="contacto"><div class="wrap">
-<div class="r"><h2>Tell us about your project<i class="pt"></i></h2>
+<div class="r"><h2>Tell us about your <span class="ac">project</span></h2>
 <p class="lead">Tell us what you'd like to improve and we'll get back to you as soon as we can.</p>
 <div class="salidas"><a class="btn" href="https://calendar.app.google/tx5x6KwxiNUhJSyn9" target="_blank" rel="noopener">Book 15 minutes</a><a class="btn" href="https://wa.me/447469892325?text=Hi%2C%20I%27d%20like%20to%20tell%20you%20about%20my%20project" target="_blank" rel="noopener">WhatsApp</a></div></div>
 <form class="r" id="f" novalidate>
@@ -901,14 +902,14 @@ const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fino=matchMedia('(hover:hover) and (pointer:fine)').matches;
 let cur=null;
 
-const conPunto=(t)=>t.endsWith('.')?t.slice(0,-1)+'<i class="pt"></i>':t;
+const conPunto=(t)=>t.endsWith('.')?t.slice(0,-1)+'<i class="pt"></i>':t;const acento=(t)=>{const w=t.trim().split(' '),l=w.pop();return (w.length?w.join(' ')+' ':'')+'<em class="ac">'+conPunto(l)+'</em>'};
 const clip=()=>'<span class="clip"><video muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video></span>';
 const pintaTema=(id)=>{const t=THEMES[id]||THEMES.otro,r=document.documentElement.style;
 r.setProperty('--a',t.a);r.setProperty('--on',t.on);r.setProperty('--h',t.h);r.setProperty('--soft',id==='otro'?'#A8C8F8':t.soft);r.setProperty('--dark',id==='otro'?'#004833':t.ink);r.setProperty('--c2',id==='otro'?'#EEF3FB':t.bg);r.setProperty('--c3',id==='otro'?'#FCB0F8':t.x);};
 const pinta=(id)=>{const s=SECTORS.find((x)=>x.id===id)||SECTORS.find((x)=>x.id==='otro');cur=s;
 if($('sectorValue'))$('sectorValue').textContent=s.label;
 pintaTema(s.id);
-$('l1').innerHTML='<span>'+conPunto(s.h1a)+'</span>';$('l2').innerHTML=clip()+'<span>'+conPunto(s.h1b)+'</span>';
+$('l1').innerHTML='<span>'+conPunto(s.h1a)+'</span>';$('l2').innerHTML=clip()+'<span>'+acento(s.h1b)+'</span>';
 $('avT').textContent=s.got;$('avS').textContent=s.newRow;$('aviso').classList.remove('sale');$('aviso').style.visibility=(s.h1a.length>16||s.h1b.length>16)?'hidden':'visible';setTimeout(()=>$('aviso').classList.add('sale'),quieto?0:1300);
 const v=$('l2').querySelector('video'),vu=VID+(CLIPS[s.id]||CLIPS.otro);v.dataset.src=vu;if(window.__vid){v.src=vu;v.play&&v.play().catch(()=>{})}
 const g=$('granV');g.dataset.src=vu;if(window.__gran){g.src=vu;g.play&&g.play().catch(()=>{})}
