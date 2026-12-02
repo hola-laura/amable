@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.pexels.com">
 <link rel="preconnect" href="https://videos.pexels.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Young+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Serif+Display:ital@0;1&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
 :root{--a:#004833;--on:#fff;--h:#004833;--ink:#111111;--mut:#4A5550;--soft:#A8C8F8;--dark:#004833;
 --yeso:#FFFFFF;--piedra:#F4F6F1;--line:rgba(17,17,17,.12);--rosa:var(--soft);--c2:#EEF3FB;--c3:#FCB0F8;
@@ -531,8 +531,9 @@ section.f{background-image:var(--grano),radial-gradient(55% 80% at 100% 0%,color
 .guia .g-e li::before{content:"\2715";position:absolute;left:18px;top:14px;color:#B0306A;font-weight:600}
 .guia .g-more{margin:28px 0 0;font-size:16px;color:#35413C}.guia .g-more a{color:var(--dark)}
 </style><link rel="stylesheet" href="/css/shared/estilo-2026.css">
-<link rel="stylesheet" href="/css/shared/pie-2026.css"></head>
-<body class="e26">
+<link rel="stylesheet" href="/css/shared/pie-2026.css"><link rel="stylesheet" href="/css/shared/sector-2026.css">
+</head>
+<body class="e26 w26">
 <link rel="stylesheet" href="/css/shared/menu-2026.css"><nav class="nav" aria-label="Principal">
 <i class="prog" id="prog"></i>
 <a class="logo" href="/" aria-label="amable., inicio">amable<i class="pt"></i></a>
@@ -670,7 +671,7 @@ r.querySelectorAll('.srv-c').forEach(c=>{c.hidden=!(f==='todo'||c.classList.cont
 </main>
 
 <section class="contacto" id="contacto"><div class="wrap">
-<div class="r"><h2>Cuéntanos tu caso<i class="pt"></i></h2>
+<div class="r"><h2>Cuéntanos tu <span class="ac">caso</span></h2>
 <p class="lead">Dinos qué quieres mejorar y te contestamos lo antes posible.</p>
 <div class="salidas"><a class="btn" href="https://calendar.app.google/tx5x6KwxiNUhJSyn9" target="_blank" rel="noopener">Reservar 15 minutos</a><a class="btn" href="https://wa.me/447469892325?text=Hola%2C%20quiero%20contaros%20mi%20proyecto" target="_blank" rel="noopener">WhatsApp</a></div></div>
 <form class="r" id="f" novalidate>
@@ -678,7 +679,7 @@ r.querySelectorAll('.srv-c').forEach(c=>{c.hidden=!(f==='todo'||c.classList.cont
 <fieldset class="via busca"><legend>Qué buscas</legend><div class="vias"><label><input type="radio" name="busca" value="Web, marca o reservas" checked><span>Web, marca o reservas</span></label><label><input type="radio" name="busca" value="Automatizar o software a medida"><span>Automatizar o software</span></label><label><input type="radio" name="busca" value="Aún no lo sé"><span>Aún no lo sé</span></label></div></fieldset>
 <label class="campo"><span>Tu negocio</span><input name="negocio" required autocomplete="organization"></label>
 <label class="campo"><span>Qué quieres mejorar</span><textarea name="mejora" rows="3" required></textarea></label>
-<fieldset class="via"><legend>Cómo prefieres que te responda</legend><div class="vias"><label><input type="radio" name="via" value="email" checked><span>Email</span></label><label><input type="radio" name="via" value="tel"><span>Teléfono</span></label></div></fieldset>
+<fieldset class="via"><legend>Cómo prefieres que te respondamos</legend><div class="vias"><label><input type="radio" name="via" value="email" checked><span>Email</span></label><label><input type="radio" name="via" value="tel"><span>Teléfono</span></label></div></fieldset>
 <label class="campo"><span id="cL">Tu email</span><input name="contacto" id="cI" type="email" inputmode="email" autocomplete="email" placeholder="nombre@negocio.es" required></label>
 <p class="priv"><a href="/privacidad" target="_blank" rel="noopener">Información de privacidad</a></p>
 
@@ -901,14 +902,14 @@ const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fino=matchMedia('(hover:hover) and (pointer:fine)').matches;
 let cur=null;
 
-const conPunto=(t)=>t.endsWith('.')?t.slice(0,-1)+'<i class="pt"></i>':t;
+const conPunto=(t)=>t.endsWith('.')?t.slice(0,-1)+'<i class="pt"></i>':t;const acento=(t)=>{const w=t.trim().split(' '),l=w.pop();return (w.length?w.join(' ')+' ':'')+'<em class="ac">'+conPunto(l)+'</em>'};
 const clip=()=>'<span class="clip"><video muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video></span>';
 const pintaTema=(id)=>{const t=THEMES[id]||THEMES.otro,r=document.documentElement.style;
 r.setProperty('--a',t.a);r.setProperty('--on',t.on);r.setProperty('--h',t.h);r.setProperty('--soft',id==='otro'?'#A8C8F8':t.soft);r.setProperty('--dark',id==='otro'?'#004833':t.ink);r.setProperty('--c2',id==='otro'?'#EEF3FB':t.bg);r.setProperty('--c3',id==='otro'?'#FCB0F8':t.x);};
 const pinta=(id)=>{const s=SECTORS.find((x)=>x.id===id)||SECTORS.find((x)=>x.id==='otro');cur=s;
 if($('sectorValue'))$('sectorValue').textContent=s.label;
 pintaTema(s.id);
-$('l1').innerHTML='<span>'+conPunto(s.h1a)+'</span>';$('l2').innerHTML=clip()+'<span>'+conPunto(s.h1b)+'</span>';
+$('l1').innerHTML='<span>'+conPunto(s.h1a)+'</span>';$('l2').innerHTML=clip()+'<span>'+acento(s.h1b)+'</span>';
 $('avT').textContent=s.got;$('avS').textContent=s.newRow;$('aviso').classList.remove('sale');$('aviso').style.visibility=(s.h1a.length>16||s.h1b.length>16)?'hidden':'visible';setTimeout(()=>$('aviso').classList.add('sale'),quieto?0:1300);
 const v=$('l2').querySelector('video'),vu=VID+(CLIPS[s.id]||CLIPS.otro);v.dataset.src=vu;if(window.__vid){v.src=vu;v.play&&v.play().catch(()=>{})}
 const g=$('granV');g.dataset.src=vu;if(window.__gran){g.src=vu;g.play&&g.play().catch(()=>{})}

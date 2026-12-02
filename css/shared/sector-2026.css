@@ -1,0 +1,89 @@
+/* Páginas de sector (web-para-*, en/website-for-*) con la marca del 30/11 (2/12/2026).
+   Se carga después de los estilos de la página y solo afecta a body.w26. */
+html:has(body.w26){--a:#004833!important;--on:#fff!important;--h:#004833!important;--soft:#DFE9EC!important;--dark:#04140f!important;--c2:#DFE9EC!important;--c3:#F4F0E7!important;--rosa:#DFE9EC!important;--piedra:#F4F0E7!important;--line:rgba(19,32,27,.14)!important;--ink:#13201b!important;--mut:#5b6a64!important}
+body.w26{--papel:#F4F0E7;--hielo:#DFE9EC;--bosque:#004833;--noche:#04140f;--pizarra:#5F7384;--d26:"DM Sans",system-ui,sans-serif;--ac26:"DM Serif Display",Georgia,serif;--m26:"DM Mono",ui-monospace,monospace;color:#13201b}
+
+/* Titulares: DM Sans 600; una sola palabra en cursiva (la última del titular) */
+body.w26 main h2,body.w26 main h3,body.w26 .titular,body.w26 .frase p,body.w26 .precio,body.w26 .tn,body.w26 .gracias,body.w26 .mini h4,body.w26 .pres h4,body.w26 .post p,body.w26 .nombres,body.w26 .guia .g-m b,body.w26 .extra span:last-child,body.w26 .pres .tot,body.w26 main h4{font-family:var(--d26)!important;font-weight:600!important;letter-spacing:-.035em!important}
+body.w26 .titular{font-size:clamp(46px,min(7vw,11vh),96px)!important;line-height:.98!important;letter-spacing:-.05em!important}
+body.w26 .titular .ac{font-family:var(--ac26);font-style:italic;font-weight:400;letter-spacing:-.015em;color:var(--bosque)}
+body.w26 .titular .clip{display:none!important}
+body.w26 .titular .pt,body.w26 .frase .pt{display:none}
+body.w26 .kick,body.w26 .miga,body.w26 .sector-eyebrow{font-family:var(--m26)!important;letter-spacing:.06em}
+body.w26 main h2{font-size:clamp(38px,4.6vw,68px)!important;line-height:1!important;letter-spacing:-.045em!important}
+body.w26 main h3{line-height:1.1!important}
+
+/* Fondos lisos: sin degradados ni grano */
+body.w26 .hero,body.w26 .sobre,body.w26 .demo,body.w26 .oferta,body.w26 .redes,body.w26 .contacto,body.w26 .pie,body.w26 header.h,body.w26 section.f,body.w26 .guia .gbox,body.w26 .lienzo{background-image:none!important}
+body.w26 .hero{background:#fff!important;color:#13201b}
+body.w26 .hero .bajada{color:#3c4a44}
+body.w26 .demo,body.w26 .oferta{background:var(--hielo)!important}
+body.w26 .sobre{background:var(--papel)!important}
+body.w26 .redes{background:var(--bosque)!important;color:#fff}
+body.w26 .contacto{background:var(--noche)!important}
+body.w26 .fondo{display:none!important}
+/* La cinta en movimiento de palabras sobra */
+body.w26 .cinta{display:none!important}
+/* La frase grande, en gris sobre blanco, pasa a tinta y más contenida */
+body.w26 .frase p{font-size:clamp(30px,3.6vw,52px)!important;line-height:1.08!important;max-width:20em}
+
+/* Selector de negocio en la portada: línea fina, sin sombra */
+body.w26 .sector-trigger{border:1px solid rgba(19,32,27,.22)!important;border-radius:10px!important;background:#fff!important;box-shadow:none!important;color:#13201b}
+body.w26 .sector-trigger:hover{transform:none!important;border-color:#13201b!important;box-shadow:none!important}
+body.w26 .sector-chevron{background:var(--hielo)!important;color:var(--bosque)!important}
+body.w26 .chip{border-radius:8px!important}
+
+/* Etiquetas y filtros: sin píldoras */
+body.w26 .pop{border-radius:4px!important;background:var(--hielo)!important}
+body.w26 .secc a,body.w26 .srv-f button{border-radius:0!important;border:0!important;border-bottom:1px solid transparent!important;background:none!important;padding:0 2px!important;min-height:36px}
+body.w26 .srv-f button[aria-pressed=true],body.w26 .srv-f button.on{border-bottom-color:#13201b!important;color:#13201b!important}
+body.w26 .secc a:hover{border-bottom-color:#13201b!important}
+
+/* Guía del sector: sin degradado y sin tarjetas dentro de la caja */
+body.w26 .guia .gbox{background:var(--papel)!important;border-radius:0!important}
+body.w26 .guia .g-q li{border-radius:0!important;box-shadow:none!important;background:none!important;padding:0!important;font-size:16px}
+body.w26 .guia .g-q li::before{display:none!important}
+body.w26 .guia .g-q ul{gap:6px 0!important;margin-bottom:40px!important}
+body.w26 .guia .g-q li+li::before{content:"·"!important;display:inline!important;width:auto!important;height:auto!important;border:0!important;margin:0 10px;color:var(--pizarra)}
+body.w26 .guia .g-m ol{gap:0 28px!important}
+body.w26 .guia .g-m li{background:none!important;border-radius:0!important;border-top:1px solid rgba(19,32,27,.22);padding:16px 0 0!important}
+body.w26 .guia .g-m li::before{color:var(--bosque)!important}
+body.w26 .guia .g-m b{font-size:19px!important;letter-spacing:-.02em!important}
+body.w26 .guia .g-e li{background:none!important;border-radius:0!important;border-bottom:1px solid rgba(19,32,27,.14);padding:12px 0 12px 30px!important}
+body.w26 .guia .g-e li::before{left:2px!important;top:12px!important;color:var(--pizarra)!important}
+body.w26 .guia .g-more a{color:var(--bosque)!important}
+
+/* Lista de proyectos: nombres en DM Sans */
+body.w26 #pl,body.w26 #pl *{font-family:var(--d26)}
+body.w26 #pl .pb,body.w26 #pl b,body.w26 #pl strong{font-weight:600;letter-spacing:-.035em}
+body.w26 .vis,body.w26 #vis{border-radius:0!important}
+
+/* Servicios: tarjetas planas en Papel, iconos en Bosque */
+body.w26 .srv-c{background:var(--papel)!important;border-radius:0!important}
+body.w26 .srv-ic,body.w26 .ay-ic{border-radius:8px!important;background:var(--bosque)!important}
+body.w26 .srv-a,body.w26 .ay-l a,body.w26 .emp-go{border-radius:8px!important}
+body.w26 .ay{background:var(--papel)!important;border-radius:0!important}
+body.w26 .ay:hover{transform:none!important;box-shadow:none!important}
+
+/* Precios */
+body.w26 .plan{border-radius:0!important}
+body.w26 .plan:hover{box-shadow:none!important}
+body.w26 .plan.top{background:var(--bosque)!important;border-color:var(--bosque)!important}
+body.w26 .extra{border-radius:0!important}
+body.w26 .extra:hover{transform:none!important;background:var(--hielo)!important}
+
+/* Redes: tarjetas blancas sobre Bosque, sin texto gigante detrás */
+body.w26 .post,body.w26 .post:nth-child(odd),body.w26 .post:nth-child(even){border-radius:6px!important}
+
+/* Botones */
+body.w26 .btn{border-radius:999px}
+body.w26 .contacto .btn,body.w26 .pie .btn{--bg:#fff;--fg:#13201b;--fill:var(--hielo);--fgh:#13201b}
+
+/* Pie gigante: logo en Young Serif se queda */
+body.w26 .gigante{background:none!important;-webkit-text-fill-color:currentColor!important;color:rgba(255,255,255,.14)!important}
+
+/* Contacto: titular en DM Sans con una palabra en cursiva; opciones sin píldora */
+body.w26 .contacto h2{font-family:var(--d26)!important;font-weight:600!important;letter-spacing:-.045em!important;font-size:clamp(40px,5vw,76px)!important;line-height:1!important}
+body.w26 .contacto h2 .ac{font-family:var(--ac26);font-style:italic;font-weight:400;letter-spacing:-.015em;color:var(--hielo)}
+body.w26 .vias span,body.w26 .busca .vias span,body.w26 .vias label{border-radius:8px!important}
+body.w26 main h2 .pt,body.w26 main h3 .pt{display:none}
