@@ -599,6 +599,19 @@ main{overflow-x:clip}
   .mu-etq{left:10px;bottom:10px;padding:6px 6px 6px 11px;font-size:12px;gap:7px}
   .mu-etq span{display:none}.mu-etq i{width:22px;height:22px}
 }
+
+/* informe de varias páginas en la muestra */
+.mu-a .mu-rep{position:absolute;inset:8% 5% 8% 6%;display:flex;gap:clamp(14px,3%,34px);align-items:center;translate:0 var(--p3,0px)}
+.mu-tab{position:relative;flex:none;height:100%;width:auto;aspect-ratio:760/1074;box-sizing:border-box;padding:clamp(6px,.9%,12px);border-radius:clamp(16px,2vw,28px);background:#111;box-shadow:0 40px 70px -30px rgba(0,30,20,.55);transform:rotate(-2deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mu-tab img{position:absolute;inset:clamp(6px,.9%,12px);width:calc(100% - 2*clamp(6px,.9%,12px));height:calc(100% - 2*clamp(6px,.9%,12px));object-fit:cover;border-radius:clamp(10px,1.4vw,18px)}
+.mu-pags{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,12px);align-content:center}
+.mu-pags img{display:block;width:100%;aspect-ratio:1100/1555;object-fit:cover;border-radius:3px;background:#fff;box-shadow:0 14px 28px -16px rgba(0,30,20,.45),0 0 0 1px rgba(0,30,20,.05);opacity:0;transform:translateY(14px);animation:muPag .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.35s + var(--k)*70ms);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+@keyframes muPag{to{opacity:1;transform:none}}
+.mu-a:hover .mu-tab{transform:rotate(0deg) translateY(-6px)}
+.mu-a:hover .mu-pags img{transform:translateY(-4px)}
+.mu-a:hover .mu-pags img:nth-child(2n){transform:translateY(-8px)}
+@media (max-width:760px){.mu-a .mu-rep{inset:6% 5% 18% 5%;gap:10px}.mu-pags{gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}.mu-tab{border-radius:14px}.mu-tab img{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:10px}}
+@media (prefers-reduced-motion:reduce){.mu-pags img{animation:none;opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.mu-c{animation:none;opacity:1;transform:none}.mu-web,.mu-tel,.mu-v img{transition:none;translate:none}}
 
 /* ── en qué respuesta estás ── */
@@ -676,7 +689,7 @@ main{overflow-x:clip}
 <!-- 1b · Real work that straightens as you scroll -->
 <section class="muestra" aria-label="Work by amable">
   <div class="mu-in" id="mu">
-    <a class="mu-c mu-a" href="/en/case-seo-ram2-immobilien"><div class="mu-web"><div class="bar"><i></i><i></i><i></i><span>report · Ram² Immobilien</span></div><img src="/img/ram2-seo/portada-3x2.webp" alt="Ram² Immobilien SEO report" width="1200" height="800" loading="lazy"></div><span class="mu-etq"><span>Local SEO</span><b>Ram² Immobilien</b><i aria-hidden="true">→</i></span></a>
+    <a class="mu-c mu-a" href="/en/case-seo-ram2-immobilien"><div class="mu-rep"><div class="mu-tab"><img src="/img/ram2-seo/mini/portada.webp" alt="Cover of the Ram² Immobilien SEO report" width="760" height="1074"></div><div class="mu-pags"><img src="/img/ram2-seo/mini/resumen.webp" alt="Summary" width="360" height="509" loading="lazy" style="--k:0"><img src="/img/ram2-seo/mini/anuncios.webp" alt="Listings" width="360" height="509" loading="lazy" style="--k:1"><img src="/img/ram2-seo/mini/busquedas.webp" alt="Searches" width="360" height="509" loading="lazy" style="--k:2"><img src="/img/ram2-seo/mini/propuesta-portada.webp" alt="Homepage proposal" width="360" height="509" loading="lazy" style="--k:3"><img src="/img/ram2-seo/mini/texto-modling.webp" alt="Mödling page copy" width="360" height="509" loading="lazy" style="--k:4"><img src="/img/ram2-seo/mini/plan.webp" alt="Twelve-week plan" width="360" height="509" loading="lazy" style="--k:5"></div></div><span class="mu-etq"><span>Local SEO</span><b>Ram² Immobilien</b><i aria-hidden="true">→</i></span></a>
     <a class="mu-c mu-b" href="/en/case-drivo-test"><div class="mu-tel"><img src="/img/drivo/inicio.webp" alt="Drivo Test app home screen" loading="lazy"></div><span class="mu-etq"><span>App</span><b>Drivo Test</b><i aria-hidden="true">→</i></span></a>
     <a class="mu-c mu-v" href="/en/case-olive-oil-brand"><img class="mu-ph" src="/img/vereda/botellas.webp" alt="Vereda olive oil bottles" width="1800" height="1200" loading="lazy"><span class="mu-etq"><span>Brand</span><b>Vereda</b><i aria-hidden="true">→</i></span></a>
   </div>
