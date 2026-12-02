@@ -56,3 +56,28 @@
 /* separadores dentro de la columna, no de borde a borde */
 .m26 main>.vb:not(.pre){padding-top:0!important}
 .m26 main>.vb:not(.pre) .vtw{border-top:1px solid var(--m-linea);padding-top:clamp(44px,5vw,72px)}
+/* casos y guías con la misma plantilla (2/12/2026) */
+.m26 .vb h2,.m26 .vb h3,.m26 .vpasos b,.m26 .vq-b.c strong,.m26 .vprecio .pr-n{font-family:var(--m-sans)!important;font-weight:600!important;letter-spacing:-.04em!important}
+.m26 .vb .vpt{display:none!important}
+.m26 .vb h2{color:var(--m-tinta)}
+.m26 .vpasos b{font-size:19px!important;letter-spacing:-.02em!important}
+.m26 .vb a.vbtn{color:#fff!important}
+.m26 .vb a.vbtn.claro{color:var(--m-tinta)!important}
+.m26 .vgal figure{border-radius:6px!important;background:var(--m-papel)!important}
+.m26 .doc-stack .ver{border-radius:8px!important}
+.m26.v,.m26 .v{--serif:"DM Sans",system-ui,sans-serif;--soft:#DFE9EC;--c2:#DFE9EC;--c3:#F4F0E7}
+.m26 .vlogo{font-family:"Young Serif",Georgia,serif!important}
+.m26 .kpi b,.m26 .dr-n b,.m26 .vcita,.m26 .mz-c h3,.m26 .sa h3,.m26 .sa-n b,.m26 .yo-n,.m26 .fi-b b,.m26 .ph-t,.m26 .sw-t,.m26 .vnum-n{font-family:var(--m-sans)!important;font-weight:600!important;letter-spacing:-.035em!important}
+.m26 .vcita{font-weight:500!important;letter-spacing:-.02em!important}
+.m26 .pg-g1,.m26 .pg-g2,.m26 .pg-g3,.m26 .pg-g4,.m26 .pg-g5,.m26 .pg-g6,.m26 .fones,.m26 .startups,.m26 .teaser-card,.m26 .res>div+div{background:var(--m-hielo)!important;background-image:none!important}
+.m26 .pg-g2,.m26 .pg-g4,.m26 .pg-g6{background:var(--m-papel)!important}
+.m26 .teaser-card .pt,.m26 .startups li::before{background:var(--m-bosque)!important}
+.m26 .vis-foto{background:var(--m-hielo)!important}
+.m26 .sa,.m26 .sa-n>div{background:var(--m-hielo)!important}
+.m26 .sa-ba figure{background:var(--m-papel)!important;border-radius:6px!important}
+.m26 .yo-m span,.m26 .fi-bt span,.m26 .vwin-b span{border-radius:6px!important}
+.m26 .vsteps li:before{background:var(--m-hielo)!important;font-family:var(--m-mono)!important;font-size:14px!important}
+.m26 .dr-h img{width:clamp(88px,10.5vw,160px)!important}
+.m26 .dr-h img:nth-child(2){width:clamp(104px,12.5vw,192px)!important}
+/* marca del cliente (Vereda): conserva su serif */
+.m26 .vq-card h3,.m26 .vq-mq span{font-family:"Young Serif",Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em!important}
