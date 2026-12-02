@@ -1,12 +1,14 @@
 # Amable
 
-Amable (Amable Agencia) es un estudio de diseño y tecnología: apps y software a medida y automatización con IA, y diseño de marca, webs, reservas online y gestión de redes para negocios.
+Amable (Amable Agencia) diseña, construye y lanza productos digitales: la app, la marca y cómo darla a conocer, para negocios de cualquier tamaño. Precio y fecha por escrito antes de empezar.
 
-Precios sin IVA: web sencilla 800€, reservas online 600€, gestión básica de redes 350€/mes, automatización sencilla 350€, calendario de contenidos 200€, 4 publicaciones 160€. Gestión del Perfil de Empresa de Google: puesta a punto 150€ y cuidado mensual 60€/mes. Los proyectos de software a medida empiezan en 3.000€. El diseño de logos y material gráfico se presupuesta a medida.
+Tres formas de hacerlo (sin IVA): la app o el software, 3.000 € (para tu equipo), 6.000 € (para tu equipo y tus clientes) o 9.000 € (producto completo con web y marca), primera versión en 2 semanas; la marca, 1.100 € (logo y colores, 3 semanas), 2.400 € (marca y web, 5 semanas) o 3.900 € (marca completa, 6 semanas); darla a conocer, 1.200 € (la web, 3 semanas), 1.900 € (web y Google, 3 semanas) o 2.900 € (con redes tres meses, 4 semanas).
 
-La experiencia del estudio incluye proyectos de diseño de producto para Monzo, Just Eat y RLDatix, además de una app propia: Drivo Test.
+Piezas sueltas (sin IVA): ficha de Google 150 € (3 días) y cuidado mensual 60 €/mes, web sencilla de una página 800 € (3 semanas), reservas online 600 € (2 semanas), automatización sencilla 350 € (1 semana), gestión básica de redes 350 €/mes, calendario de contenidos 200 €, 4 publicaciones 160 €, gestor de contenido desde 300 €.
 
-Amable trabaja en remoto con empresas de toda España y,, también en persona.
+Antes de amable, su fundadora diseñó producto para Monzo, Just Eat y RLDatix. Drivo Test es una app propia de amable (4,7 en el App Store).
+
+Amable trabaja en remoto con negocios de toda España, Reino Unido y Estados Unidos.
 
 ## Kit: tu marca y tu web en un día
 - [Kit de amable para hacer tu marca y tu web en un día](https://amableagencia.com/kit/): producto digital de pago único (200 €, sin IVA; oferta de lanzamiento del 16 de noviembre al 16 de diciembre de 2026: 100 €, un 50 % menos) para negocios locales y autónomos que quieren hacer su web ellos mismos con IA. Se instala en Claude, también en la versión gratuita, y guía en cuatro pasos: entrevista, marca, textos y web de una página. La web sale optimizada para Google (SEO local): título, textos, fotos y datos del negocio. Incluye 6 diseños de web, 12 estilos de marca, fórmulas de texto por sector, guía de instalación con imágenes y soporte. No hay cuotas ni suscripción a amable. No sirve para tiendas online ni webs de varias páginas; para eso amable hace proyectos a medida.
@@ -28,7 +30,7 @@ Amable trabaja en remoto con empresas de toda España y,, también en persona.
 - [Cuánto cuesta una web](https://amableagencia.com/cuanto-cuesta-una-pagina-web)
 - [Auditoría UX para webs y productos digitales](https://amableagencia.com/auditoria-ux)
 - [Todos los servicios, sectores y artículos](https://amableagencia.com/servicios)
-- [Qué resolvemos](https://amableagencia.com/resolvemos): tareas concretas que amable deja funcionando, cada una con su ejemplo y su precio.
+- [Piezas sueltas](https://amableagencia.com/resolvemos): trabajos pequeños y concretos que amable deja funcionando, cada uno con su precio y su plazo.
 - [Contestar las consultas de la web en minutos](https://amableagencia.com/resolvemos/contestar-consultas): cada consulta se guarda sola, avisa por correo y recibe respuesta al momento; automatización sencilla desde 350 €, sin IVA.
 - [Recibir reservas a cualquier hora](https://amableagencia.com/resolvemos/recibir-reservas): reservas desde el móvil, cita en el calendario, confirmación y recordatorio el día antes; 600 €, sin IVA.
 - [Apuntar las facturas solas](https://amableagencia.com/resolvemos/apuntar-facturas): la IA lee las facturas del correo y las apunta en las cuentas, con revisión humana de lo que no cuadra; proyecto a medida desde 3.000 €, sin IVA.
@@ -128,8 +130,8 @@ The whole site is also available in English under https://amableagencia.com/en/ 
 - [Design, website and app projects](https://amableagencia.com/en/projects)
 - [About amable](https://amableagencia.com/en/about)
 - [Privacy · amable.](https://amableagencia.com/en/privacy)
-- [Web design for small businesses](https://amableagencia.com/en/web-design)
-- [Logo and brand design for businesses](https://amableagencia.com/en/logo-design)
+- [Web design that gets you found](https://amableagencia.com/en/web-design)
+- [Logo and brand design people recognise](https://amableagencia.com/en/logo-design)
 - [Online booking for businesses](https://amableagencia.com/en/online-booking)
 - [Automation for small businesses](https://amableagencia.com/en/business-automation)
 - [Custom software for businesses](https://amableagencia.com/en/custom-software)
@@ -139,7 +141,7 @@ The whole site is also available in English under https://amableagencia.com/en/ 
 - [How much does a website cost for a small business](https://amableagencia.com/en/how-much-does-a-website-cost)
 - [UX audit for websites and digital products](https://amableagencia.com/en/ux-audit)
 - [All services, sectors and guides](https://amableagencia.com/en/services)
-- [What we solve](https://amableagencia.com/en/what-we-solve): specific tasks amable leaves running, each with an example and a price.
+- [Single pieces](https://amableagencia.com/en/what-we-solve): small, specific jobs amable leaves running, each with its price and timeline.
 - [Answer website enquiries in minutes](https://amableagencia.com/en/what-we-solve/answer-enquiries): simple automation from €350, excl. VAT.
 - [Take bookings at any hour](https://amableagencia.com/en/what-we-solve/take-bookings): online booking with confirmation and a reminder the day before, €600 excl. VAT.
 - [Log invoices automatically](https://amableagencia.com/en/what-we-solve/log-invoices): AI invoice logging with human review, a custom project from €3,000 excl. VAT.
