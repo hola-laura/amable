@@ -213,7 +213,7 @@ document.querySelectorAll('.rs-show').forEach(sh=>{
     const n=ims[(i+1)%ims.length];if(!n.src)n.src=n.dataset.src;
     tag.innerHTML='<b>'+bs[i].querySelector('b').textContent+'</b> · '+bs[i].querySelector('b + span').textContent;
     const pg=bs[i].querySelector('.pg i');if(pg){pg.style.animation='none';pg.offsetWidth;pg.style.animation=''}
-    if(innerWidth<=820)bs[i].scrollIntoView({block:'nearest',inline:'center',behavior:still?'auto':'smooth'})};
+    if(innerWidth<=820){const l=bs[i].closest('.rs-brands');l.scrollTo({left:bs[i].parentElement.offsetLeft-(l.clientWidth-bs[i].offsetWidth)/2,behavior:still?'auto':'smooth'})}};
   const loop=()=>{clearTimeout(t);if(sh.classList.contains('auto')&&vis&&!still)t=setTimeout(()=>{go((k+1)%bs.length);loop()},4500)};
   bs.forEach((b,i)=>b.addEventListener('click',()=>{sh.classList.remove('auto');clearTimeout(t);go(i)}));
   new IntersectionObserver(es=>{vis=es[0].isIntersecting;loop()},{threshold:.35}).observe(sh);

@@ -75,3 +75,13 @@ document.querySelectorAll('.fl').forEach(fl=>{
   const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();play()}},{threshold:.4});io.observe(fl);
 });
 })();
+/* escaparate de marcas */
+document.querySelectorAll('.bs').forEach(bs=>{
+  const bt=[...bs.querySelectorAll('.bs-list button')],ps=[...bs.querySelectorAll('.bs-p')],cap=bs.querySelector('.bs-cap span'),lk=bs.querySelector('.bs-cap a');
+  bs.querySelectorAll('.bs-mo span').forEach((s,i)=>s.style.setProperty('--k',i));
+  const go=i=>{bt.forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i)});
+    ps.forEach((p,j)=>{if(j===i)p.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')});p.classList.toggle('on',j===i)});
+    cap.textContent=bt[i].dataset.cap;lk.hidden=!bt[i].dataset.href;if(bt[i].dataset.href)lk.href=bt[i].dataset.href;
+    if(innerWidth<=860){const l=bt[i].closest('.bs-list');l.scrollTo({left:bt[i].parentElement.offsetLeft-(l.clientWidth-bt[i].offsetWidth)/2,behavior:'smooth'})}};
+  bt.forEach((b,i)=>b.addEventListener('click',()=>go(i)));go(0);
+});
