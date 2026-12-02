@@ -38,3 +38,21 @@
 .m26 .f.vf::before,.m26 .f.vf::after{display:none!important}
 .m26 .f.vf h2{font-size:clamp(44px,5.6vw,86px)!important;letter-spacing:-.045em!important}
 .m26 .f.vf .vbtn.blanco{background:#fff;color:var(--m-tinta)}
+/* listas sin tarjetas: filas con línea fina */
+.m26 .vlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0 0 22px}
+.m26 .vlist li{background:none!important;border:0!important;border-top:1px solid var(--m-linea)!important;border-radius:0!important;padding:14px 0 14px 34px!important;font-size:16px}
+.m26 .vlist li:before{left:0!important;top:15px!important;width:20px!important;height:20px!important;font-size:10px!important}
+/* pasos: número en mono, sin círculos de colores */
+.m26 .vsteps{gap:0 28px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.m26 .vsteps li{background:none!important;border:0!important;border-top:1px solid var(--m-linea)!important;border-radius:0!important;padding:16px 0!important}
+.m26 .vsteps li:before{content:counter(s,decimal-leading-zero)!important;display:block!important;width:auto!important;height:auto!important;background:none!important;color:var(--m-pizarra)!important;font:400 12px var(--m-mono)!important;letter-spacing:.12em;margin:0 0 8px!important}
+/* menos bandas: todo blanco con línea fina; Hielo solo para el caso real */
+.m26 .vb.alt{background:#fff!important}
+
+.m26 .vb.pre{padding-top:0!important}
+.m26 .vpre p{font-size:clamp(18px,1.5vw,20px);line-height:1.55;color:#3c4a44;max-width:44em}
+@media (max-width:760px){.m26 .vlist,.m26 .vsteps{grid-template-columns:1fr}}
+
+/* separadores dentro de la columna, no de borde a borde */
+.m26 main>.vb:not(.pre){padding-top:0!important}
+.m26 main>.vb:not(.pre) .vtw{border-top:1px solid var(--m-linea);padding-top:clamp(44px,5vw,72px)}
