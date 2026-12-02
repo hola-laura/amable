@@ -264,3 +264,10 @@
 @media (prefers-reduced-motion:reduce){.vis-ver .t,.bs-mo span{animation:none;opacity:1;transform:none;transition:none}}
 .bs-list .nm b .real{display:inline-block;color:#fff;margin-top:0;font-size:10px}
 .bs-mo .a img{object-fit:contain;background:#fbf7ef}
+/* marcas: mosaico de publicaciones */
+.bs-mo.posts{grid-template-rows:repeat(3,minmax(0,1fr));background:var(--bg,#fbf7ef);padding:8px;gap:8px}
+.bs-mo.posts span{border-radius:6px;box-shadow:0 10px 24px -16px rgba(0,0,0,.45)}
+.bs-mo.posts .a{grid-column:1/3;grid-row:1/3}
+.bs-mo.posts .b{grid-column:3;grid-row:1}.bs-mo.posts .c{grid-column:3;grid-row:2}
+.bs-mo.posts .d{grid-column:1;grid-row:3}.bs-mo.posts .e{grid-column:2;grid-row:3}.bs-mo.posts .f{grid-column:3;grid-row:3}
+.bs-mo.posts .a img{object-fit:cover;background:none}
