@@ -1,0 +1,40 @@
+/* Marca del 30/11/2026 para las páginas de servicio (body.m26).
+   Bosque, Hielo, Papel y Pizarra; titulares en DM Sans con acento en DM Serif Display;
+   Young Serif solo en el logo; sin rosa ni degradados. */
+.m26{--c2:#DFE9EC;--c3:#F4F0E7;--m-bosque:#004833;--m-hielo:#DFE9EC;--m-papel:#F4F0E7;--m-pizarra:#5F7384;--m-tinta:#13201b;--m-gris:#5b6a64;--m-linea:rgba(19,32,27,.14);--m-noche:#04140f;--m-acento:"DM Serif Display",Georgia,serif;--m-sans:"DM Sans",system-ui,sans-serif;--m-mono:"DM Mono",ui-monospace,monospace}
+.m26 main .vpt,.m26 .vh .vpt,.m26 .f.vf .vpt{display:none!important}
+.m26 .m-ac{font-family:var(--m-acento);font-style:italic;font-weight:400;letter-spacing:-.015em;color:var(--m-bosque)}
+.m26 .f.vf .m-ac{color:#cfe6dc}
+/* titulares */
+.m26 main h1,.m26 .vh h1,.m26 main h2,.m26 .f.vf h2,.m26 main h3,.m26 .vfaq summary,.m26 .sw-t{font-family:var(--m-sans)!important;font-weight:600!important;letter-spacing:-.04em}
+.m26 .vh h1{font-size:clamp(44px,5.6vw,88px)!important;letter-spacing:-.05em!important;color:var(--m-tinta)}
+.m26 main h2{color:var(--m-tinta)}
+.m26 .vtw h2{font-size:clamp(34px,4.2vw,62px)!important;line-height:1!important}
+.m26 .vfaq summary{font-size:clamp(17px,1.4vw,20px)!important;letter-spacing:-.02em}
+/* portada clara */
+.m26 .vh{margin:0!important;border-radius:0!important;background:#fff!important;background-image:none!important}
+.m26 .vh::before,.m26 .vh::after{display:none!important}
+.m26 .vh .mg,.m26 .vh .mg a{color:var(--m-pizarra)}
+.m26 .vh .l{color:#3c4a44}
+.m26 .vbtn{background:var(--m-bosque)}
+.m26 .vbtn.claro{background:#fff;color:var(--m-tinta);border:1px solid var(--m-tinta)}
+.m26 .vgar li:before,.m26 .vlist li:before{background:var(--m-bosque)}
+.m26 .vok{background:var(--m-bosque)}
+/* maqueta de la portada */
+.m26 .vis{background:var(--m-hielo)!important;background-image:none!important;border-radius:8px!important}
+.m26 .vwin{border-radius:8px!important;box-shadow:0 30px 60px -34px rgba(0,30,20,.5)!important}
+.m26 .sw-img{background:linear-gradient(160deg,#cfe6dc,#9fbfcf)!important}
+.m26 .sw-btn{background:var(--m-bosque)!important}
+.m26 .vchip{border-radius:10px}
+/* bloques alternos: Hielo liso, sin esquinas */
+.m26 .vb.alt,.m26 .sobre,.m26 .demo,.m26 .oferta{margin:0!important;border-radius:0!important;background:var(--m-hielo)!important;background-image:none!important}
+.m26 .vb.alt+.vb.alt{margin-top:0!important;border-top:1px solid rgba(19,32,27,.08)}
+.m26 .vlist li{border-radius:8px}
+/* precio: Papel, sin rosa */
+.m26 .vprecio{background:var(--m-papel)!important;background-image:none!important;border-radius:8px!important}
+.m26 .vprecio a,.m26 .vc a,.m26 .vpre a,.m26 .vfaq a{color:var(--m-bosque)}
+/* contacto: oscuro liso */
+.m26 .f.vf,.m26 .contacto{margin:0!important;border-radius:0!important;background:var(--m-noche)!important;background-image:none!important}
+.m26 .f.vf::before,.m26 .f.vf::after{display:none!important}
+.m26 .f.vf h2{font-size:clamp(44px,5.6vw,86px)!important;letter-spacing:-.045em!important}
+.m26 .f.vf .vbtn.blanco{background:#fff;color:var(--m-tinta)}
