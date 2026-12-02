@@ -271,3 +271,10 @@
 .bs-mo.posts .b{grid-column:3;grid-row:1}.bs-mo.posts .c{grid-column:3;grid-row:2}
 .bs-mo.posts .d{grid-column:1;grid-row:3}.bs-mo.posts .e{grid-column:2;grid-row:3}.bs-mo.posts .f{grid-column:3;grid-row:3}
 .bs-mo.posts .a img{object-fit:cover;background:none}
+/* radios concéntricos: el de dentro = el de fuera menos el margen interior */
+.bs{border-radius:calc(20px + clamp(16px,2.4vw,30px))}
+.bs-mo span{border-radius:14px}
+.bs-mo.posts span{border-radius:12px}
+.pw-in{border-radius:20px}
+.vis-ver .t{border-radius:18px}
+.bk button,.bk .bk-go,.bk-st li{border-radius:12px}
