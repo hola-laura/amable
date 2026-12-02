@@ -553,7 +553,7 @@ main{overflow-x:clip}
 #f .gracias .pt{display:none}
 
 @media (max-width:860px){
-  .escena{height:380px;transform:none}
+  .escena{--h:min(54vh,520px,calc((100vw - 40px)/.866));height:var(--h);transform:none}.escena .cuadro{left:0;right:0;margin-inline:auto;width:min(100%,calc(var(--h)*.866))}
   .notas,.tres-p,.ct-grid{grid-template-columns:1fr}
   .op{margin-top:0!important}
   .circ .tres-p .vis{aspect-ratio:16/9}
@@ -613,6 +613,15 @@ main{overflow-x:clip}
 }
 
 @media (max-width:560px){.pildora{font-size:13px;gap:4px 12px;border-radius:18px;padding:10px 16px}.pildora i{display:none}}
+
+/* muestra: el móvil escala entero (esquinas e isla incluidas) y la composición no se corta en pantallas estrechas */
+.muestra .mu-movil{--w:clamp(140px,15vw,210px);width:var(--w)!important;padding:calc(var(--w)*.043);border-radius:calc(var(--w)*.22)}
+.muestra .mu-movil .p{border-radius:calc(var(--w)*.18)}
+.muestra .mu-movil .p::before{top:calc(var(--w)*.043);height:calc(var(--w)*.105);border-radius:calc(var(--w)*.1)}
+@media (max-width:860px){
+  .muestra{height:clamp(240px,58vw,460px)}
+  .muestra .mu-movil{--w:clamp(88px,17vw,150px)}
+}
 </style>
 </head><body class="ap">
 <link rel="stylesheet" href="/css/shared/menu-2026.css"><nav class="vnav" aria-label="Principal"><a class="vlogo" href="/" aria-label="amable">amable<i class="vpt"></i></a><ul><li class="msub"><a href="/resolvemos">Qué resolvemos</a><div class="msub-p"><a class="msub-d d1" href="/resolvemos#encontrar"><b>Quiero que me encuentren</b><span>Web, Google, redes y reseñas</span></a><a class="msub-d d2" href="/resolvemos#tiempo"><b>Quiero perder menos tiempo</b><span>Reservas, automatización, apps y software</span></a><a class="msub-d d3" href="/resolvemos#marca"><b>Quiero una marca a la altura</b><span>Marca, logo y web nueva</span></a><p class="msub-x"><a href="/aplicaciones-a-medida">Apps a medida</a><a href="/servicios">Todos los servicios</a></p></div></li><li><a href="/proyectos">Proyectos</a></li><li><a href="/servicios">Servicios</a></li></ul><a class="lang" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a><a class="vbtn" href="https://calendar.app.google/tx5x6KwxiNUhJSyn9" target="_blank" rel="noopener">Reservar 15 min</a></nav>
