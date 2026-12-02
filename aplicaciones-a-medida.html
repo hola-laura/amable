@@ -342,6 +342,17 @@ main{overflow-x:clip}
         <h2>Presupuestos que se dictan por <span class="ac">voz.</span></h2>
         <p>Para un instalador autónomo. Cuenta el trabajo al micro y le sale el presupuesto, listo para mandarlo por WhatsApp.</p>
       </div>
+      <div class="paso" data-p="4" data-s="6">
+        <div class="tags"><span>Portal</span><span>Web</span><span>Demo</span></div>
+        <h2>Un portal para brokers <span class="ac">hipotecarios.</span></h2>
+        <p>El cliente sube sus papeles y ve en qué punto está su hipoteca, sin que nadie le persiga por WhatsApp. Es una demo con un broker inventado, y se puede probar.</p>
+        <p><a href="/demo-brokers">Probar la demo</a></p>
+      </div>
+      <div class="paso" data-p="5" data-s="7">
+        <h2>Y el broker, todos sus expedientes en un <span class="ac">sitio.</span></h2>
+        <p>Qué falta, qué ha subido cada cliente y en qué punto va cada expediente. Listo en unas 3 semanas.</p>
+        <p><a href="/brokers-hipotecarios">Ver el portal para brokers</a></p>
+      </div>
       <div class="paso" data-p="2" data-s="5">
         <div class="tags"><span>Dashboard</span><span>Web</span><span>Antes de amable</span></div>
         <h2>Un dashboard de riesgos para <span class="ac">hospitales.</span></h2>
@@ -357,8 +368,11 @@ main{overflow-x:clip}
           <img src="/img/casos/apps/sua-3-inicio.jpg" alt="sua: inicio con las clases de hoy y de la semana">
           <img src="/img/casos/apps/sua-4-como-llegas.jpg" alt="sua: ¿cómo llegas hoy?, con la respuesta Bien">
           <img src="/img/casos/apps/presupuestos.webp" alt="App de presupuestos: cuenta el trabajo por voz y lista de presupuestos con su estado">
+          <img src="/img/casos/apps/presupuestos.webp" alt="" aria-hidden="true">
+          <img src="/img/demo-brokers/movil-documentos.webp" alt="Demo del portal para brokers: el cliente ve qué documentos ha subido y cuáles faltan">
         </div></div>
         <div class="pantalla" id="dash"><div class="bar"><i></i><i></i><i></i></div><img src="/img/casos/apps/rldatix-resumen.webp" alt="Resumen de riesgos de RLDatix: cifras clave, objetivos de la organización, matriz de probabilidad por consecuencia, recomendaciones del personal y acciones vencidas" style="display:block;width:100%;height:calc(100% - 30px);object-fit:cover;object-position:top left"></div>
+        <div class="pantalla" id="dash2"><img src="/img/demo-brokers/panel-expedientes.webp" alt="Demo del portal para brokers: panel con todos los expedientes y su estado" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top left"></div>
 
         <div class="flota f-a" data-s="0"><span class="k">App Store</span><b>★ 4,7 de media</b><small>9 valoraciones</small></div>
         <div class="flota f-b" data-s="0"><span class="k">Simulacro</span><b>30 preguntas</b><small>3 fallos como máximo</small></div>
@@ -372,6 +386,7 @@ main{overflow-x:clip}
         <div class="flota f-a" data-s="5" style="top:6%"><span class="k">Primero el panorama</span><b>Riesgos abiertos, extremos y vencidos</b><small>De un vistazo, arriba del todo</small></div>
         <div class="flota f-b" data-s="5" style="top:auto;bottom:6%"><span class="k">Configuración</span><b>3 flujos → 1</b><small>Con vista previa</small></div>
         <div class="flota f-c" data-s="3"><span class="k">Nota de la profe</span><b>Sigue así</b><small>Muy buena apertura de pecho</small></div>
+        <div class="flota f-a" data-s="6"><span class="k">Demo · cliente</span><b>Sube tus papeles</b><small>Y ve en qué punto va tu hipoteca</small></div><div class="flota f-b" data-s="7" style="top:auto;bottom:6%"><span class="k">Demo · broker</span><b>Todos los expedientes</b><small>Lo que falta, de un vistazo</small></div>
       </div>
     </div>
   </div>
@@ -484,7 +499,7 @@ main{overflow-x:clip}
 
   var sub=document.getElementById('subida'),m1=document.getElementById('m1'),lados=[].slice.call(document.querySelectorAll('.lado')),top0=null;
   var pasos=[].slice.call(document.querySelectorAll('.paso')),imgs=[].slice.call(document.querySelectorAll('#m2 img'));
-  var m2=document.getElementById('m2'),lienzo=document.getElementById('lienzo'),dash=document.getElementById('dash');
+  var m2=document.getElementById('m2'),lienzo=document.getElementById('lienzo'),dash=document.getElementById('dash'); var dash2=document.getElementById('dash2');
   var flotas=[].slice.call(document.querySelectorAll('.flota'));
   var cz=document.getElementById('cz'),circ=document.getElementById('circ');
   var actual=-1, movil=matchMedia('(max-width:860px)');
@@ -519,8 +534,8 @@ main{overflow-x:clip}
     imgs.forEach(function(im,j){im.classList.toggle('on',j===s);});
     flotas.forEach(function(f){f.classList.toggle('on',+f.dataset.s===s);});
     lienzo.dataset.p=p;
-    var esDash=p==='2';
-    m2.classList.toggle('fuera-m',esDash); dash.classList.toggle('on',esDash);
+    var esDash=p==='2'||p==='5';
+    m2.classList.toggle('fuera-m',esDash); dash.classList.toggle('on',p==='2'); if(dash2) dash2.classList.toggle('on',p==='5');
     m2.style.setProperty('--fy',(i%2?-16:12)+'px');
     m2.style.setProperty('--fr',(i%2?2:-2)+'deg');
   }
