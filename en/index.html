@@ -291,11 +291,11 @@ main{overflow-x:clip}
 .escena{position:relative;width:100%;height:min(620px,84vh);perspective:1100px;
   transform:perspective(1100px) rotateX(var(--ex,0deg)) scale(var(--es,1));transform-origin:50% 0%;transition:transform .1s linear}
 .escena .mancha{inset:4% 0}
-.escena[data-p="1"] .mancha{background:#e3ece8}
-.escena[data-p="1"] .mancha::before{--c1:#a9d6c3;transform:translate(10%,8%)}
-.escena[data-p="2"] .mancha{background:#f3eee2}
-.escena[data-p="2"] .mancha::before{--c1:#f0dcb6}
-.escena[data-p="2"] .mancha::after{--c2:#cfd9c3}
+.escena[data-p="2"] .mancha{background:#e3ece8}
+.escena[data-p="2"] .mancha::before{--c1:#a9d6c3;transform:translate(10%,8%)}
+.escena[data-p="1"] .mancha{background:#f3eee2}
+.escena[data-p="1"] .mancha::before{--c1:#f0dcb6}
+.escena[data-p="1"] .mancha::after{--c2:#cfd9c3}
 .cuadro{position:absolute;inset:4% 0;opacity:0;transform:translateY(24px) scale(.98);transition:opacity .55s ease,transform .8s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .cuadro.on{opacity:1;transform:none;pointer-events:auto}
 .hoja{position:absolute;width:38%;border-radius:6px;box-shadow:0 30px 60px -24px rgba(0,30,20,.45);background:#fff}
@@ -622,6 +622,39 @@ main{overflow-x:clip}
   .muestra{height:clamp(240px,58vw,460px)}
   .muestra .mu-movil{--w:clamp(88px,17vw,150px)}
 }
+
+/* ── 2/12 · 01 La app: tres pantallas de Drivo ── */
+.c3 .tel{position:absolute;margin:0;width:29%;aspect-ratio:552/1200;border-radius:22px;background:#0b0d0c;padding:4px;box-shadow:0 40px 80px -30px rgba(0,30,20,.55);opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.c3 .tel img{display:block;width:100%;height:100%;object-fit:cover;border-radius:18px}
+.c3 .t1{left:5%;top:20%}.c3 .t2{left:35.5%;top:9%;width:31%;z-index:2}.c3 .t3{right:5%;top:22%}
+.c3.on .tel{opacity:1;transform:none}.c3.on .t2{transition-delay:.12s}.c3.on .t3{transition-delay:.24s}
+/* ── 2/12 · tres formas de hacerlo ── */
+.ofer{padding:clamp(90px,11vw,150px) 0;background:#fff}
+.of-cab{max-width:760px;margin:0 auto clamp(40px,5vw,64px);text-align:center}
+.ofer h2{margin:14px 0 18px;color:var(--bosque);font-size:clamp(38px,5vw,64px)}
+.ofer .lead{margin:0 auto;max-width:60ch;color:var(--gris);font-size:clamp(16px,1.3vw,18px);line-height:1.5}
+.of-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.of-col{display:flex;flex-direction:column;background:var(--papel);border-radius:12px;padding:28px 24px 24px}
+.of-col h3{margin:0 0 14px;font:600 21px/1.2 var(--sans);letter-spacing:-.02em;color:var(--bosque)}
+.of-op{border-top:1px solid rgba(0,72,51,.14);padding:16px 0}
+.of-op.rec{margin:2px -10px;padding:16px 14px;border:1px solid var(--bosque);border-radius:10px;background:#fff}
+.of-op.rec+.of-op{border-top:0}
+.of-op .rt{margin:0 0 8px;font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--bosque)}
+.of-op .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.of-op b{font-weight:600;font-size:16px;line-height:1.3;color:var(--tinta)}
+.of-op .pr{flex:none;font:500 15px var(--mono);color:var(--bosque);white-space:nowrap}
+.of-op p{margin:6px 0 0;font-size:14.5px;line-height:1.45;color:var(--gris)}
+.of-op p.pl{font:400 12px var(--mono);letter-spacing:.04em;color:var(--pizarra)}
+.of-col .pie{margin:auto 0 0;padding-top:16px;font-size:13.5px;line-height:1.45;color:var(--pizarra)}
+/* ── 2/12 · piezas sueltas ── */
+.piezas{padding:clamp(70px,9vw,120px) 0;background:#fff}
+.pzs{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;border-top:1px solid rgba(0,72,51,.14);padding-top:clamp(36px,4vw,56px)}
+.pzs h2{margin:12px 0 14px;color:var(--bosque);font-size:clamp(32px,4vw,52px)}
+.pzs p{max-width:56ch;color:var(--gris);font-size:17px;line-height:1.5;margin:0}
+.pzs .pzs-b{display:flex;align-items:center;gap:20px;flex:none}
+.pzs-k{color:var(--bosque);font-weight:500;text-underline-offset:3px}
+@media(max-width:860px){.of-grid{grid-template-columns:1fr}.pzs{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.c3 .tel{transition:none}}
 </style>
 </head><body class="ap">
 <link rel="stylesheet" href="/css/shared/menu-2026.css"><nav class="vnav" aria-label="Main"><a class="vlogo" href="/en/" aria-label="amable">amable<i class="vpt"></i></a><ul><li class="msub"><a href="/en/what-we-solve">What we solve</a><div class="msub-p"><a class="msub-d d1" href="/en/what-we-solve#found"><b>I want to be found</b><span>Website, Google, social media and reviews</span></a><a class="msub-d d2" href="/en/what-we-solve#time"><b>I want to waste less time</b><span>Bookings, automation, apps and software</span></a><a class="msub-d d3" href="/en/what-we-solve#brand"><b>I want a brand that measures up</b><span>Brand, logo and a new website</span></a><p class="msub-x"><a href="/en/custom-software">Custom apps</a><a href="/en/services">All services</a></p></div></li><li><a href="/en/projects">Projects</a></li><li><a href="/en/services">Services</a></li></ul><a class="lang" href="/" hreflang="es" lang="es" aria-label="Versión en español">ES</a><a class="vbtn" href="https://calendar.app.google/tx5x6KwxiNUhJSyn9" target="_blank" rel="noopener">Book 15 min</a></nav>
@@ -633,8 +666,8 @@ main{overflow-x:clip}
     <div class="amanecer" aria-hidden="true"></div>
     <div class="in">
       <p class="firma">Digital, but <span class="ac">kind.</span></p>
-      <h1>What do you want to change in your <span class="ac">business?</span></h1>
-      <p class="sub">Websites, brands, booking, apps and AI automation. You always talk to the people who design and build it.</p>
+      <h1>We design, build and launch digital <span class="ac">products.</span></h1>
+      <p class="sub">The app, the brand and how to get it known, without hiring three teams. We explain every decision and give you a price and a date in writing before we start.</p>
       <div class="pildora"><span>Trusted by</span><i></i><span>Arco Club</span><i></i><span>Blue Brick</span><i></i><span>Ram² Immobilien</span></div>
     </div>
   </header>
@@ -658,59 +691,113 @@ main{overflow-x:clip}
     <div class="pasos">
       <div class="paso" data-p="0">
         <p class="et num">01</p>
-        <h2>Get <span class="ac">found.</span></h2>
-        <p>A clear website, an up-to-date Google profile, considered social media and reviews that come in on their own.</p>
-        <p class="precio">Website from €800</p>
+        <h2>The app or the <span class="ac">software.</span></h2>
+        <p>Apps for your customers and tools for your team, from the first idea until it’s live.</p>
+        <p class="precio">From €3,000 · first version in 2 weeks</p>
         <div class="caso-mini">
-          <p class="et">Real case · Ram² Immobilien</p>
-          <p><b>Before,</b> people selling their home couldn’t work out how to ask for a valuation. <b>Now</b> the team has a twelve-week plan of what to change first.</p>
+          <p class="et">Real case · Drivo Test</p>
+          <p>An app for learning to drive that explains the rule when you get it wrong. <b>4.7 out of 5</b> on the App Store.</p>
         </div>
-        <p class="enlaces"><a href="/en/what-we-solve#found">See how we solve it</a><a href="/en/case-seo-ram2-immobilien">See the case study</a></p>
+        <p class="enlaces"><a href="/en/custom-software">Custom apps and software</a><a href="/en/case-drivo-test">See the case study</a></p>
       </div>
       <div class="paso" data-p="1">
         <p class="et num">02</p>
-        <h2>Waste less <span class="ac">time.</span></h2>
-        <p>Online booking, tasks that run themselves and custom apps.</p>
-        <p class="precio">Online booking, €600</p>
+        <h2>The <span class="ac">brand.</span></h2>
+        <p>Name, logo, colours and how they’re applied, so people recognise it everywhere.</p>
+        <p class="precio">From €1,100 · 3 weeks</p>
         <div class="caso-mini">
-          <p class="et">Real case · A marketing agency</p>
-          <p><b>Before,</b> every meeting took a string of back-and-forth messages. <b>Now</b> the client picks a time and gets a reminder the day before.</p>
+          <p class="et">Real case · Vereda</p>
+          <p>Our own olive oil brand, from scratch: a hand-made logo, labels, illustrations and a box.</p>
         </div>
-        <p class="enlaces"><a href="/en/what-we-solve#time">See how we solve it</a><a href="/en/custom-software">Custom apps</a></p>
+        <p class="enlaces"><a href="/en/logo-design">Brand and logo</a><a href="/en/case-olive-oil-brand">See the case study</a></p>
       </div>
       <div class="paso" data-p="2">
         <p class="et num">03</p>
-        <h2>A brand that <span class="ac">measures up.</span></h2>
-        <p>A logo, colours and a new website that people recognise everywhere.</p>
-        <p class="precio">Brand and logo from €600</p>
+        <h2>How to get it <span class="ac">known.</span></h2>
+        <p>A clear website, your Google profile, reviews and social media, so the people looking for you find you.</p>
+        <p class="precio">From €1,200 · 3 weeks</p>
         <div class="caso-mini">
-          <p class="et">Real case · Vereda</p>
-          <p>An olive oil brand from scratch: logo, labels, hand-drawn illustrations and a box.</p>
+          <p class="et">Real case · Ram² Immobilien</p>
+          <p><b>Before,</b> it didn’t show up when people searched for an estate agent in its area. <b>Now</b> it’s first in its area and third overall.</p>
         </div>
-        <p class="enlaces"><a href="/en/what-we-solve#brand">See how we solve it</a><a href="/en/case-olive-oil-brand">See the case study</a></p>
+        <p class="enlaces"><a href="/en/web-design">Web design</a><a href="/en/case-seo-ram2-immobilien">See the case study</a></p>
       </div>
     </div>
     <div class="fijo">
       <div class="escena" id="escena" data-p="0">
         <div class="mancha" aria-hidden="true"></div>
-        <!-- 01 · informe de Ram² -->
-        <div class="cuadro c0 on">
-          <figure class="pz pz-web"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>mountain & climbing guide</span></div><img src="/img/portada/montana-web.webp" alt="Website for a mountain and climbing guide built by amable: home page with upcoming trips and bookings" width="1400" height="795" loading="lazy"></figure>
-          <figure class="pz pz-ig"><div class="scr ig2"><div class="sb" aria-hidden="true"><b>0:55</b><span><i></i><i></i><i></i><i></i><svg class="wf" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/></svg><em>90</em></span></div><div class="tp" aria-hidden="true"><span class="bk">‹</span><span class="tt"><b>Posts</b>labeltrana</span></div><div class="igh" aria-hidden="true"><i>LB</i><span class="nm"><b>labeltrana</b>2 hours ago</span><span class="mn"></span></div><img src="/img/portada/redes-post.webp" alt="Instagram post from a restaurant template: «Un brindis por vernos» (a toast to seeing each other)" width="1080" height="1350" loading="lazy"><div class="dt" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div><div class="igi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-4-7.2 8.5 8.5 0 0 1 4 7.2zM20.5 20.5l-2.2-4.4"/></svg><svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p class="cap" aria-hidden="true"><b>labeltrana</b> Un brindis por vernos. Good times are for sharing.</p></div></figure>
-          <div class="pz pz-res"><div class="gr"><span class="av" aria-hidden="true">M</span><p class="gn">Maria L.<small>2 days ago</small></p><svg class="gg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div><p class="gs" aria-label="5/5">★★★★★</p><p class="gt">Lovely service and booking was so easy. We’ll definitely be back.</p><span class="ej">Example</span></div>
-        </div>
-        <!-- 02 · citas que se organizan solas -->
-        <div class="cuadro c1" aria-hidden="true">
-          <figure class="pz pz-book"><div class="bar"><i></i><i></i><i></i><span>bookings · 30-minute meeting</span></div><div class="bk-in"><div class="bk-l"><p class="bk-h">Pick a day and time</p><p class="bk-s">30-minute meeting · video call</p><p class="bk-m">December 2026</p><div class="bk-d"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b><i></i><i class="pas">1</i><i class="pas">2</i><i class="">3</i><i class="on">4</i><i class="">5</i><i class="">6</i><i class="">7</i><i class="">8</i><i class="">9</i><i class="">10</i><i class="">11</i><i class="">12</i><i class="">13</i><i class="">14</i><i class="">15</i><i class="">16</i><i class="">17</i><i class="">18</i><i class="">19</i><i class="">20</i><i class="">21</i><i class="">22</i><i class="">23</i><i class="">24</i><i class="">25</i><i class="">26</i><i class="">27</i><i class="">28</i><i class="">29</i><i class="">30</i><i class="">31</i></div></div><div class="bk-r"><p class="bk-dia">Thursday 4</p><div class="bk-t"><i class="">09:00</i><i class="on">10:30</i><i class="">12:00</i><i class="">16:30</i></div><span class="bk-ok">Confirm</span></div></div></figure>
-          <figure class="pz pz-lock"><div class="lk"><div class="lk-sb"><b>9:41</b><span><i></i><i></i><i></i><i></i><em></em></span></div><p class="lk-f">Thursday 3 December</p><p class="lk-h">9:41</p><div class="lk-n"><div class="nt"><span class="ic ic0"></span><div><p class="na"><b>Calendar</b><small>now</small></p><p class="nb"><b>New booking</b>Thu 4, 10:30 · 30-minute meeting</p></div></div><div class="nt"><span class="ic ic1"></span><div><p class="na"><b>Mail</b><small>1 min ago</small></p><p class="nb"><b>Booking confirmed</b>See you on Thursday at 10:30.</p></div></div><div class="nt"><span class="ic ic2"></span><div><p class="na"><b>Reminder</b><small>tomorrow, 10:30</small></p><p class="nb"><b>See you tomorrow</b>Your meeting is at 10:30. Still on?</p></div></div></div></div></figure>
-          <span class="ej2">Example</span>
-        </div>
+        <!-- 01 · la app: Drivo -->
+        <div class="cuadro c3 on"><figure class="tel t1"><img src="/img/drivo/inicio.webp" alt="Drivo Test app: home" width="552" height="1200" loading="lazy"></figure><figure class="tel t2"><img src="/img/drivo/explicacion.webp" alt="Drivo Test app: the explanation when you get it wrong" width="552" height="1200" loading="lazy"></figure><figure class="tel t3"><img src="/img/drivo/examen.webp" alt="Drivo Test app: mock exam" width="552" height="1200" loading="lazy"></figure></div>
         <!-- 03 · Vereda -->
         <div class="cuadro c2">
           <img class="foto" src="/img/vereda/botellas.webp" alt="Three bottles of Vereda olive oil with their labels" width="1800" height="1200">
           <img class="ficha" src="/img/vereda/identidad.webp" alt="Vereda identity: logo, illustrations and colours" width="1800" height="1200">
         </div>
+      <!-- 01 · informe de Ram² -->
+        <div class="cuadro c0">
+          <figure class="pz pz-web"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>mountain & climbing guide</span></div><img src="/img/portada/montana-web.webp" alt="Website for a mountain and climbing guide built by amable: home page with upcoming trips and bookings" width="1400" height="795" loading="lazy"></figure>
+          <figure class="pz pz-ig"><div class="scr ig2"><div class="sb" aria-hidden="true"><b>0:55</b><span><i></i><i></i><i></i><i></i><svg class="wf" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/></svg><em>90</em></span></div><div class="tp" aria-hidden="true"><span class="bk">‹</span><span class="tt"><b>Posts</b>labeltrana</span></div><div class="igh" aria-hidden="true"><i>LB</i><span class="nm"><b>labeltrana</b>2 hours ago</span><span class="mn"></span></div><img src="/img/portada/redes-post.webp" alt="Instagram post from a restaurant template: «Un brindis por vernos» (a toast to seeing each other)" width="1080" height="1350" loading="lazy"><div class="dt" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div><div class="igi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-4-7.2 8.5 8.5 0 0 1 4 7.2zM20.5 20.5l-2.2-4.4"/></svg><svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p class="cap" aria-hidden="true"><b>labeltrana</b> Un brindis por vernos. Good times are for sharing.</p></div></figure>
+          <div class="pz pz-res"><div class="gr"><span class="av" aria-hidden="true">M</span><p class="gn">Maria L.<small>2 days ago</small></p><svg class="gg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div><p class="gs" aria-label="5/5">★★★★★</p><p class="gt">Lovely service and booking was so easy. We’ll definitely be back.</p><span class="ej">Example</span></div>
+        </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Cómo trabajamos -->
+<section class="cz" id="cz">
+  <div class="circ" id="circ">
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="in circ-in">
+      <p class="et">How we work</p>
+      <h2>We explain <span class="ac">everything.</span></h2>
+      <div class="tres-p">
+        <div class="t">
+          <div class="vis w1" aria-hidden="true"><div class="hueco-cal"><span>Thu</span><b>10:30</b><em>15 min · free</em></div></div>
+          <span class="n">01</span>
+          <h3>First, what you’re launching</h3>
+          <p>Fifteen minutes, free. We tell you what you need, what can wait and what you don’t need at all.</p>
+        </div>
+        <div class="t">
+          <div class="vis w2" aria-hidden="true"><div class="doc"><i></i><i></i><i style="width:60%"></i><p>Price and date</p></div></div>
+          <span class="n">02</span>
+          <h3>Price and date, in writing</h3>
+          <p>Before we start, with what’s included and what isn’t. If we’re fully booked that month, we tell you.</p>
+        </div>
+        <div class="t">
+          <div class="vis w3" aria-hidden="true"><div class="hecho-ok"><b>✓</b>Live</div></div>
+          <span class="n">03</span>
+          <h3>Something to try, early</h3>
+          <p>You see progress from the start. At the end it’s yours and you know how it works; support, if you need it.</p>
+        </div>
+      </div>
+    </div>
+    <div class="franja" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- 3b · Three ways to do it -->
+<section class="ofer" id="opciones" aria-labelledby="ofer-t">
+  <div class="in">
+    <div class="of-cab">
+      <p class="et" style="color:var(--pizarra)">Three ways to do it</p>
+      <h2 id="ofer-t">You choose how far we <span class="ac">go.</span></h2>
+      <p class="lead">Prices exclude VAT and are fixed before we start. Timings are in working days, counted from when you accept the quote and we have your copy, photos and access.</p>
+    </div>
+    <div class="of-grid">
+      <div class="of-col"><h3>The app or the software</h3>
+        <div class="of-op"><div class="top"><b>For your team</b><span class="pr">€3,000</span></div><p>A tool for what you do by hand today: quotes, invoices or tracking.</p></div>
+        <div class="of-op rec"><p class="rt">Recommended</p><div class="top"><b>For your team and your customers</b><span class="pr">€6,000</span></div><p>The tool, plus an app your customers use.</p></div>
+        <div class="of-op"><div class="top"><b>Full product</b><span class="pr">€9,000</span></div><p>App, website and brand, ready to launch.</p></div>
+        <p class="pie">First version to try in 2 weeks. The final date goes in writing in the proposal.</p></div>
+      <div class="of-col"><h3>The brand</h3>
+        <div class="of-op"><div class="top"><b>Logo and colours</b><span class="pr">€1,100</span></div><p class="pl">3 weeks</p></div>
+        <div class="of-op rec"><p class="rt">Recommended</p><div class="top"><b>Brand and website</b><span class="pr">€2,400</span></div><p>Logo, colours and a website that carries them.</p><p class="pl">5 weeks</p></div>
+        <div class="of-op"><div class="top"><b>Full brand</b><span class="pr">€3,900</span></div><p>With its applications: packaging, stationery and social media.</p><p class="pl">6 weeks</p></div></div>
+      <div class="of-col"><h3>Getting it known</h3>
+        <div class="of-op"><div class="top"><b>The website</b><span class="pr">€1,200</span></div><p class="pl">3 weeks</p></div>
+        <div class="of-op rec"><p class="rt">Recommended</p><div class="top"><b>Website and Google</b><span class="pr">€1,900</span></div><p>Website, Google profile, reviews after every visit and three months of profile care.</p><p class="pl">3 weeks</p></div>
+        <div class="of-op"><div class="top"><b>Complete</b><span class="pr">€2,900</span></div><p>All of the above, plus your social media for three months.</p><p class="pl">4 weeks</p></div></div>
     </div>
   </div>
 </section>
@@ -729,35 +816,13 @@ main{overflow-x:clip}
   </div>
 </section>
 
-<!-- 4 · Cómo trabajamos -->
-<section class="cz" id="cz">
-  <div class="circ" id="circ">
-    <div class="aurora" aria-hidden="true"></div>
-    <div class="in circ-in">
-      <p class="et">How we work</p>
-      <h2>Three steps, no <span class="ac">surprises.</span></h2>
-      <div class="tres-p">
-        <div class="t">
-          <div class="vis w1" aria-hidden="true"><div class="hueco-cal"><span>Thu</span><b>10:30</b><em>15 min · free</em></div></div>
-          <span class="n">01</span>
-          <h3>You tell us what you need</h3>
-          <p>Fifteen minutes, free. You talk to the people who will do the work.</p>
-        </div>
-        <div class="t">
-          <div class="vis w2" aria-hidden="true"><div class="doc"><i></i><i></i><i style="width:60%"></i><p>Fixed price</p></div></div>
-          <span class="n">02</span>
-          <h3>You know the price before we start</h3>
-          <p>We send you a proposal with what’s included, in writing.</p>
-        </div>
-        <div class="t">
-          <div class="vis w3" aria-hidden="true"><div class="hecho-ok"><b>✓</b>Live</div></div>
-          <span class="n">03</span>
-          <h3>We leave it up and running</h3>
-          <p>We show you how to use it and support you, if you need it.</p>
-        </div>
-      </div>
-    </div>
-    <div class="franja" aria-hidden="true"></div>
+<!-- 4b · Single pieces -->
+<section class="piezas" aria-labelledby="piezas-t">
+  <div class="in pzs">
+    <div><p class="et" style="color:var(--pizarra)">Single pieces</p>
+    <h2 id="piezas-t">Only need one <span class="ac">piece?</span></h2>
+    <p>Small, specific jobs at a fixed price: your Google profile, online booking, a task that runs itself or a simple website. Or do it yourself with the kit.</p></div>
+    <p class="pzs-b"><a class="bt osc" href="/en/what-we-solve">See the single pieces</a><a class="pzs-k" href="/en/kit/">The kit</a></p>
   </div>
 </section>
 
@@ -767,14 +832,14 @@ main{overflow-x:clip}
     <div>
       <p class="et" style="color:rgba(255,255,255,.6)">Fifteen minutes, free</p>
       <h2>Any questions? <span class="ac">Get in touch.</span></h2>
-      <p class="lead">Tell us what you want to improve and we’ll reply as soon as we can. Or book 15 minutes, if you prefer.</p>
+      <p class="lead">Tell us what you’re launching or want to improve and we’ll reply as soon as we can. Or book 15 minutes, if you prefer.</p>
       <div class="salidas"><a class="bt claro" href="https://calendar.app.google/tx5x6KwxiNUhJSyn9" target="_blank" rel="noopener">Book 15 minutes</a><a class="bt borde" href="https://wa.me/447469892325?text=Hi%2C%20I%27d%20like%20to%20tell%20you%20about%20my%20project" target="_blank" rel="noopener">WhatsApp</a></div>
     </div>
     <form id="f" novalidate>
       <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <fieldset class="via"><legend>What are you looking for?</legend><div class="vias"><label><input type="radio" name="busca" value="Website, brand or bookings" checked><span>Website, brand or bookings</span></label><label><input type="radio" name="busca" value="Automation or custom software"><span>Automation, apps or software</span></label><label><input type="radio" name="busca" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
+      <fieldset class="via"><legend>What are you looking for?</legend><div class="vias"><label><input type="radio" name="busca" value="An app or software" checked><span>An app or software</span></label><label><input type="radio" name="busca" value="Brand"><span>A brand</span></label><label><input type="radio" name="busca" value="Getting it known: website, Google and social"><span>Getting it known</span></label><label><input type="radio" name="busca" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
       <label class="campo"><span>Your business</span><input name="negocio" required autocomplete="organization"></label>
-      <label class="campo"><span>What do you want to improve?</span><textarea name="mejora" rows="3" required></textarea></label>
+      <label class="campo"><span>What do you want to launch or improve?</span><textarea name="mejora" rows="3" required></textarea></label>
       <fieldset class="via"><legend>How would you like us to reply?</legend><div class="vias"><label><input type="radio" name="via" value="email" checked><span>Email</span></label><label><input type="radio" name="via" value="tel"><span>Phone</span></label></div></fieldset>
       <label class="campo"><span id="cL">Your email</span><input name="contacto" id="cI" type="email" inputmode="email" autocomplete="email" placeholder="name@company.com" required></label>
       <p class="priv"><a href="/en/privacy" target="_blank" rel="noopener">Privacy information</a></p>
