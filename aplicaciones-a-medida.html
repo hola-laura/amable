@@ -251,6 +251,12 @@ body.ap .vnav .vbtn{min-height:44px;font-size:15px;padding:0 18px}
 main{overflow-x:clip}
 
 @media (max-width:560px){.pildora{font-size:13px;gap:4px 12px;border-radius:18px;padding:10px 16px}.pildora i{display:none}}
+
+/* móvil: esquinas, isla y marco proporcionales al tamaño, para que en pantallas estrechas siga pareciendo un iPhone */
+.movil{container-type:inline-size;border-radius:15.2%/7%}
+.movil .p{border-radius:13.4cqw}
+.movil .p::before{top:3.2cqw;height:7.75cqw;border-radius:7cqw}
+@media (max-width:860px){.movil{padding:6px}.fijo .movil{padding:5px}}
 </style>
 </head><body class="ap">
 <link rel="stylesheet" href="/css/shared/menu-2026.css"><nav class="vnav" aria-label="Principal"><a class="vlogo" href="/" aria-label="amable">amable<i class="vpt"></i></a><ul><li class="msub"><a href="/resolvemos">Qué resolvemos</a><div class="msub-p"><a class="msub-d d1" href="/resolvemos#encontrar"><b>Quiero que me encuentren</b><span>Web, Google, redes y reseñas</span></a><a class="msub-d d2" href="/resolvemos#tiempo"><b>Quiero perder menos tiempo</b><span>Reservas, automatización, apps y software</span></a><a class="msub-d d3" href="/resolvemos#marca"><b>Quiero una marca a la altura</b><span>Marca, logo y web nueva</span></a><p class="msub-x"><a href="/aplicaciones-a-medida">Apps a medida</a><a href="/servicios">Todos los servicios</a></p></div></li><li><a href="/proyectos">Proyectos</a></li><li><a href="/servicios">Servicios</a></li></ul><a class="lang" href="/en/custom-software" hreflang="en" lang="en" aria-label="English version">EN</a><a class="vbtn" href="https://calendar.app.google/tx5x6KwxiNUhJSyn9" target="_blank" rel="noopener">Reservar 15 min</a></nav>
