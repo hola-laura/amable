@@ -560,27 +560,46 @@ main{overflow-x:clip}
 }
 @media (prefers-reduced-motion:reduce){.cuadro,.msg,.op,.escena{transition:none}}
 
-/* ── muestra bajo la portada: tres trabajos reales que se enderezan al bajar ── */
+/* ── muestra bajo la portada: tres trabajos reales en una rejilla tranquila ── */
 .portada{padding-bottom:clamp(70px,8vw,104px)!important}
-.muestra{position:relative;height:clamp(400px,46vw,600px);margin-top:clamp(28px,3vw,44px);overflow:hidden}
-.mu-in{position:relative;width:min(1120px,100% - 40px);height:100%;margin:0 auto;transform-origin:50% 0%;
-  transform:perspective(1300px) rotateX(var(--mx,0deg)) scale(var(--ms,1));will-change:transform}
-.mu-web{position:absolute;left:14%;right:14%;top:0;border-radius:14px;overflow:hidden;background:#fff;
-  box-shadow:0 50px 100px -40px rgba(0,30,20,.45),0 0 0 1px rgba(0,30,20,.06)}
-.mu-web .bar{height:30px;background:#eef1f3;display:flex;gap:6px;align-items:center;padding:0 12px}
-.mu-web .bar i{width:9px;height:9px;border-radius:50%;background:#cfd6da}
-.mu-web .bar span{margin-left:12px;font-family:var(--mono);font-size:11px;color:#8a979c;background:#fff;border-radius:6px;padding:3px 10px}
-.mu-web img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
-.mu-movil{position:absolute!important;left:3%;top:22%;width:clamp(140px,15vw,210px)!important;transform:translateY(var(--p1,0px)) rotate(-4deg)}
-.mu-foto{position:absolute;right:1%;top:34%;width:30%;border-radius:16px;overflow:hidden;
-  box-shadow:0 40px 80px -30px rgba(0,30,20,.45);transform:translateY(var(--p2,0px)) rotate(4deg)}
-.mu-foto img{display:block;width:100%}
-.mu-etq{position:absolute;z-index:3;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-radius:14px;padding:9px 13px;font-size:12.5px;line-height:1.3;
-  box-shadow:0 20px 40px -18px rgba(0,30,20,.35);transform:translateY(var(--p3,0px))}
-.mu-etq b{display:block;font-weight:600;font-size:13.5px}
-.mu-etq span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
-.e1{left:9%;top:12%}.e2{left:42%;top:6%}.e3{right:3%;top:24%}
-.muestra::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,#fff);pointer-events:none}
+.muestra{padding-top:clamp(14px,1.4vw,20px)}
+.mu-in{width:calc(100% - 24px);max-width:1680px;margin:0 auto;display:grid;grid-template-columns:1.62fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(10px,1vw,14px);height:clamp(460px,45vw,640px)}
+.mu-c{position:relative;display:block;overflow:hidden;border-radius:clamp(18px,1.8vw,26px);color:#111;text-decoration:none;isolation:isolate;
+  opacity:0;transform:translateY(26px);animation:muIn .9s cubic-bezier(.2,.7,.2,1) forwards}
+.mu-b{animation-delay:.12s}.mu-v{animation-delay:.24s}
+@keyframes muIn{to{opacity:1;transform:none}}
+.mu-a{grid-row:1/3;background:radial-gradient(80% 70% at 100% 0%,#f4f0e7 0%,transparent 60%),linear-gradient(160deg,#e6eef0,#cfdde2)}
+.mu-web{position:absolute;left:7%;top:10%;width:112%;border-radius:14px 0 0 0;overflow:hidden;background:#fff;
+  box-shadow:0 40px 80px -36px rgba(0,30,20,.45),0 0 0 1px rgba(0,30,20,.06);translate:0 var(--p3,0px)}
+.mu-web .bar{height:32px;background:#f3f5f6;display:flex;gap:6px;align-items:center;padding:0 14px}
+.mu-web .bar i{width:9px;height:9px;border-radius:50%;background:#d5dbde}
+.mu-web .bar span{margin-left:12px;font-family:var(--mono);font-size:11px;color:#7b8a90;background:#fff;border-radius:6px;padding:3px 10px}
+.mu-web img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:0 0}
+.mu-b{background:radial-gradient(70% 80% at 85% 0%,rgba(223,233,236,.28),transparent 60%),radial-gradient(60% 70% at 0% 100%,#1d6b52,transparent 70%),#004833}
+.mu-tel{position:absolute;left:50%;top:13%;width:clamp(120px,34%,200px);aspect-ratio:552/1200;margin-left:calc(clamp(120px,34%,200px)/-2);
+  border-radius:clamp(20px,2.4vw,30px);background:#0b0d0c;padding:clamp(4px,.45vw,6px);box-shadow:0 40px 70px -24px rgba(0,0,0,.6);translate:0 var(--p1,0px)}
+.mu-tel img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:clamp(16px,2vw,25px)}
+.mu-v{background:#e9e2d4}
+.mu-v img{position:absolute;inset:-6% 0 0;width:100%;height:112%;object-fit:cover;translate:0 var(--p2,0px)}
+.mu-web,.mu-tel,.mu-v img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mu-etq{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;
+  background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:13.5px;line-height:1.2;box-shadow:0 10px 30px -14px rgba(0,30,20,.4)}
+.mu-etq span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#5F7384}
+.mu-etq b{font-weight:600}
+.mu-etq i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#004833;color:#fff;font-size:13px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.mu-c:hover .mu-web{transform:translateY(-8px)}.mu-c:hover .mu-tel{transform:translateY(-10px)}.mu-c:hover img.mu-ph{transform:scale(1.04)}
+.mu-c:hover .mu-etq i{transform:translateX(3px)}
+.mu-c:focus-visible{outline:2px solid #004833;outline-offset:3px}
+@media (max-width:760px){
+  .mu-in{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto;width:calc(100% - 24px)}
+  .mu-a{grid-column:1/-1;grid-row:auto;aspect-ratio:1/1}
+  .mu-b,.mu-v{aspect-ratio:4/5}
+  .mu-web{left:6%;top:9%;width:118%}
+  .mu-tel{width:46%;margin-left:-23%;top:12%}
+  .mu-etq{left:10px;bottom:10px;padding:6px 6px 6px 11px;font-size:12px;gap:7px}
+  .mu-etq span{display:none}.mu-etq i{width:22px;height:22px}
+}
+@media (prefers-reduced-motion:reduce){.mu-c{animation:none;opacity:1;transform:none}.mu-web,.mu-tel,.mu-v img{transition:none;translate:none}}
 
 /* ── en qué respuesta estás ── */
 .marcador{position:absolute;z-index:4;top:calc(4% + 16px);left:16px;display:flex;gap:6px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius:999px;padding:6px}
@@ -598,30 +617,11 @@ main{overflow-x:clip}
 .circ h2{font-size:clamp(36px,4.4vw,60px)}
 
 @media (max-width:860px){
-  .muestra{height:300px}
-  .mu-in{transform:none}
-  .mu-web{left:6%;right:6%}
-  .mu-movil{width:30%!important;max-width:124px;left:4%;top:16%;padding:4px!important;border-radius:22px!important;box-shadow:0 24px 44px -20px rgba(0,30,20,.55),0 0 0 1px #2b2f2d inset!important}
-  .mu-movil .p{border-radius:18px!important}
-  .mu-movil .p::before{top:5px!important;height:9px!important;width:32%!important;border-radius:6px!important}
-  .muestra{height:340px}
-  .muestra::after{height:16%}
-  .mu-foto{width:38%;top:44%}
-  .mu-movil .p img{-webkit-mask-image:none!important;mask-image:none!important;filter:none!important;opacity:1!important}
-  .mu-etq{display:none}
   .marcador{display:none}
 }
 
 @media (max-width:560px){.pildora{font-size:13px;gap:4px 12px;border-radius:18px;padding:10px 16px}.pildora i{display:none}}
 
-/* muestra: el móvil escala entero (esquinas e isla incluidas) y la composición no se corta en pantallas estrechas */
-.muestra .mu-movil{--w:clamp(140px,15vw,210px);width:var(--w)!important;padding:calc(var(--w)*.043);border-radius:calc(var(--w)*.22)}
-.muestra .mu-movil .p{border-radius:calc(var(--w)*.18)}
-.muestra .mu-movil .p::before{top:calc(var(--w)*.043);height:calc(var(--w)*.105);border-radius:calc(var(--w)*.1)}
-@media (max-width:860px){
-  .muestra{height:clamp(240px,58vw,460px)}
-  .muestra .mu-movil{--w:clamp(88px,17vw,150px)}
-}
 
 /* ── 2/12 · 01 La app: tres pantallas de Drivo ── */
 .c3 .tel{position:absolute;margin:0;width:29%;aspect-ratio:552/1200;border-radius:22px;background:#0b0d0c;padding:4px;box-shadow:0 40px 80px -30px rgba(0,30,20,.55);opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -674,14 +674,11 @@ main{overflow-x:clip}
 </div>
 
 <!-- 1b · Trabajo real que se endereza al bajar -->
-<section class="muestra" aria-hidden="true">
+<section class="muestra" aria-label="Trabajos de amable">
   <div class="mu-in" id="mu">
-    <div class="mu-web"><div class="bar"><i></i><i></i><i></i><span>informe · Ram² Immobilien</span></div><img src="/img/ram2-seo/portada-3x2.webp" alt="" width="1200" height="800"></div>
-    <div class="movil mu-movil"><div class="p"><img class="on" src="/img/drivo/inicio.webp" alt=""></div></div>
-    <div class="mu-foto"><img src="/img/vereda/botellas.webp" alt="" width="1800" height="1200"></div>
-    <div class="mu-etq e1"><span>App</span><b>Drivo Test</b></div>
-    <div class="mu-etq e2"><span>SEO local</span><b>Ram² Immobilien</b></div>
-    <div class="mu-etq e3"><span>Marca</span><b>Vereda</b></div>
+    <a class="mu-c mu-a" href="/caso-seo-ram2-immobilien"><div class="mu-web"><div class="bar"><i></i><i></i><i></i><span>informe · Ram² Immobilien</span></div><img src="/img/ram2-seo/portada-3x2.webp" alt="Informe SEO de Ram² Immobilien" width="1200" height="800" loading="lazy"></div><span class="mu-etq"><span>SEO local</span><b>Ram² Immobilien</b><i aria-hidden="true">→</i></span></a>
+    <a class="mu-c mu-b" href="/caso-drivo-test"><div class="mu-tel"><img src="/img/drivo/inicio.webp" alt="Pantalla de inicio de la app Drivo Test" loading="lazy"></div><span class="mu-etq"><span>App</span><b>Drivo Test</b><i aria-hidden="true">→</i></span></a>
+    <a class="mu-c mu-v" href="/caso-marca-aceite-vereda"><img class="mu-ph" src="/img/vereda/botellas.webp" alt="Botellas de aceite Vereda" width="1800" height="1200" loading="lazy"><span class="mu-etq"><span>Marca</span><b>Vereda</b><i aria-hidden="true">→</i></span></a>
   </div>
 </section>
 
