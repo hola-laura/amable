@@ -320,7 +320,7 @@ main{overflow-x:clip}
 .c0.on .pz:nth-of-type(2){transition-delay:.15s}.c0.on .pz:nth-of-type(3){transition-delay:.3s}.c0.on .pz:nth-of-type(4){transition-delay:.45s}
 .pz .tag{position:absolute;z-index:2;bottom:calc(100% + 7px);left:2px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--bosque);white-space:nowrap}
 .pz-web{left:3%;top:15%;width:80%;z-index:1}
-.pz .bt{white-space:nowrap;flex:none;margin-left:auto;font:500 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--bosque);font-style:normal}
+.pz .bt{white-space:nowrap;flex:none;margin:0 2px 0 10px;font:500 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--bosque);font-style:normal}
 .pz-res .rt{margin:0 0 8px;font:400 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--pizarra)}
 .pz-web .bar{height:24px;background:#eef1f3;border-radius:8px 8px 0 0;display:flex;gap:5px;align-items:center;padding:0 10px}
 .pz-web .bar i{width:7px;height:7px;border-radius:50%;background:#cfd6da}
@@ -335,16 +335,165 @@ main{overflow-x:clip}
 .pz-ig .igi svg{width:15px;height:15px;fill:none;stroke:var(--tinta);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pz-ig .igi svg:last-child{margin-left:auto}
 .pz-ig p{display:none}
-.pz-inf{left:4%;bottom:6%;width:40%;--r:-2deg;z-index:2}
-.pz-inf img{display:block;width:100%;height:auto;border-radius:6px;background:#fff;box-shadow:0 30px 60px -24px rgba(0,30,20,.5)}
-.pz-res{left:48%;bottom:9%;width:27%;z-index:4;--r:1.5deg;background:#fff;border-radius:12px;padding:13px 14px;box-shadow:0 30px 60px -24px rgba(0,30,20,.45)}
+.pz-inf{left:5%;bottom:5%;width:25%;--r:-3deg;z-index:2;background:#f7f8fb;border-radius:14px;padding:8px;box-shadow:0 34px 70px -30px rgba(0,30,20,.5)}
+.pz-inf img{display:block;width:100%;height:auto;border-radius:9px;background:#fff;box-shadow:0 8px 20px -10px rgba(0,30,20,.3)}
+.pz-res{left:36%;bottom:8%;width:27%;z-index:4;--r:1.5deg;background:#fff;border-radius:12px;padding:13px 14px;box-shadow:0 30px 60px -24px rgba(0,30,20,.45)}
 .pz-res .nueva{display:flex;flex-direction:column;gap:3px;margin:0;font-size:12.5px;line-height:1.3}
 .pz-res .nueva b{color:#c9962b;letter-spacing:2px;font-size:15px}
 .pz-res .nueva span{color:var(--gris)}
 .pz-res .msg-r{margin:10px 0 0;font-size:12.5px;line-height:1.4;color:var(--tinta);border-top:1px solid #e6ece9;padding-top:9px}
 .pz-res .msg-r u{color:var(--bosque);text-underline-offset:2px}
-@media (max-width:860px){.pz .tag{font-size:8.5px;letter-spacing:.1em;bottom:calc(100% + 4px)}.pz-web{top:16%;width:84%;left:2%}.pz-ig{width:30%;top:26%}.pz-ig .igh{font-size:8.5px;padding:5px 7px}.pz-ig .igh i{width:14px;height:14px;font-size:7px;line-height:14px}.pz-ig .igi{display:none}.pz-inf{width:48%}.pz-res{left:52%;width:40%;padding:9px 10px}.pz .bt{font-size:7px;letter-spacing:.08em}.pz-ig .igh{font-size:0!important}.pz-ig .igh .bt{font-size:7px}.pz-web .bar span{max-width:58%}.pz-res .rt{font-size:7.5px}.pz-inf{left:2%;width:46%}.pz-res .nueva,.pz-res .msg-r{font-size:10px}.pz-res .nueva b{font-size:11px}}
+@media (max-width:860px){.pz .tag{font-size:8.5px;letter-spacing:.1em;bottom:calc(100% + 4px)}.pz-web{top:16%;width:84%;left:2%}.pz-ig{width:30%;top:26%}.pz-ig .igh{font-size:8.5px;padding:5px 7px}.pz-ig .igh i{width:14px;height:14px;font-size:7px;line-height:14px}.pz-ig .igi{display:none}.pz-inf{width:48%}.pz-res{left:36%;width:36%;padding:9px 10px}.pz .bt{font-size:7px;letter-spacing:.08em}.pz-ig .igh .bt{font-size:7px}.pz-web .bar span{max-width:58%}.pz-res .rt{font-size:7.5px}.pz-inf{left:3%;width:28%;padding:4px;border-radius:9px}.pz-inf img{border-radius:6px}.pz-res .nueva,.pz-res .msg-r{font-size:10px}.pz-res .nueva b{font-size:11px}}
+/* 03 · redes: el post dentro de un móvil, como en Instagram */
+.pz-ig{right:1%;top:9%;width:29%;--r:0deg;z-index:3;background:#111;border-radius:22px;padding:5px;box-shadow:0 40px 80px -30px rgba(0,30,20,.6)}
+.pz-ig .tag{bottom:calc(100% + 8px);left:4px}
+.pz-ig .scr{position:relative;background:#fff;border-radius:18px;overflow:hidden;padding-top:16px}
+.pz-ig .scr::before{content:"";position:absolute;top:5px;left:50%;width:34%;height:9px;margin-left:-17%;border-radius:6px;background:#111}
+.pz-ig .igh{display:flex;align-items:center;gap:6px;padding:7px 8px;font-size:9.5px;font-weight:600;color:var(--tinta);white-space:nowrap}
+.pz-ig .igh i{width:18px;height:18px;border-radius:50%;background:#233D32;color:#E9B7AC;font:italic 8px/18px var(--serif);text-align:center;flex:none}
+.pz-ig .igh .vf{width:7px;height:7px;border-radius:50%;background:#3797f0;flex:none}
+.pz-ig .igh em{margin-left:auto;font-style:normal;color:var(--tinta);letter-spacing:1px;font-weight:700}
+.pz-ig img{display:block;width:100%;height:auto}
+.pz-ig .igi{display:flex;gap:8px;padding:7px 8px 3px}
+.pz-ig .igi svg{width:14px;height:14px;fill:none;stroke:var(--tinta);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pz-ig .igi svg:last-child{margin-left:auto}
+.pz-ig .cap{display:block;margin:0;padding:0 8px;font-size:9px!important;line-height:1.35;color:var(--tinta)}
+.pz-ig .cap b{font-weight:600}
+.pz-ig .cap small{display:block;margin:3px 0 0;font:400 7px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#8e8e8e;padding-bottom:9px}
+.pz-ig .cap small:first-letter{text-transform:uppercase}
+@media (max-width:860px){.pz-ig{width:32%;top:12%;border-radius:14px;padding:3px}.pz-ig .scr{border-radius:11px;padding-top:9px}.pz-ig .scr::before{top:3px;height:5px}.pz-ig .igh{font-size:6.5px;padding:4px 5px;gap:4px}.pz-ig .igh i{width:11px;height:11px;font-size:5px;line-height:11px}.pz-ig .igh .vf{width:5px;height:5px}.pz-ig .igi{display:flex;padding:4px 5px 2px;gap:5px}.pz-ig .igi svg{width:9px;height:9px}.pz-ig .cap{font-size:6.5px!important;padding:0 5px}.pz-ig .cap small{font-size:5px;padding-bottom:5px}}
+
+.pz-inf{padding:24px 8px 8px}.pz-inf .tag{top:8px;bottom:auto;left:10px;font-size:9px}.pz-res .rt{white-space:nowrap;letter-spacing:.08em}
+@media (max-width:860px){.pz-inf{padding:14px 4px 4px}.pz-inf .tag{top:4px;left:6px;font-size:6.5px}}
+/* 04 · reseña con el aspecto de Google */
+.pz-res{left:36%;bottom:7%;width:31%;z-index:4;--r:1.5deg;background:#fff;border-radius:14px;padding:13px 14px 14px;box-shadow:0 30px 60px -24px rgba(0,30,20,.45);border:1px solid #e6e9ee}
+.pz-res .rt{margin:0 0 9px}
+.pz-res .gr{display:flex;align-items:center;gap:9px}
+.pz-res .av{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#7b5ea7;color:#fff;font:500 14px/1 Arial,sans-serif}
+.pz-res .gn{flex:1;min-width:0;font:700 12.5px/1.2 Arial,Helvetica,sans-serif;color:#202124}
+.pz-res .gn small{display:block;font-weight:400;font-size:11px;color:#70757a;margin-top:2px}
+.pz-res .gg{flex:none;width:17px;height:17px}
+.pz-res .gs{margin:9px 0 6px;color:#fbbc04;font-size:15px;letter-spacing:1px;line-height:1}
+.pz-res .gt{margin:0;font:400 12px/1.45 Arial,Helvetica,sans-serif;color:#202124}
+@media (max-width:860px){.pz-res{left:35%;width:40%;padding:8px 9px 9px;border-radius:10px}.pz-res .av{width:18px;height:18px;font-size:9px}.pz-res .gn{font-size:8px}.pz-res .gn small{font-size:7px}.pz-res .gg{width:11px;height:11px}.pz-res .gs{font-size:9px;margin:5px 0 3px}.pz-res .gt{font-size:7.5px}.pz-res .rt{margin-bottom:5px}}
+
+/* 01 · versión limpia: tres piezas, sin etiquetas */
+.c0 .pz-web{left:0;top:8%;width:76%}
+.c0 .pz-web .bar{height:22px}
+.c0 .pz-ig{right:0;top:17%;width:31%;--r:0deg}
+.c0 .pz-res{left:7%;right:auto;bottom:5%;width:40%;--r:0deg;border:0;border-radius:12px;box-shadow:0 30px 60px -26px rgba(0,30,20,.45)}
+.c0 .pz-res .ej{position:absolute;left:2px;top:calc(100% + 8px);font:400 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--pizarra)}
+.c0 .pz .tag,.c0 .pz .bt,.c0 .pz-res .rt{display:none}
+@media (max-width:860px){.c0 .pz-web{top:10%;width:80%}.c0 .pz-ig{width:34%;top:20%}.c0 .pz-res{left:4%;width:52%;bottom:10%}.c0 .pz-res .ej{font-size:7px;top:calc(100% + 4px)}}
+
+/* 03 · el móvil, con proporción de iPhone */
+.c0 .pz-ig{right:3%;top:6%;width:31%;aspect-ratio:9/19;padding:4px;border-radius:30px;background:#0e0e10;box-shadow:0 0 0 1px #2a2a2e inset,0 44px 80px -30px rgba(0,30,20,.6);display:flex}
+.c0 .pz-ig .scr{flex:1;display:flex;flex-direction:column;border-radius:26px;padding-top:0;overflow:hidden}
+.c0 .pz-ig .scr::before{top:7px;width:30%;height:10px;margin-left:-15%;border-radius:8px;z-index:2}
+.c0 .pz-ig .sb{display:flex;justify-content:space-between;align-items:center;padding:7px 14px 4px 16px;height:24px;font:600 8.5px/1 -apple-system,"SF Pro Text",var(--sans);color:#111}
+.c0 .pz-ig .sb span{display:flex;align-items:flex-end;gap:1.5px}
+.c0 .pz-ig .sb i{display:block;width:2px;background:#111;border-radius:1px}
+.c0 .pz-ig .sb i:nth-child(1){height:3px}.c0 .pz-ig .sb i:nth-child(2){height:4.5px}.c0 .pz-ig .sb i:nth-child(3){height:6px}
+.c0 .pz-ig .sb em{display:block;width:13px;height:6px;margin-left:4px;border:1px solid #111;border-radius:2px;background:linear-gradient(90deg,#111 70%,transparent 70%);background-clip:content-box;padding:1px}
+.c0 .pz-ig .igh{padding:6px 9px}
+.c0 .pz-ig .cap{padding:0 9px}
+.c0 .pz-ig .cap small{padding-bottom:0}
+.c0 .pz-ig .tb{margin-top:auto;display:flex;justify-content:space-around;align-items:center;padding:8px 6px 12px;border-top:1px solid #efefef}
+.c0 .pz-ig .tb svg{width:13px;height:13px;fill:none;stroke:#111;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c0 .pz-ig .tb .me{width:13px;height:13px;border-radius:50%;background:#233D32;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px #111}
+@media (max-width:860px){.c0 .pz-ig{right:3%;top:5%;width:32%;padding:3px;border-radius:18px}.c0 .pz-ig .scr{border-radius:15px}.c0 .pz-ig .scr::before{top:4px;height:6px}.c0 .pz-ig .sb{height:15px;padding:4px 9px 2px 10px;font-size:5.5px}.c0 .pz-ig .sb em{width:8px;height:4px}.c0 .pz-ig .sb i{width:1.5px}.c0 .pz-ig .igh{padding:3px 5px}.c0 .pz-ig .tb{padding:5px 4px 7px}.c0 .pz-ig .tb svg,.c0 .pz-ig .tb .me{width:8px;height:8px}.c0 .pz-ig .cap{padding:0 5px}}
+
+/* 03 · el post como se ve en Instagram en el móvil */
+.c0 .ig2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:#000}
+.c0 .ig2 .sb{height:22px;padding:8px 13px 0 17px;font-size:8.5px;font-weight:600}
+.c0 .ig2 .sb span{gap:1.2px;align-items:flex-end}
+.c0 .ig2 .sb i{width:1.8px}
+.c0 .ig2 .sb i:nth-child(1){height:2.5px}.c0 .ig2 .sb i:nth-child(2){height:3.8px}.c0 .ig2 .sb i:nth-child(3){height:5px}.c0 .ig2 .sb i:nth-child(4){height:6.3px}
+.c0 .ig2 .sb .wf{width:9px;height:8px;margin-left:3px;fill:none;stroke:#000;stroke-width:3;stroke-linecap:round}
+.c0 .ig2 .sb em{width:auto;height:auto;margin-left:3px;border:0;padding:0 2px;border-radius:2.5px;background:#000;color:#fff;font:700 6px/8px inherit;font-style:normal}
+.c0 .ig2 .tp{position:relative;display:flex;justify-content:center;align-items:center;height:30px}
+.c0 .ig2 .bk{position:absolute;left:7px;top:5px;width:20px;height:20px;border-radius:50%;background:#f3f3f3;display:grid;place-items:center;font-size:13px;line-height:1;color:#000}
+.c0 .ig2 .tt{text-align:center;font-size:6.5px;line-height:1.25;color:#111}
+.c0 .ig2 .tt b{display:block;font-size:8.5px;font-weight:700}
+.c0 .ig2 .igh{display:flex;align-items:center;gap:6px;padding:5px 8px 6px;font-size:8px;font-weight:400;color:#111}
+.c0 .ig2 .igh i{width:20px;height:20px;font-size:8px;line-height:20px}
+.c0 .ig2 .nm{flex:1;line-height:1.25;font-size:7px}
+.c0 .ig2 .nm b{display:block;font-size:8.5px;font-weight:600}
+.c0 .ig2 .mn{width:10px;height:5px;border-top:1.3px solid #000;border-bottom:1.3px solid #000;margin-right:2px}
+.c0 .ig2 .dt{display:flex;justify-content:center;gap:3px;padding:6px 0 2px}
+.c0 .ig2 .dt i{width:4px;height:4px;border-radius:50%;background:#c7c7c7}
+.c0 .ig2 .dt i.on{background:#3797f0}
+.c0 .ig2 .igi{display:flex;gap:9px;padding:3px 9px 5px}
+.c0 .ig2 .igi svg{width:13px;height:13px;stroke:#000;stroke-width:1.9}
+.c0 .ig2 .cap{font-size:8px!important;line-height:1.35;color:#000;padding:0 9px}
+.c0 .ig2 .cap b{font-weight:600}
+.c0 .pz-ig .scr.ig2::before{top:7px;width:24%;margin-left:-12%}
+@media (max-width:860px){.c0 .ig2 .sb{height:13px;padding:4px 7px 0 10px;font-size:5px}.c0 .ig2 .sb .wf{width:6px;height:5px}.c0 .ig2 .sb em{font-size:4px;line-height:5px}.c0 .ig2 .tp{height:18px}.c0 .ig2 .bk{width:12px;height:12px;left:4px;top:3px;font-size:8px}.c0 .ig2 .tt{font-size:4px}.c0 .ig2 .tt b{font-size:5px}.c0 .ig2 .igh{padding:3px 5px;gap:4px}.c0 .ig2 .igh i{width:12px;height:12px;font-size:5px;line-height:12px}.c0 .ig2 .nm{font-size:4.5px}.c0 .ig2 .nm b{font-size:5.5px}.c0 .ig2 .mn{width:6px;height:3px;border-width:1px}.c0 .ig2 .dt{gap:2px;padding:4px 0 1px}.c0 .ig2 .dt i{width:2.5px;height:2.5px}.c0 .ig2 .igi{gap:5px;padding:2px 5px 3px;display:flex}.c0 .ig2 .igi svg{width:8px;height:8px}.c0 .ig2 .cap{font-size:5px!important;padding:0 5px}}
+
+/* 01 · composición equilibrada: un solo bloque centrado */
+.c0 .pz-web{left:5%;top:19%;width:70%}
+.c0 .pz-ig{right:5%;left:auto;top:25%;width:29%}
+.c0 .pz-res{left:15%;right:auto;bottom:19%;width:40%}
+.c0 .pz-res .ej{top:calc(100% + 10px)}
+@media (max-width:860px){.c0 .pz-web{left:4%;top:16%;width:72%}.c0 .pz-ig{right:4%;top:20%;width:31%}.c0 .pz-res{left:12%;bottom:16%;width:46%}}
+
 @media (prefers-reduced-motion:reduce){.c0 .pz{transition:none}}
+/* 02 · tiempo: la página de reservas y las notificaciones en el móvil */
+.c1 .pz{position:absolute;margin:0;opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.c1.on .pz{opacity:1;transform:none}.c1.on .pz-lock{transition-delay:.15s}
+.pz-book{left:5%;top:30%;width:66%;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 40px 80px -36px rgba(0,30,20,.5);font-family:var(--sans)}
+.pz-book .bar{height:22px;background:#eef1f3;display:flex;gap:5px;align-items:center;padding:0 10px}
+.pz-book .bar i{width:7px;height:7px;border-radius:50%;background:#cfd6da}
+.pz-book .bar span{margin-left:10px;font-family:var(--mono);font-size:10px;color:#8a979c;background:#fff;border-radius:5px;padding:2px 9px;white-space:nowrap}
+.bk-in{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;padding:16px 16px 18px}
+.bk-h{margin:0;font-weight:600;font-size:14px;letter-spacing:-.01em;color:var(--tinta)}
+.bk-s{margin:3px 0 12px;font-size:10px!important;color:var(--gris)}
+.bk-m{margin:0 0 6px;font-size:10.5px!important;font-weight:600;color:var(--tinta)}
+.bk-d{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:9px;color:var(--tinta)}
+.bk-d b{font-weight:500;color:var(--gris);font-size:8px;padding-bottom:2px}
+.bk-d i{font-style:normal;height:17px;line-height:17px;border-radius:50%}
+.bk-d i.pas{color:#b6c0bc}
+.bk-d i.on{background:var(--bosque);color:#fff;font-weight:600}
+.bk-r{display:flex;flex-direction:column;gap:6px;border-left:1px solid #edf0ef;padding-left:14px}
+.bk-dia{margin:0 0 2px;font-size:10.5px!important;font-weight:600;color:var(--tinta)}
+.bk-t{display:flex;flex-direction:column;gap:5px}
+.bk-t i{font-style:normal;font-size:10px;text-align:center;border:1px solid #d9e1de;border-radius:6px;padding:5px 0;color:var(--bosque)}
+.bk-t i.on{background:var(--bosque);border-color:var(--bosque);color:#fff;font-weight:600}
+.bk-ok{margin-top:auto;font-size:10px;text-align:center;background:var(--tinta);color:#fff;border-radius:6px;padding:6px 0}
+.pz-lock{right:5%;top:19%;width:30%;aspect-ratio:9/19;padding:4px;border-radius:30px;background:#0e0e10;box-shadow:0 44px 80px -30px rgba(0,30,20,.6);display:flex}
+.lk{position:relative;flex:1;border-radius:26px;overflow:hidden;padding:0 7px;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(80% 50% at 30% 20%,#3c7d66,transparent 70%),radial-gradient(70% 50% at 80% 90%,#2c5a73,transparent 70%),linear-gradient(170deg,#0f3a2c,#0a2a22 60%,#13323f)}
+.lk::before{content:"";position:absolute;top:7px;left:50%;width:24%;height:10px;margin-left:-12%;border-radius:8px;background:#000}
+.lk-sb{display:flex;justify-content:space-between;align-items:center;height:22px;padding:8px 6px 0 9px;font-size:8.5px;font-weight:600}
+.lk-sb span{display:flex;align-items:flex-end;gap:1.2px}
+.lk-sb i{display:block;width:1.8px;background:#fff;border-radius:1px}
+.lk-sb i:nth-child(1){height:2.5px}.lk-sb i:nth-child(2){height:3.8px}.lk-sb i:nth-child(3){height:5px}.lk-sb i:nth-child(4){height:6.3px}
+.lk-sb em{display:block;width:13px;height:6px;margin-left:4px;border:1px solid #fff;border-radius:2px;padding:1px;background:linear-gradient(90deg,#fff 70%,transparent 70%);background-clip:content-box}
+.lk-f{margin:14px 0 0;text-align:center;font-size:8.5px!important;font-weight:600;opacity:.9;color:#fff}
+.lk-h{margin:0;text-align:center;font-size:44px!important;font-weight:700;letter-spacing:-.02em;line-height:1;color:#fff}
+.lk-n{position:absolute;left:6px;right:6px;bottom:16px;display:flex;flex-direction:column;gap:5px}
+.nt{display:flex;gap:7px;align-items:flex-start;background:rgba(245,245,245,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:12px;padding:7px 8px;color:#000;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.c1.on .nt{opacity:1;transform:none}.c1.on .nt:nth-child(2){transition-delay:.35s}.c1.on .nt:nth-child(3){transition-delay:.6s}.c1.on .nt:nth-child(1){transition-delay:.85s}
+.nt .ic{flex:none;width:18px;height:18px;border-radius:5px;margin-top:1px}
+.nt .ic0{background:#fff;box-shadow:inset 0 5px 0 #e84c3d}
+.nt .ic1{background:linear-gradient(#5aa9ff,#1f74f0)}
+.nt .ic2{background:#fff;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 9px #f5a524}
+.nt>div{flex:1;min-width:0}
+.na{display:flex;justify-content:space-between;margin:0;font-size:7px!important;color:#555;line-height:1.2}
+.na b{font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.nb{margin:1px 0 0;font-size:8px!important;line-height:1.3;color:#000}
+.nb b{display:block;font-weight:600}
+.ej2{position:absolute;left:5%;bottom:17%;font:400 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--pizarra)}
+/* 03 · marca: la foto manda y la lámina acompaña */
+.c2 .foto{left:5%;top:19%;width:76%;border-radius:8px;box-shadow:0 40px 80px -34px rgba(40,30,10,.5)}
+.c2 .ficha{right:5%;bottom:13%;width:42%;border-radius:6px;transform:none;box-shadow:0 34px 70px -28px rgba(40,30,10,.5)}
+@media (max-width:860px){
+ .pz-book{left:4%;top:27%;width:70%}.pz-book .bar{height:14px}.pz-book .bar span{font-size:6px}.bk-in{gap:8px;padding:8px}.bk-h{font-size:8px}.bk-s,.bk-m,.bk-dia{font-size:5.5px!important;margin-bottom:4px}.bk-d{font-size:5px}.bk-d b{font-size:4.5px}.bk-d i{height:10px;line-height:10px}.bk-r{padding-left:7px;gap:3px}.bk-t{gap:3px}.bk-t i,.bk-ok{font-size:5.5px;padding:3px 0;border-radius:4px}
+ .pz-lock{right:4%;top:15%;width:32%;padding:3px;border-radius:18px}.lk{border-radius:15px;padding:0 4px}.lk::before{top:4px;height:6px}.lk-sb{height:14px;padding:4px 4px 0 6px;font-size:5px}.lk-sb em{width:8px;height:4px}.lk-f{font-size:5px!important;margin-top:8px}.lk-h{font-size:26px!important}.lk-n{left:3px;right:3px;bottom:8px;gap:3px}.nt{padding:4px 5px;gap:4px;border-radius:7px}.nt .ic{width:10px;height:10px;border-radius:3px}.na{font-size:4px!important}.nb{font-size:5px!important}.ej2{font-size:7px}
+ .c2 .foto{left:4%;width:78%}.c2 .ficha{right:4%;width:46%}
+}
+@media (prefers-reduced-motion:reduce){.c1 .pz,.nt{transition:none}}
+
 
 
 /* ── lo que dicen ── */
@@ -530,21 +679,17 @@ main{overflow-x:clip}
     <div class="fijo">
       <div class="escena" id="escena" data-p="0">
         <div class="mancha" aria-hidden="true"></div>
-        <ol class="marcador" aria-hidden="true"><li class="on">01 Found</li><li>02 Time</li><li>03 Brand</li></ol>
         <!-- 01 · informe de Ram² -->
         <div class="cuadro c0 on">
-          <figure class="pz pz-web"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>mountain & climbing guide</span><b class="bt">01 · Website</b></div><img src="/img/portada/montana-web.webp" alt="Website for a mountain and climbing guide built by amable: home page with upcoming trips and bookings" width="1400" height="795" loading="lazy"></figure>
-          <figure class="pz pz-inf"><span class="tag">02 · Google</span><img src="/img/portada/ram2-resumen-arriba.webp" alt="Google visibility report for Ram² Immobilien: summary with three priority changes" width="980" height="600" loading="lazy"></figure>
-          <figure class="pz pz-ig"><div class="igh" aria-hidden="true"><i>LB</i><em class="bt">03 · Social</em></div><img src="/img/portada/redes-post.webp" alt="Instagram post from a restaurant template: «Un brindis por vernos» (a toast to seeing each other)" width="1080" height="1350" loading="lazy"><div class="igi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.3-6.5L20 4v4"/><path d="M4 20l2.5-3"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p><b>labeltrana</b> Un brindis por vernos.</p></figure>
-          <div class="pz pz-res"><p class="rt">04 · Reviews · example</p><p class="nueva"><b>★★★★★</b><span>New Google review</span></p></div>
+          <figure class="pz pz-web"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>mountain & climbing guide</span></div><img src="/img/portada/montana-web.webp" alt="Website for a mountain and climbing guide built by amable: home page with upcoming trips and bookings" width="1400" height="795" loading="lazy"></figure>
+          <figure class="pz pz-ig"><div class="scr ig2"><div class="sb" aria-hidden="true"><b>0:55</b><span><i></i><i></i><i></i><i></i><svg class="wf" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/></svg><em>90</em></span></div><div class="tp" aria-hidden="true"><span class="bk">‹</span><span class="tt"><b>Posts</b>labeltrana</span></div><div class="igh" aria-hidden="true"><i>LB</i><span class="nm"><b>labeltrana</b>2 hours ago</span><span class="mn"></span></div><img src="/img/portada/redes-post.webp" alt="Instagram post from a restaurant template: «Un brindis por vernos» (a toast to seeing each other)" width="1080" height="1350" loading="lazy"><div class="dt" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div><div class="igi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-4-7.2 8.5 8.5 0 0 1 4 7.2zM20.5 20.5l-2.2-4.4"/></svg><svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p class="cap" aria-hidden="true"><b>labeltrana</b> Un brindis por vernos. Good times are for sharing.</p></div></figure>
+          <div class="pz pz-res"><div class="gr"><span class="av" aria-hidden="true">M</span><p class="gn">Maria L.<small>2 days ago</small></p><svg class="gg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div><p class="gs" aria-label="5/5">★★★★★</p><p class="gt">Lovely service and booking was so easy. We’ll definitely be back.</p><span class="ej">Example</span></div>
         </div>
         <!-- 02 · citas que se organizan solas -->
         <div class="cuadro c1" aria-hidden="true">
-          <div class="msgs">
-            <div class="msg"><em>✉</em><div><b>New request</b><span>30-minute meeting</span></div></div>
-            <div class="msg"><em>✓</em><div><b>Meeting confirmed</b><span>Thursday, 10:30</span></div></div>
-            <div class="msg"><em>⏰</em><div><b>Reminder sent</b><span>The day before</span></div></div>
-          </div>
+          <figure class="pz pz-book"><div class="bar"><i></i><i></i><i></i><span>bookings · 30-minute meeting</span></div><div class="bk-in"><div class="bk-l"><p class="bk-h">Pick a day and time</p><p class="bk-s">30-minute meeting · video call</p><p class="bk-m">December 2026</p><div class="bk-d"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b><i></i><i class="pas">1</i><i class="pas">2</i><i class="">3</i><i class="on">4</i><i class="">5</i><i class="">6</i><i class="">7</i><i class="">8</i><i class="">9</i><i class="">10</i><i class="">11</i><i class="">12</i><i class="">13</i><i class="">14</i><i class="">15</i><i class="">16</i><i class="">17</i><i class="">18</i><i class="">19</i><i class="">20</i><i class="">21</i><i class="">22</i><i class="">23</i><i class="">24</i><i class="">25</i><i class="">26</i><i class="">27</i><i class="">28</i><i class="">29</i><i class="">30</i><i class="">31</i></div></div><div class="bk-r"><p class="bk-dia">Thursday 4</p><div class="bk-t"><i class="">09:00</i><i class="on">10:30</i><i class="">12:00</i><i class="">16:30</i></div><span class="bk-ok">Confirm</span></div></div></figure>
+          <figure class="pz pz-lock"><div class="lk"><div class="lk-sb"><b>9:41</b><span><i></i><i></i><i></i><i></i><em></em></span></div><p class="lk-f">Thursday 3 December</p><p class="lk-h">9:41</p><div class="lk-n"><div class="nt"><span class="ic ic0"></span><div><p class="na"><b>Calendar</b><small>now</small></p><p class="nb"><b>New booking</b>Thu 4, 10:30 · 30-minute meeting</p></div></div><div class="nt"><span class="ic ic1"></span><div><p class="na"><b>Mail</b><small>1 min ago</small></p><p class="nb"><b>Booking confirmed</b>See you on Thursday at 10:30.</p></div></div><div class="nt"><span class="ic ic2"></span><div><p class="na"><b>Reminder</b><small>tomorrow, 10:30</small></p><p class="nb"><b>See you tomorrow</b>Your meeting is at 10:30. Still on?</p></div></div></div></div></figure>
+          <span class="ej2">Example</span>
         </div>
         <!-- 03 · Vereda -->
         <div class="cuadro c2">
