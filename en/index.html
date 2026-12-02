@@ -438,6 +438,62 @@ main{overflow-x:clip}
 @media (max-width:860px){.c0 .pz-web{left:4%;top:16%;width:72%}.c0 .pz-ig{right:4%;top:20%;width:31%}.c0 .pz-res{left:12%;bottom:16%;width:46%}}
 
 @media (prefers-reduced-motion:reduce){.c0 .pz{transition:none}}
+/* 02 · tiempo: la página de reservas y las notificaciones en el móvil */
+.c1 .pz{position:absolute;margin:0;opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.c1.on .pz{opacity:1;transform:none}.c1.on .pz-lock{transition-delay:.15s}
+.pz-book{left:5%;top:30%;width:66%;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 40px 80px -36px rgba(0,30,20,.5);font-family:var(--sans)}
+.pz-book .bar{height:22px;background:#eef1f3;display:flex;gap:5px;align-items:center;padding:0 10px}
+.pz-book .bar i{width:7px;height:7px;border-radius:50%;background:#cfd6da}
+.pz-book .bar span{margin-left:10px;font-family:var(--mono);font-size:10px;color:#8a979c;background:#fff;border-radius:5px;padding:2px 9px;white-space:nowrap}
+.bk-in{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;padding:16px 16px 18px}
+.bk-h{margin:0;font-weight:600;font-size:14px;letter-spacing:-.01em;color:var(--tinta)}
+.bk-s{margin:3px 0 12px;font-size:10px!important;color:var(--gris)}
+.bk-m{margin:0 0 6px;font-size:10.5px!important;font-weight:600;color:var(--tinta)}
+.bk-d{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:9px;color:var(--tinta)}
+.bk-d b{font-weight:500;color:var(--gris);font-size:8px;padding-bottom:2px}
+.bk-d i{font-style:normal;height:17px;line-height:17px;border-radius:50%}
+.bk-d i.pas{color:#b6c0bc}
+.bk-d i.on{background:var(--bosque);color:#fff;font-weight:600}
+.bk-r{display:flex;flex-direction:column;gap:6px;border-left:1px solid #edf0ef;padding-left:14px}
+.bk-dia{margin:0 0 2px;font-size:10.5px!important;font-weight:600;color:var(--tinta)}
+.bk-t{display:flex;flex-direction:column;gap:5px}
+.bk-t i{font-style:normal;font-size:10px;text-align:center;border:1px solid #d9e1de;border-radius:6px;padding:5px 0;color:var(--bosque)}
+.bk-t i.on{background:var(--bosque);border-color:var(--bosque);color:#fff;font-weight:600}
+.bk-ok{margin-top:auto;font-size:10px;text-align:center;background:var(--tinta);color:#fff;border-radius:6px;padding:6px 0}
+.pz-lock{right:5%;top:19%;width:30%;aspect-ratio:9/19;padding:4px;border-radius:30px;background:#0e0e10;box-shadow:0 44px 80px -30px rgba(0,30,20,.6);display:flex}
+.lk{position:relative;flex:1;border-radius:26px;overflow:hidden;padding:0 7px;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(80% 50% at 30% 20%,#3c7d66,transparent 70%),radial-gradient(70% 50% at 80% 90%,#2c5a73,transparent 70%),linear-gradient(170deg,#0f3a2c,#0a2a22 60%,#13323f)}
+.lk::before{content:"";position:absolute;top:7px;left:50%;width:24%;height:10px;margin-left:-12%;border-radius:8px;background:#000}
+.lk-sb{display:flex;justify-content:space-between;align-items:center;height:22px;padding:8px 6px 0 9px;font-size:8.5px;font-weight:600}
+.lk-sb span{display:flex;align-items:flex-end;gap:1.2px}
+.lk-sb i{display:block;width:1.8px;background:#fff;border-radius:1px}
+.lk-sb i:nth-child(1){height:2.5px}.lk-sb i:nth-child(2){height:3.8px}.lk-sb i:nth-child(3){height:5px}.lk-sb i:nth-child(4){height:6.3px}
+.lk-sb em{display:block;width:13px;height:6px;margin-left:4px;border:1px solid #fff;border-radius:2px;padding:1px;background:linear-gradient(90deg,#fff 70%,transparent 70%);background-clip:content-box}
+.lk-f{margin:14px 0 0;text-align:center;font-size:8.5px!important;font-weight:600;opacity:.9;color:#fff}
+.lk-h{margin:0;text-align:center;font-size:44px!important;font-weight:700;letter-spacing:-.02em;line-height:1;color:#fff}
+.lk-n{position:absolute;left:6px;right:6px;bottom:16px;display:flex;flex-direction:column;gap:5px}
+.nt{display:flex;gap:7px;align-items:flex-start;background:rgba(245,245,245,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:12px;padding:7px 8px;color:#000;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.c1.on .nt{opacity:1;transform:none}.c1.on .nt:nth-child(2){transition-delay:.35s}.c1.on .nt:nth-child(3){transition-delay:.6s}.c1.on .nt:nth-child(1){transition-delay:.85s}
+.nt .ic{flex:none;width:18px;height:18px;border-radius:5px;margin-top:1px}
+.nt .ic0{background:#fff;box-shadow:inset 0 5px 0 #e84c3d}
+.nt .ic1{background:linear-gradient(#5aa9ff,#1f74f0)}
+.nt .ic2{background:#fff;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 9px #f5a524}
+.nt>div{flex:1;min-width:0}
+.na{display:flex;justify-content:space-between;margin:0;font-size:7px!important;color:#555;line-height:1.2}
+.na b{font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.nb{margin:1px 0 0;font-size:8px!important;line-height:1.3;color:#000}
+.nb b{display:block;font-weight:600}
+.ej2{position:absolute;left:5%;bottom:17%;font:400 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--pizarra)}
+/* 03 · marca: la foto manda y la lámina acompaña */
+.c2 .foto{left:5%;top:19%;width:76%;border-radius:8px;box-shadow:0 40px 80px -34px rgba(40,30,10,.5)}
+.c2 .ficha{right:5%;bottom:13%;width:42%;border-radius:6px;transform:none;box-shadow:0 34px 70px -28px rgba(40,30,10,.5)}
+@media (max-width:860px){
+ .pz-book{left:4%;top:27%;width:70%}.pz-book .bar{height:14px}.pz-book .bar span{font-size:6px}.bk-in{gap:8px;padding:8px}.bk-h{font-size:8px}.bk-s,.bk-m,.bk-dia{font-size:5.5px!important;margin-bottom:4px}.bk-d{font-size:5px}.bk-d b{font-size:4.5px}.bk-d i{height:10px;line-height:10px}.bk-r{padding-left:7px;gap:3px}.bk-t{gap:3px}.bk-t i,.bk-ok{font-size:5.5px;padding:3px 0;border-radius:4px}
+ .pz-lock{right:4%;top:15%;width:32%;padding:3px;border-radius:18px}.lk{border-radius:15px;padding:0 4px}.lk::before{top:4px;height:6px}.lk-sb{height:14px;padding:4px 4px 0 6px;font-size:5px}.lk-sb em{width:8px;height:4px}.lk-f{font-size:5px!important;margin-top:8px}.lk-h{font-size:26px!important}.lk-n{left:3px;right:3px;bottom:8px;gap:3px}.nt{padding:4px 5px;gap:4px;border-radius:7px}.nt .ic{width:10px;height:10px;border-radius:3px}.na{font-size:4px!important}.nb{font-size:5px!important}.ej2{font-size:7px}
+ .c2 .foto{left:4%;width:78%}.c2 .ficha{right:4%;width:46%}
+}
+@media (prefers-reduced-motion:reduce){.c1 .pz,.nt{transition:none}}
+
 
 
 /* ── lo que dicen ── */
@@ -631,11 +687,9 @@ main{overflow-x:clip}
         </div>
         <!-- 02 · citas que se organizan solas -->
         <div class="cuadro c1" aria-hidden="true">
-          <div class="msgs">
-            <div class="msg"><em>✉</em><div><b>New request</b><span>30-minute meeting</span></div></div>
-            <div class="msg"><em>✓</em><div><b>Meeting confirmed</b><span>Thursday, 10:30</span></div></div>
-            <div class="msg"><em>⏰</em><div><b>Reminder sent</b><span>The day before</span></div></div>
-          </div>
+          <figure class="pz pz-book"><div class="bar"><i></i><i></i><i></i><span>bookings · 30-minute meeting</span></div><div class="bk-in"><div class="bk-l"><p class="bk-h">Pick a day and time</p><p class="bk-s">30-minute meeting · video call</p><p class="bk-m">December 2026</p><div class="bk-d"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b><i></i><i class="pas">1</i><i class="pas">2</i><i class="">3</i><i class="on">4</i><i class="">5</i><i class="">6</i><i class="">7</i><i class="">8</i><i class="">9</i><i class="">10</i><i class="">11</i><i class="">12</i><i class="">13</i><i class="">14</i><i class="">15</i><i class="">16</i><i class="">17</i><i class="">18</i><i class="">19</i><i class="">20</i><i class="">21</i><i class="">22</i><i class="">23</i><i class="">24</i><i class="">25</i><i class="">26</i><i class="">27</i><i class="">28</i><i class="">29</i><i class="">30</i><i class="">31</i></div></div><div class="bk-r"><p class="bk-dia">Thursday 4</p><div class="bk-t"><i class="">09:00</i><i class="on">10:30</i><i class="">12:00</i><i class="">16:30</i></div><span class="bk-ok">Confirm</span></div></div></figure>
+          <figure class="pz pz-lock"><div class="lk"><div class="lk-sb"><b>9:41</b><span><i></i><i></i><i></i><i></i><em></em></span></div><p class="lk-f">Thursday 3 December</p><p class="lk-h">9:41</p><div class="lk-n"><div class="nt"><span class="ic ic0"></span><div><p class="na"><b>Calendar</b><small>now</small></p><p class="nb"><b>New booking</b>Thu 4, 10:30 · 30-minute meeting</p></div></div><div class="nt"><span class="ic ic1"></span><div><p class="na"><b>Mail</b><small>1 min ago</small></p><p class="nb"><b>Booking confirmed</b>See you on Thursday at 10:30.</p></div></div><div class="nt"><span class="ic ic2"></span><div><p class="na"><b>Reminder</b><small>tomorrow, 10:30</small></p><p class="nb"><b>See you tomorrow</b>Your meeting is at 10:30. Still on?</p></div></div></div></div></figure>
+          <span class="ej2">Example</span>
         </div>
         <!-- 03 · Vereda -->
         <div class="cuadro c2">
