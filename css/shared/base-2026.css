@@ -1,0 +1,43 @@
+/* Marca del 30/11 (2/12/2026) para páginas sueltas: proyectos, privacidad, auditoría UX, guía y kit (body.g26).
+   Se carga después de los estilos de la página. */
+body.g26{--serif:"DM Sans",system-ui,sans-serif;--soft:#DFE9EC;--c2:#DFE9EC;--c3:#F4F0E7;--blue:#DFE9EC;--pink:#DFE9EC;--g26-ac:"DM Serif Display",Georgia,serif}
+body.g26 h1,body.g26 h2,body.g26 h3{font-family:"DM Sans",system-ui,sans-serif!important;font-weight:600!important;letter-spacing:-.04em!important}
+body.g26 h1{letter-spacing:-.05em!important;line-height:1!important}
+body.g26 h3{letter-spacing:-.025em!important}
+body.g26 .logo,body.g26 .lg,body.g26 .vlogo{font-family:"Young Serif",Georgia,serif!important;font-weight:400!important}
+body.g26 .g-ac{font-family:var(--g26-ac);font-style:italic;font-weight:400;letter-spacing:-.015em;color:#004833}
+body.g26 h1 .pt,body.g26 h2 .pt{display:none!important}
+
+/* proyectos */
+body.g26 .hero,body.g26 header.h{background:#fff!important;background-image:none!important}
+body.g26 .sobre,body.g26 .demo,body.g26 .lienzo,body.g26 #vis .capa{background:#DFE9EC!important;background-image:none!important}
+body.g26 .oferta{background:#F4F0E7!important;background-image:none!important}
+body.g26 .redes,body.g26 .contacto,body.g26 section.f{background:#04140f!important;background-image:none!important}
+body.g26 .pg-g1,body.g26 .pg-g3,body.g26 .pg-g5{background:#DFE9EC!important}
+body.g26 .pg-g2,body.g26 .pg-g4,body.g26 .pg-g6{background:#F4F0E7!important}
+body.g26 .wow.vivo .pt{background:#004833!important}
+
+/* auditoría UX: portada clara y lisa */
+body.g26.g26-ux .hero{margin:0!important;border-radius:0!important}
+
+/* guía: verde liso, sin rosa ni azul cielo */
+body.g26 .g-hero,body.g26 .g-end{background-color:#004833!important;background-image:none!important}
+body.g26 .g-hero .k,body.g26 .note{color:#cfe6dc!important}
+body.g26 .g-hero .sub,body.g26 .g-end p{color:#DFE9EC!important}
+body.g26 .garab{display:none!important}
+body.g26 .g-hero h1 .u{font-family:var(--g26-ac);font-style:italic;font-weight:400;letter-spacing:-.015em;color:#cfe6dc}
+body.g26 .sec.bruma{background:#DFE9EC!important}
+body.g26 .btn:focus-visible,body.g26 .btn2:focus-visible{outline-color:#cfe6dc!important}
+
+/* kit */
+body.g26 .k-hero{background-color:#004833!important;background-image:none!important}
+body.g26 .k-noche{background:#04140f!important}
+body.g26 .of-pill b,body.g26 .modal .barra small{color:#cfe6dc!important}
+body.g26 .of-dot,body.g26 .of-antes s::after,body.g26 .modal .cerrar{background:#cfe6dc!important}
+body.g26 .of-dot{box-shadow:none!important;animation:none!important}
+body.g26 .of-antes{color:#DFE9EC!important}
+body.g26 .fono:focus-visible{outline-color:#cfe6dc!important}
+body.g26 h1 .k-ac{box-shadow:none!important;font-family:var(--g26-ac);font-style:italic;font-weight:400;letter-spacing:-.015em;color:#cfe6dc}
+body.g26 .startups,body.g26 .teaser-card,body.g26 .fones{background:#004833!important;background-image:none!important}
+body.g26 .startups li::before,body.g26 .teaser-card .pt{background:#cfe6dc!important}
+body.g26 .k-btn,body.g26 .btn{box-shadow:none!important}
