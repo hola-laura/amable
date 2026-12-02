@@ -78,7 +78,7 @@ document.querySelectorAll('.fl').forEach(fl=>{
 /* escaparate de marcas */
 document.querySelectorAll('.bs').forEach(bs=>{
   const bt=[...bs.querySelectorAll('.bs-list button')],ps=[...bs.querySelectorAll('.bs-p')],cap=bs.querySelector('.bs-cap span'),lk=bs.querySelector('.bs-cap a');
-  bs.querySelectorAll('.bs-mo span').forEach((s,i)=>s.style.setProperty('--k',i));
+  bs.querySelectorAll('.bs-mo').forEach(m=>[...m.children].forEach((s,i)=>s.style.setProperty('--k',i)));
   const go=i=>{bt.forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i)});
     ps.forEach((p,j)=>{if(j===i)p.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')});p.classList.toggle('on',j===i)});
     cap.textContent=bt[i].dataset.cap;lk.hidden=!bt[i].dataset.href;if(bt[i].dataset.href)lk.href=bt[i].dataset.href;
