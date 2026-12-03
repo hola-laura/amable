@@ -203,6 +203,13 @@ body[data-modo="inicio"] .guia{display:none}
 .hilo .msg{font-size:15px;line-height:1.45;margin-top:14px;padding:12px 14px;border-radius:4px 14px 14px 14px;background:var(--l-lav)}
 .avisos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
+/* datos que completa el cliente */
+.c-dato{display:flex;flex-direction:column;gap:3px;padding:10px 0;border-top:1px solid var(--l-lin)}
+.c-dato:first-child{border-top:0}
+.c-dato small{font-size:12px;color:var(--l-gris)}
+.c-dato b{font-weight:500;font-size:15px}
+.tr .pill{white-space:normal}
+
 /* barra de pasos */
 .guia{position:sticky;bottom:0;z-index:30;margin-top:16px;background:rgba(244,240,231,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(0,72,51,.12)}
 .guia-in{width:min(1440px,100%);margin:0 auto;padding:16px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
@@ -314,6 +321,7 @@ body[data-modo="inicio"] .guia{display:none}
       <div class="app">
         <aside class="lado" aria-hidden="true">
           <p class="marca"><svg width="26" height="26" viewBox="0 0 26 26"><rect width="26" height="26" rx="8" fill="#5a3ee6"/><path d="M13 5v4M13 17v4M5 13h4M17 13h4M7.3 7.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 7.3l-2.8 2.8M10.1 15.9l-2.8 2.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>Light</p>
+          <a href="#" id="l-sol">Requests <em id="n-sol">2</em></a>
           <a class="on" href="#" id="l-exp">Cases <em id="n-exp">4</em></a>
           <a href="#" id="l-msj">Messages <em id="n-msj" hidden>1</em></a>
           <a href="#">Clients</a>
@@ -382,15 +390,28 @@ body[data-modo="inicio"] .guia{display:none}
   }
   function detCab(fase){return '<p class="miga">Cases / <b>Ferrán Soler and Carlota Vidal</b></p><div class="fila"><div><h1>Ferrán and Carlota</h1><p class="sub">First home · €340,000 house · €272,000 mortgage over 30 years</p></div><span class="pill vio">'+fase+'</span></div>';}
 
+  function bienvenida(){return tel(cab()+'<h2 class="c-h">Hi, Ferrán and Carlota</h2><p class="c-p">This is what we’ll do together for your first home.</p><div class="c-tarj"><p class="k">Your mortgage</p><p class="c-num" style="margin-top:8px">€272,000 <small>over 30 years</small></p><p class="c-p" style="margin-top:6px">For a €340,000 house</p></div><div class="c-tarj">'+lineaTiempo(0)+'</div><button type="button" class="c-btn" data-sig>Start with the documents</button>');}
+  function solicitudes(h){
+    var filas=[['Ferrán Soler and Carlota Vidal','First home · €340,000','<span class="pill gr">Puerta Sur estate agency</span>',h?'<span class="pill ok">Case opened ✓</span>':'<span class="pill vio">New · today</span>'],
+      ['Irene and Pablo Reyes','Still house hunting · up to €260,000','<span class="pill gr">Referred by Elena Prieto</span>','<span class="pill am">Call</span>'],
+      ['Andrés Gil','Remortgage · €150,000','<span class="pill gr">Website form</span>','<span class="pill am">Call</span>']];
+    return '<h1>Requests</h1><p class="sub">New clients and where they come from: estate agencies, referrals and your website.</p>'+
+      '<div class="tabla"><div class="tr th"><span>Clients</span><span>Came from</span><span class="c3">Received</span><span class="c4">Status</span></div>'+
+      filas.map(function(f,j){return '<div class="tr'+(j===0?' entra':'')+'"><span><b>'+f[0]+'</b><small>'+f[1]+'</small></span><span>'+f[2]+'</span><span class="c3">'+(j===0?'Today, 9:30':(j===1?'Yesterday':'2 days ago'))+'</span><span class="c4">'+f[3]+'</span></div>';}).join('')+'</div>'+
+      '<div class="tarjeta entra" style="margin-top:16px"><div class="fila"><div><p class="k">Request from Puerta Sur estate agency</p><p style="font-size:18px;font-weight:500;margin-top:6px">Ferrán Soler and Carlota Vidal</p></div>'+(h?'<span class="pill ok">Invitation sent ✓</span>':'<button type="button" class="btn pul" data-sig>Turn into a case</button>')+'</div>'+
+      '<div class="form" style="margin-top:14px"><div class="campo"><label>Home</label><div>3-bedroom flat</div></div><div class="campo"><label>Price</label><div>€340,000</div></div><div class="campo ancho"><label>Contact</label><div>ferran.soler@correo.es · carlota.vidal@correo.es</div></div><div class="campo ancho"><label>Note from the agency</label><div>Deposit contract signed; they want to complete before February.</div></div></div>'+
+      '<p class="sub" style="font-size:13px;margin-top:12px">Income, savings and contract: they fill those in when they open their portal.</p></div>'+
+      (h?'<div class="toast"><i>✓</i>Case opened and invitation sent</div>':'');
+  }
   var PASOS=[
-    {t:'Light opens the case',p:'The broker adds Ferrán and Carlota with the purchase details. When they press “Send invitation”, the couple get a link to their portal.',
-     b:function(){return '<p class="miga">Cases / <b>New case</b></p><h1>New case</h1><p class="sub">With these details we prepare each applicant’s document list.</p><div class="form"><div class="campo"><label>Applicant 1</label><div>Ferrán Soler</div></div><div class="campo"><label>Applicant 2</label><div>Carlota Vidal</div></div><div class="campo"><label>Purchase</label><div>First home</div></div><div class="campo"><label>House price</label><div>€340,000</div></div><div class="campo"><label>Their savings</label><div>€68,000 + costs</div></div><div class="campo"><label>Mortgage they need</label><div>€272,000 · 30 years</div></div><div class="campo ancho"><label>Send the invitation to</label><div>ferran.soler@correo.es · carlota.vidal@correo.es</div></div></div><div class="fila" style="margin-top:22px;justify-content:flex-end"><button type="button" class="btn pul" data-sig>Send invitation</button></div>';},
-     g:[{sel:'#broker [data-sig]',lado:'arriba',t:'Light opens the case',x:'With the purchase details, the broker invites Ferrán and Carlota. Press “Send invitation”.',accion:1},{sel:'#cliente .aviso',lado:'izq',t:'It reaches them instantly',x:'A notification with the link to their portal. Nothing to install.'}],
+    {t:'A request comes in',p:'The estate agency selling them the flat passes Ferrán and Carlota on, with the price and their contact details. Light presses “Turn into a case” and the invitation to their portal goes out, with nothing to type.',sol:1,
+     b:function(h){return solicitudes(h);},
+     g:[{sel:'#broker [data-sig]',lado:'abajo',t:'A request comes in',x:'Puerta Sur estate agency passes on Ferrán and Carlota, with the flat, the price and their contact details. Press “Turn into a case”.',accion:1},{sel:'#cliente .aviso',lado:'izq',t:'It reaches them instantly',x:'A notification with the link to their portal. Nothing to install.'}],
      c:function(h){return tel('',' <div class="bloqueo"><p class="hora">9:41</p><p class="dia">Monday, 2 November</p></div>'+(h?'<div class="aviso abajo"><span class="ap">'+LOGO+'</span><div><b>Light <small>now</small></b><p>Ferrán, you can start on your mortgage now. Tap here to see what we need.</p></div></div>':''));}},
-    {t:'Ferrán and Carlota open their portal',p:'Nothing to install: it opens in the phone’s browser. They see their mortgage, the five steps ahead and which one they are on.',
-     g:[{sel:'#cliente [data-sig]',lado:'izq',t:'They open their portal',x:'They see their mortgage and the 5 steps ahead. Press “Start with the documents”.'}],
+    {t:'They fill in what’s missing',p:'Nothing to install: it opens in the phone’s browser. Light already has the flat and the price; they only add income, savings and contract, then see their mortgage and the steps ahead.',
+     g:[{sel:'#cliente [data-sig]',lado:'izq',t:'They fill in what’s missing',x:'Light already has the flat and the price. They only add 3 details. Press “Save and continue”.'}],
      b:function(){return '<div class="fila"><div><h1>Cases</h1><p class="sub">4 active · 1 new today</p></div><button type="button" class="btn sec">New case</button></div>'+tabla(['Documents',0,'<span class="pill vio">Invitation opened</span>']);},
-     c:function(){return tel(cab()+'<h2 class="c-h">Hi, Ferrán and Carlota</h2><p class="c-p">This is what we’ll do together for your first home.</p><div class="c-tarj"><p class="k">Your mortgage</p><p class="c-num" style="margin-top:8px">€272,000 <small>over 30 years</small></p><p class="c-p" style="margin-top:6px">For a €340,000 house</p></div><div class="c-tarj">'+lineaTiempo(0)+'</div><button type="button" class="c-btn" data-sig>Start with the documents</button>');}},
+     c:function(){return tel(cab()+'<h2 class="c-h">Hi, Ferrán and Carlota</h2><p class="c-p">We already have your flat and the price. To prepare the mortgage we need 3 more details.</p><div class="c-tarj"><div class="c-dato"><small>Net monthly income, together</small><b>€4,300</b></div><div class="c-dato"><small>Savings for the deposit</small><b>€68,000 + costs</b></div><div class="c-dato"><small>Contract</small><b>Permanent, both of you</b></div></div><button type="button" class="c-btn" data-sig>Save and continue</button>');}},
     {t:'They upload their papers from their phone',p:'Each of them sees their own list: what’s done and what’s missing. Light sees it instantly on the panel, with no WhatsApp or stray emails.',
      g:[{sel:'#broker .tabla .tr:nth-child(2)',lado:'abajo',t:'They upload their papers from their phone',x:'Each of them sees their list on the right. Light sees progress instantly on the panel: 7 of 10, with no WhatsApp or stray emails.'}],
      b:function(){return '<div class="fila"><div><h1>Cases</h1><p class="sub">4 active</p></div><button type="button" class="btn sec">New case</button></div>'+tabla(['Documents',7,'<span class="pill am">3 missing</span>'])+'<div class="tarjeta entra" style="margin-top:16px"><p class="k">Just now</p><div class="act"><p><i></i><span>Ferrán uploaded his last 3 payslips and his employment record<small>9:52</small></span></p><p><i></i><span>Carlota uploaded her ID and her payslips<small>9:58</small></span></p></div></div>';},
@@ -430,9 +451,10 @@ body[data-modo="inicio"] .guia{display:none}
   ];
 
   // Al abrir no hay recorrido: se ven las dos pantallas en claro. El recorrido empieza al pedirlo.
-  var INICIO={b:function(){return PASOS[2].b();},c:function(){return PASOS[1].c().replace(/<button[^>]*data-sig>[^<]*<\/button>/,'');}};
+  var INICIO={b:function(){return PASOS[2].b();},c:function(){return bienvenida().replace(/<button[^>]*data-sig>[^<]*<\/button>/,'');}};
+  var lSol=document.getElementById('l-sol'), nSol=document.getElementById('n-sol');
   var msgs=0, lExp=document.getElementById('l-exp'), lMsj=document.getElementById('l-msj'), nMsj=document.getElementById('n-msj');
-  function lado(v){ lExp.classList.toggle('on',v!=='msj'); lMsj.classList.toggle('on',v==='msj'); nMsj.hidden=!(msgs||v==='msj'); }
+  function lado(v){ lSol.classList.toggle('on',v==='sol'); nSol.textContent=(modo==='tour'&&i===0&&f===0)?'3':'2'; lExp.classList.toggle('on',v==='exp'); lMsj.classList.toggle('on',v==='msj'); nMsj.hidden=!(msgs||v==='msj'); }
   function cierraHoja(){ [].slice.call(C.querySelectorAll('.velo,.hoja')).forEach(function(e){e.remove();}); }
   function abreHoja(env){ cierraHoja(); C.insertAdjacentHTML('beforeend',hoja(env,false));
     var e=C.querySelector('[data-env]'), x=C.querySelector('[data-cierra]');
@@ -442,6 +464,7 @@ body[data-modo="inicio"] .guia{display:none}
   function engancha(){ [].slice.call(C.querySelectorAll('[data-preg]')).forEach(function(el){el.addEventListener('click',function(){abreHoja(false);});}); }
   lMsj.addEventListener('click',function(e){ e.preventDefault(); tour.classList.remove('on'); foco.classList.remove('on'); B.innerHTML=mensajes(msgs>0); B.scrollTop=0; lado('msj'); nMsj.hidden=!msgs; });
   lExp.addEventListener('click',function(e){ e.preventDefault(); pinta(); });
+  lSol.addEventListener('click',function(e){ e.preventDefault(); tour.classList.remove('on'); foco.classList.remove('on'); B.innerHTML=solicitudes(false).replace(/<button[^>]*data-sig>[^<]*<\/button>/,''); B.scrollTop=0; lado('sol'); });
   var modo='inicio', TXT={ver:'Take the tour →',salir:'Exit the tour'};
   var i=0, f=0, N=PASOS.length;
   var puntos=document.getElementById('puntos');
@@ -453,7 +476,7 @@ body[data-modo="inicio"] .guia{display:none}
   function pinta(){
     if(modo==='inicio'){ B.innerHTML=INICIO.b(); C.innerHTML=INICIO.c(); B.scrollTop=0; lado('exp'); engancha(); tour.classList.remove('on'); foco.classList.remove('on'); return; }
     var p=PASOS[i], h=f>0;
-    B.innerHTML=p.b(h); C.innerHTML=p.c(h); lado(p.msj&&h?'msj':'exp'); engancha();
+    B.innerHTML=p.b(h); C.innerHTML=p.c(h); lado(p.msj&&h?'msj':(p.sol?'sol':'exp')); engancha();
     document.getElementById('g-n').textContent='Step '+(i+1)+' of '+N;
     document.getElementById('g-t').textContent=p.t;
     document.getElementById('g-p').textContent=p.p;
