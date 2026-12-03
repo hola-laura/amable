@@ -203,6 +203,13 @@ body[data-modo="inicio"] .guia{display:none}
 .hilo .msg{font-size:15px;line-height:1.45;margin-top:14px;padding:12px 14px;border-radius:4px 14px 14px 14px;background:var(--l-lav)}
 .avisos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
+/* datos que completa el cliente */
+.c-dato{display:flex;flex-direction:column;gap:3px;padding:10px 0;border-top:1px solid var(--l-lin)}
+.c-dato:first-child{border-top:0}
+.c-dato small{font-size:12px;color:var(--l-gris)}
+.c-dato b{font-weight:500;font-size:15px}
+.tr .pill{white-space:normal}
+
 /* barra de pasos */
 .guia{position:sticky;bottom:0;z-index:30;margin-top:16px;background:rgba(244,240,231,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(0,72,51,.12)}
 .guia-in{width:min(1440px,100%);margin:0 auto;padding:16px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
@@ -314,6 +321,7 @@ body[data-modo="inicio"] .guia{display:none}
       <div class="app">
         <aside class="lado" aria-hidden="true">
           <p class="marca"><svg width="26" height="26" viewBox="0 0 26 26"><rect width="26" height="26" rx="8" fill="#5a3ee6"/><path d="M13 5v4M13 17v4M5 13h4M17 13h4M7.3 7.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 7.3l-2.8 2.8M10.1 15.9l-2.8 2.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>Light</p>
+          <a href="#" id="l-sol">Solicitudes <em id="n-sol">2</em></a>
           <a class="on" href="#" id="l-exp">Expedientes <em id="n-exp">4</em></a>
           <a href="#" id="l-msj">Mensajes <em id="n-msj" hidden>1</em></a>
           <a href="#">Clientes</a>
@@ -382,15 +390,28 @@ body[data-modo="inicio"] .guia{display:none}
   }
   function detCab(fase){return '<p class="miga">Expedientes / <b>Ferrán Soler y Carlota Vidal</b></p><div class="fila"><div><h1>Ferrán y Carlota</h1><p class="sub">Primera vivienda · Casa de 340.000 € · Hipoteca de 272.000 € a 30 años</p></div><span class="pill vio">'+fase+'</span></div>';}
 
+  function bienvenida(){return tel(cab()+'<h2 class="c-h">Hola, Ferrán y Carlota</h2><p class="c-p">Esto es lo que vamos a hacer juntos para vuestra primera casa.</p><div class="c-tarj"><p class="k">Vuestra hipoteca</p><p class="c-num" style="margin-top:8px">272.000 € <small>a 30 años</small></p><p class="c-p" style="margin-top:6px">Para una casa de 340.000 €</p></div><div class="c-tarj">'+lineaTiempo(0)+'</div><button type="button" class="c-btn" data-sig>Empezar con los documentos</button>');}
+  function solicitudes(h){
+    var filas=[['Ferrán Soler y Carlota Vidal','Primera vivienda · 340.000 €','<span class="pill gr">Puerta Sur Inmobiliaria</span>',h?'<span class="pill ok">Expediente abierto ✓</span>':'<span class="pill vio">Nueva · hoy</span>'],
+      ['Irene y Pablo Reyes','Aún buscando piso · hasta 260.000 €','<span class="pill gr">Recomendación de Elena Prieto</span>','<span class="pill am">Llamar</span>'],
+      ['Andrés Gil','Cambio de hipoteca · 150.000 €','<span class="pill gr">Formulario de la web</span>','<span class="pill am">Llamar</span>']];
+    return '<h1>Solicitudes</h1><p class="sub">Clientes nuevos y de dónde vienen: inmobiliarias, recomendaciones y tu web.</p>'+
+      '<div class="tabla"><div class="tr th"><span>Clientes</span><span>Vienen de</span><span class="c3">Recibida</span><span class="c4">Estado</span></div>'+
+      filas.map(function(f,j){return '<div class="tr'+(j===0?' entra':'')+'"><span><b>'+f[0]+'</b><small>'+f[1]+'</small></span><span>'+f[2]+'</span><span class="c3">'+(j===0?'Hoy, 9:30':(j===1?'Ayer':'Hace 2 días'))+'</span><span class="c4">'+f[3]+'</span></div>';}).join('')+'</div>'+
+      '<div class="tarjeta entra" style="margin-top:16px"><div class="fila"><div><p class="k">Solicitud de Puerta Sur Inmobiliaria</p><p style="font-size:18px;font-weight:500;margin-top:6px">Ferrán Soler y Carlota Vidal</p></div>'+(h?'<span class="pill ok">Invitación enviada ✓</span>':'<button type="button" class="btn pul" data-sig>Convertir en expediente</button>')+'</div>'+
+      '<div class="form" style="margin-top:14px"><div class="campo"><label>Vivienda</label><div>Piso de 3 habitaciones</div></div><div class="campo"><label>Precio</label><div>340.000 €</div></div><div class="campo ancho"><label>Contacto</label><div>ferran.soler@correo.es · carlota.vidal@correo.es</div></div><div class="campo ancho"><label>Nota de la inmobiliaria</label><div>Arras firmadas; quieren firmar antes de febrero.</div></div></div>'+
+      '<p class="sub" style="font-size:13px;margin-top:12px">Ingresos, ahorros y contrato los rellenan ellos al entrar en su portal.</p></div>'+
+      (h?'<div class="toast"><i>✓</i>Expediente abierto e invitación enviada</div>':'');
+  }
   var PASOS=[
-    {t:'Light abre el expediente',p:'El broker da de alta a Ferrán y Carlota con los datos de la compra. Al pulsar «Enviar invitación», les llega un enlace a su portal.',
-     b:function(){return '<p class="miga">Expedientes / <b>Nuevo expediente</b></p><h1>Nuevo expediente</h1><p class="sub">Con estos datos preparamos la lista de documentos de cada titular.</p><div class="form"><div class="campo"><label>Titular 1</label><div>Ferrán Soler</div></div><div class="campo"><label>Titular 2</label><div>Carlota Vidal</div></div><div class="campo"><label>Operación</label><div>Compra de primera vivienda</div></div><div class="campo"><label>Precio de la casa</label><div>340.000 €</div></div><div class="campo"><label>Aportan de ahorros</label><div>68.000 € + gastos</div></div><div class="campo"><label>Hipoteca que necesitan</label><div>272.000 € · 30 años</div></div><div class="campo ancho"><label>Enviar la invitación a</label><div>ferran.soler@correo.es · carlota.vidal@correo.es</div></div></div><div class="fila" style="margin-top:22px;justify-content:flex-end"><button type="button" class="btn pul" data-sig>Enviar invitación</button></div>';},
-     g:[{sel:'#broker [data-sig]',lado:'arriba',t:'Light abre el expediente',x:'Con los datos de la compra, el broker invita a Ferrán y Carlota. Pulsa «Enviar invitación».',accion:1},{sel:'#cliente .aviso',lado:'izq',t:'Les llega al momento',x:'Un aviso con el enlace a su portal. No tienen que instalar nada.'}],
+    {t:'Llega una solicitud',p:'La inmobiliaria que les vende el piso le pasa a Ferrán y Carlota, con el precio y su contacto. Light pulsa «Convertir en expediente» y les llega la invitación a su portal, sin teclear nada.',sol:1,
+     b:function(h){return solicitudes(h);},
+     g:[{sel:'#broker [data-sig]',lado:'abajo',t:'Llega una solicitud',x:'Puerta Sur Inmobiliaria le pasa a Ferrán y Carlota, con el piso, el precio y su contacto. Pulsa «Convertir en expediente».',accion:1},{sel:'#cliente .aviso',lado:'izq',t:'Les llega al momento',x:'Un aviso con el enlace a su portal. No tienen que instalar nada.'}],
      c:function(h){return tel('',' <div class="bloqueo"><p class="hora">9:41</p><p class="dia">lunes, 2 de noviembre</p></div>'+(h?'<div class="aviso abajo"><span class="ap">'+LOGO+'</span><div><b>Light <small>ahora</small></b><p>Ferrán, ya podéis empezar con vuestra hipoteca. Entrad aquí para ver qué necesitamos.</p></div></div>':''));}},
-    {t:'Ferrán y Carlota entran en su portal',p:'Sin instalar nada: se abre en el navegador del móvil. Ven su hipoteca, los cinco pasos que vienen y en cuál están.',
-     g:[{sel:'#cliente [data-sig]',lado:'izq',t:'Entran en su portal',x:'Ven su hipoteca y los 5 pasos que vienen. Pulsa «Empezar con los documentos».'}],
+    {t:'Completan lo que falta',p:'Sin instalar nada: se abre en el navegador del móvil. Light ya tiene el piso y el precio; ellos solo añaden ingresos, ahorros y contrato, y ven su hipoteca y los pasos que vienen.',
+     g:[{sel:'#cliente [data-sig]',lado:'izq',t:'Completan lo que falta',x:'Light ya tiene el piso y el precio. Ellos añaden solo 3 datos. Pulsa «Guardar y seguir».'}],
      b:function(){return '<div class="fila"><div><h1>Expedientes</h1><p class="sub">4 activos · 1 nuevo hoy</p></div><button type="button" class="btn sec">Nuevo expediente</button></div>'+tabla(['Documentos',0,'<span class="pill vio">Invitación abierta</span>']);},
-     c:function(){return tel(cab()+'<h2 class="c-h">Hola, Ferrán y Carlota</h2><p class="c-p">Esto es lo que vamos a hacer juntos para vuestra primera casa.</p><div class="c-tarj"><p class="k">Vuestra hipoteca</p><p class="c-num" style="margin-top:8px">272.000 € <small>a 30 años</small></p><p class="c-p" style="margin-top:6px">Para una casa de 340.000 €</p></div><div class="c-tarj">'+lineaTiempo(0)+'</div><button type="button" class="c-btn" data-sig>Empezar con los documentos</button>');}},
+     c:function(){return tel(cab()+'<h2 class="c-h">Hola, Ferrán y Carlota</h2><p class="c-p">Ya tenemos vuestro piso y el precio. Para preparar la hipoteca nos faltan 3 datos.</p><div class="c-tarj"><div class="c-dato"><small>Ingresos netos al mes, entre los dos</small><b>4.300 €</b></div><div class="c-dato"><small>Ahorros para la entrada</small><b>68.000 € + gastos</b></div><div class="c-dato"><small>Contrato</small><b>Indefinido, los dos</b></div></div><button type="button" class="c-btn" data-sig>Guardar y seguir</button>');}},
     {t:'Suben sus papeles desde el móvil',p:'Cada uno ve su lista: lo que ya está y lo que falta. Light lo ve al momento en su panel, sin WhatsApp ni correos sueltos.',
      g:[{sel:'#broker .tabla .tr:nth-child(2)',lado:'abajo',t:'Suben sus papeles desde el móvil',x:'Cada uno ve su lista a la derecha. Light ve el avance al momento en su panel: 7 de 10, sin WhatsApp ni correos sueltos.'}],
      b:function(){return '<div class="fila"><div><h1>Expedientes</h1><p class="sub">4 activos</p></div><button type="button" class="btn sec">Nuevo expediente</button></div>'+tabla(['Documentos',7,'<span class="pill am">Faltan 3</span>'])+'<div class="tarjeta entra" style="margin-top:16px"><p class="k">Hace un momento</p><div class="act"><p><i></i><span>Ferrán subió sus 3 últimas nóminas y su vida laboral<small>9:52</small></span></p><p><i></i><span>Carlota subió su DNI y sus nóminas<small>9:58</small></span></p></div></div>';},
@@ -430,9 +451,10 @@ body[data-modo="inicio"] .guia{display:none}
   ];
 
   // Al abrir no hay recorrido: se ven las dos pantallas en claro. El recorrido empieza al pedirlo.
-  var INICIO={b:function(){return PASOS[2].b();},c:function(){return PASOS[1].c().replace(/<button[^>]*data-sig>[^<]*<\/button>/,'');}};
+  var INICIO={b:function(){return PASOS[2].b();},c:function(){return bienvenida().replace(/<button[^>]*data-sig>[^<]*<\/button>/,'');}};
+  var lSol=document.getElementById('l-sol'), nSol=document.getElementById('n-sol');
   var msgs=0, lExp=document.getElementById('l-exp'), lMsj=document.getElementById('l-msj'), nMsj=document.getElementById('n-msj');
-  function lado(v){ lExp.classList.toggle('on',v!=='msj'); lMsj.classList.toggle('on',v==='msj'); nMsj.hidden=!(msgs||v==='msj'); }
+  function lado(v){ lSol.classList.toggle('on',v==='sol'); nSol.textContent=(modo==='tour'&&i===0&&f===0)?'3':'2'; lExp.classList.toggle('on',v==='exp'); lMsj.classList.toggle('on',v==='msj'); nMsj.hidden=!(msgs||v==='msj'); }
   function cierraHoja(){ [].slice.call(C.querySelectorAll('.velo,.hoja')).forEach(function(e){e.remove();}); }
   function abreHoja(env){ cierraHoja(); C.insertAdjacentHTML('beforeend',hoja(env,false));
     var e=C.querySelector('[data-env]'), x=C.querySelector('[data-cierra]');
@@ -442,6 +464,7 @@ body[data-modo="inicio"] .guia{display:none}
   function engancha(){ [].slice.call(C.querySelectorAll('[data-preg]')).forEach(function(el){el.addEventListener('click',function(){abreHoja(false);});}); }
   lMsj.addEventListener('click',function(e){ e.preventDefault(); tour.classList.remove('on'); foco.classList.remove('on'); B.innerHTML=mensajes(msgs>0); B.scrollTop=0; lado('msj'); nMsj.hidden=!msgs; });
   lExp.addEventListener('click',function(e){ e.preventDefault(); pinta(); });
+  lSol.addEventListener('click',function(e){ e.preventDefault(); tour.classList.remove('on'); foco.classList.remove('on'); B.innerHTML=solicitudes(false).replace(/<button[^>]*data-sig>[^<]*<\/button>/,''); B.scrollTop=0; lado('sol'); });
   var modo='inicio', TXT={ver:'Ver el recorrido →',salir:'Salir del recorrido'};
   var i=0, f=0, N=PASOS.length;
   var puntos=document.getElementById('puntos');
@@ -453,7 +476,7 @@ body[data-modo="inicio"] .guia{display:none}
   function pinta(){
     if(modo==='inicio'){ B.innerHTML=INICIO.b(); C.innerHTML=INICIO.c(); B.scrollTop=0; lado('exp'); engancha(); tour.classList.remove('on'); foco.classList.remove('on'); return; }
     var p=PASOS[i], h=f>0;
-    B.innerHTML=p.b(h); C.innerHTML=p.c(h); lado(p.msj&&h?'msj':'exp'); engancha();
+    B.innerHTML=p.b(h); C.innerHTML=p.c(h); lado(p.msj&&h?'msj':(p.sol?'sol':'exp')); engancha();
     document.getElementById('g-n').textContent='Paso '+(i+1)+' de '+N;
     document.getElementById('g-t').textContent=p.t;
     document.getElementById('g-p').textContent=p.p;
