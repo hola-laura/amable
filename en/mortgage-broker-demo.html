@@ -219,20 +219,6 @@ body[data-modo="inicio"] .guia{display:none}
 .flechas button:disabled{opacity:.35;cursor:default}
 @media (min-width:1700px){.guia-in{width:min(2200px,100%)}.texto h2{font-size:clamp(21px,1.25vw,30px)}.texto p{font-size:clamp(15px,.9vw,20px)}.texto .k2{font-size:clamp(11px,.6vw,14px)}.flechas button{font-size:clamp(15px,.85vw,19px);padding:clamp(14px,.9vw,20px) clamp(22px,1.4vw,32px)}.puntos button{width:clamp(30px,1.8vw,40px);height:clamp(30px,1.8vw,40px);font-size:clamp(12px,.7vw,15px)}}
 
-/* cierre */
-.final{position:fixed;inset:0;z-index:40;background:rgba(4,20,15,.55);display:none;align-items:center;justify-content:center;padding:20px}
-.final.on{display:flex}
-.final-in{background:#fff;border-radius:28px;padding:44px;max-width:520px;text-align:center}
-.final-in h2{font-size:34px;font-weight:600;letter-spacing:-.035em;line-height:1.05}
-.final-in h2 em{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
-.final-in p{color:var(--gris);margin:14px 0 26px;font-size:16px;line-height:1.5}
-.final-in .bts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.final-in a{text-decoration:none;border-radius:999px;padding:15px 22px;font-weight:500;font-size:15px}
-.final-in .a1{background:var(--bosque);color:#fff}
-.final-in .a2{border:1px solid rgba(0,72,51,.3);color:var(--bosque)}
-.final-in button{margin-top:18px;border:0;background:none;color:var(--gris);font-size:14px;text-decoration:underline}
-
-
 /* tour guiado (wizard) en ordenador */
 .foco{position:fixed;z-index:34;border-radius:16px;pointer-events:none;box-shadow:0 0 0 9999px rgba(8,10,28,.3),0 0 0 3px rgba(255,255,255,.9);opacity:0;transition:left .4s cubic-bezier(.2,.7,.2,1),top .4s cubic-bezier(.2,.7,.2,1),width .4s,height .4s,opacity .3s}
 .foco.on{opacity:1}
@@ -364,15 +350,6 @@ body[data-modo="inicio"] .guia{display:none}
   <div class="t-b"><button type="button" id="t-ant">← Back</button><button type="button" class="t-sig" id="t-sig">Next →</button></div>
 </div>
 
-<div class="final" id="final" role="dialog" aria-modal="true" aria-labelledby="f-t">
-  <div class="final-in">
-    <h2 id="f-t">Want this for your <em>clients?</em></h2>
-    <p>We build it with your brand, your documents and the way you work, in about 3 weeks. Tell us how you handle your cases today.</p>
-    <div class="bts"><a class="a1" href="https://calendar.app.google/tx5x6KwxiNUhJSyn9" target="_blank" rel="noopener">Book 15 min</a><a class="a2" href="/en/mortgage-brokers">Back to the page</a></div>
-    <button type="button" id="otra">Watch the demo again</button>
-  </div>
-</div>
-
 <script>
 (function(){
   var B=document.getElementById('broker'),C=document.getElementById('cliente');
@@ -470,7 +447,7 @@ body[data-modo="inicio"] .guia{display:none}
   var puntos=document.getElementById('puntos');
   puntos.innerHTML=PASOS.map(function(p,j){return '<button type="button" aria-label="Step '+(j+1)+': '+p.t+'">'+(j+1)+'</button>';}).join('');
   var pb=[].slice.call(puntos.children);
-  var ant=document.getElementById('ant'),sig=document.getElementById('sig'),fin=document.getElementById('final');
+  var ant=document.getElementById('ant'),sig=document.getElementById('sig');
   var tour=document.getElementById('tour'),foco=document.getElementById('foco');
   function guia(){return PASOS[i].g[f];}
   function pinta(){
@@ -495,7 +472,7 @@ body[data-modo="inicio"] .guia{display:none}
     setTimeout(coloca,60); setTimeout(coloca,520);
   }
   function coloca(){
-    if(modo==='inicio'||fin.classList.contains('on')||innerWidth<=1000) return;
+    if(modo==='inicio'||innerWidth<=1000) return;
     var g=guia(), el=document.querySelector(g.sel); if(!el) return;
     var cu=el.closest('.cuerpo,.cont'); if(cu){ var cr=cu.getBoundingClientRect(), er=el.getBoundingClientRect(); if(er.bottom>cr.bottom-8||er.top<cr.top+8){ var y0=scrollY; el.scrollIntoView({block:'center'}); scrollTo(0,y0); } }
     var r=el.getBoundingClientRect(), m=8;
@@ -516,13 +493,13 @@ body[data-modo="inicio"] .guia{display:none}
     var p=PASOS[i];
     if(f<p.g.length-1){ f++; pinta(); return; }
     if(i<N-1){ i++; f=0; pinta(); }
-    else { tour.classList.remove('on'); foco.classList.remove('on'); fin.classList.add('on'); document.getElementById('otra').focus(); }
+    else { pon('inicio'); }
   }
   function atras(){
     if(f>0){ f--; pinta(); return; }
     if(i>0){ i--; f=0; pinta(); }
   }
-  function avanza(){ if(i<N-1){i++;f=0;pinta();} else {tour.classList.remove('on');foco.classList.remove('on');fin.classList.add('on');document.getElementById('otra').focus();} }
+  function avanza(){ if(i<N-1){i++;f=0;pinta();} else { pon('inicio'); } }
   function vuelve(){ if(i>0){i--;f=0;pinta();} }
   sig.addEventListener('click',avanza); ant.addEventListener('click',vuelve);
   document.getElementById('t-sig').addEventListener('click',sigue);
@@ -531,8 +508,7 @@ body[data-modo="inicio"] .guia{display:none}
   var bEmp=document.getElementById('empezar');
   function pon(m){ modo=m; msgs=0; document.body.dataset.modo=m; bEmp.textContent= m==='tour'?TXT.salir:TXT.ver; i=0; f=0; ajusta(); pinta(); }
   bEmp.addEventListener('click',function(){ pon(modo==='tour'?'inicio':'tour'); });
-  document.getElementById('otra').addEventListener('click',function(){fin.classList.remove('on');pon('tour');});
-  addEventListener('keydown',function(e){ if(fin.classList.contains('on')){ if(e.key==='Escape') fin.classList.remove('on'); return; } if(modo==='inicio') return; if(e.key==='Escape'){ pon('inicio'); return; } if(e.key==='ArrowRight') sigue(); if(e.key==='ArrowLeft') atras(); });
+  addEventListener('keydown',function(e){ if(modo==='inicio') return; if(e.key==='Escape'){ pon('inicio'); return; } if(e.key==='ArrowRight') sigue(); if(e.key==='ArrowLeft') atras(); });
   [].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(b){b.addEventListener('click',function(){document.body.dataset.v=b.dataset.ver;[].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b);});});});
   var lz=document.getElementById('lienzo'),es=document.getElementById('escena'),intro=document.getElementById('intro');
   function ajusta(){
