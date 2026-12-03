@@ -700,6 +700,49 @@ main{overflow-x:clip}
 .pzs .pzs-b{display:flex;align-items:center;gap:20px;flex:none}
 .pzs-k{color:var(--bosque);font-weight:500;text-underline-offset:3px}
 @media(max-width:860px){.of-grid{grid-template-columns:1fr}.pzs{flex-direction:column;align-items:flex-start}}
+/* ── 3/12/2026 · precios: pestañas por parte y tres tarjetas con el precio grande ── */
+.of-cab{margin-bottom:clamp(28px,3.2vw,40px)}
+.of-grid{display:block}
+.of-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,18px);background:none;padding:0;border-radius:0}
+.of-col+.of-col{margin-top:56px}
+.of-col h3{grid-column:1/-1;margin:0 0 6px}
+.of-col .pie{grid-column:1/-1;margin:10px auto 0;padding:0;text-align:center}
+.of-op,.of-op.rec{position:relative;display:flex;flex-direction:column;overflow:hidden;margin:0;border:0;border-radius:16px;background:var(--papel);padding:clamp(22px,2.2vw,30px);min-height:clamp(270px,25vw,340px);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.of-op:hover{transform:translateY(-4px)}
+.of-op>*{position:relative;z-index:1}
+.of-op::before{content:"";flex:none;width:74px;height:3px;--a:var(--bosque);--b:rgba(0,72,51,.16);background:linear-gradient(90deg,var(--a) 0 22px,transparent 22px 26px,var(--n2,var(--b)) 26px 48px,transparent 48px 52px,var(--n3,var(--b)) 52px 74px)}
+.of-op:nth-of-type(2)::before{--n2:var(--a)}.of-op:nth-of-type(3)::before{--n2:var(--a);--n3:var(--a)}
+.of-op.rec{background:var(--bosque);margin:-14px 0;box-shadow:0 24px 40px -28px rgba(0,40,28,.5)}
+.of-op.rec::before{--a:#fff;--b:rgba(255,255,255,.26)}
+.of-op.rec::after{content:"";position:absolute;z-index:0;left:-15%;right:-15%;bottom:-42%;height:70%;pointer-events:none;filter:blur(34px);opacity:.75;background:radial-gradient(42% 60% at 28% 50%,#3f9c78,transparent 70%),radial-gradient(42% 60% at 74% 50%,#6f8fc4,transparent 70%)}
+.of-op .rt{position:absolute;top:clamp(16px,1.7vw,22px);right:clamp(16px,1.7vw,22px);margin:0;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:10.5px}
+.of-op .top{flex-direction:column;align-items:flex-start;gap:12px;margin-top:clamp(22px,2.4vw,32px)}
+.of-op b{font-size:clamp(17px,1.5vw,20px);letter-spacing:-.02em}
+.of-op .pr{font:600 clamp(42px,4.6vw,64px)/1 "DM Sans",system-ui,sans-serif;letter-spacing:-.04em}
+.of-op p{margin-top:16px;font-size:15.5px;max-width:34ch}
+.of-op p.pl{margin-top:auto;padding-top:22px;font-size:12.5px}
+.of-op.rec b,.of-op.rec .pr{color:#fff}.of-op.rec p{color:rgba(255,255,255,.82)}.of-op.rec p.pl{color:rgba(255,255,255,.7)}
+.of-tabs{position:relative;display:flex;width:fit-content;max-width:100%;margin:0 auto clamp(30px,3.4vw,44px);padding:5px;border-radius:999px;background:var(--papel)}
+.of-tabs::before{content:"";position:absolute;top:5px;bottom:5px;left:0;width:var(--w,0px);transform:translateX(var(--x,0px));border-radius:999px;background:var(--bosque);transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1)}
+.of-tabs button{position:relative;z-index:1;border:0;background:none;cursor:pointer;white-space:nowrap;font:500 15px/1 "DM Sans",system-ui,sans-serif;padding:12px 20px;border-radius:999px;color:var(--bosque);transition:color .3s}
+.of-tabs button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:11px 22px 10px}
+.of-tabs button small{font:400 11.5px/1 var(--mono);letter-spacing:.02em;opacity:.72}
+.of-tabs button[aria-selected="true"]{color:#fff}
+.of-tabs button:focus-visible{outline:2px solid var(--bosque);outline-offset:2px}
+.ofer.tabs .of-col{display:none;margin-top:0}.ofer.tabs .of-col.on{display:grid}
+.ofer.tabs .of-col h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ofer.tabs .of-col.on .of-op{animation:ofIn .55s cubic-bezier(.2,.7,.2,1) both}
+.ofer.tabs .of-col.on .of-op:nth-of-type(2){animation-delay:.06s}.ofer.tabs .of-col.on .of-op:nth-of-type(3){animation-delay:.12s}
+@keyframes ofIn{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:760px){
+  .of-col{grid-template-columns:1fr}.of-op,.of-op.rec{min-height:0;margin:0}
+  .of-op p.pl{padding-top:16px}
+  .of-tabs button{font-size:13.5px;padding:10px 12px 9px}
+}
+@media(max-width:480px){
+  .of-tabs{width:100%}.of-tabs button{flex:1 1 auto;font-size:12.5px;padding:10px 5px 9px;letter-spacing:-.01em}.of-tabs button small{font-size:10px;letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce){.ofer.tabs .of-col.on .of-op{animation:none}.of-op,.of-tabs::before{transition:none}}
 @media(prefers-reduced-motion:reduce){.c3 .tel{transition:none}}
 </style>
 </head><body class="ap">
@@ -786,7 +829,7 @@ main{overflow-x:clip}
       <h2 id="ofer-t">Tú eliges hasta dónde <span class="ac">llegamos.</span></h2>
       <p class="lead">Precios sin IVA, cerrados antes de empezar. Los plazos son en días laborables y cuentan desde que aceptas el presupuesto y tenemos tus textos, fotos y accesos.</p>
     </div>
-    <div class="of-grid">
+    <div class="of-grid" data-desde="desde">
       <div class="of-col"><h3>La app o el software</h3>
         <div class="of-op"><div class="top"><b>Para tu equipo</b><span class="pr">3.000 €</span></div><p>Una herramienta para lo que hoy hacéis a mano: presupuestos, facturas o seguimiento.</p></div>
         <div class="of-op rec"><p class="rt">Recomendada</p><div class="top"><b>Para tu equipo y tus clientes</b><span class="pr">6.000 €</span></div><p>La herramienta y una app para que tus clientes la usen.</p></div>
@@ -895,6 +938,22 @@ catch(x){b.disabled=false;b.firstChild.textContent='Enviar';er.textContent='No s
   if(quieto) pasos.forEach(function(x){x.classList.add('on');});
   var tk=false; addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){pinta();tk=false;});}},{passive:true});
   addEventListener('resize',pinta); pinta();
+})();
+</script>
+<script>
+(function(){
+  var s=document.getElementById('opciones'); if(!s) return;
+  var cols=[].slice.call(s.querySelectorAll('.of-col')), g=s.querySelector('.of-grid'); if(!g||cols.length<2) return;
+  var tl=document.createElement('div'), bs=[], act=0; tl.className='of-tabs'; tl.setAttribute('role','tablist'); tl.setAttribute('aria-label',s.querySelector('.et').textContent);
+  function marca(){var b=bs[act]; tl.style.setProperty('--x',b.offsetLeft+'px'); tl.style.setProperty('--w',b.offsetWidth+'px');}
+  function sel(i,foco){act=i; cols.forEach(function(c,j){c.classList.toggle('on',j===i);}); bs.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false'); b.tabIndex=j===i?0:-1;}); marca(); if(foco) bs[i].focus();}
+  cols.forEach(function(c,i){var b=document.createElement('button'); b.type='button'; b.id='of-t'+i; b.setAttribute('role','tab'); b.setAttribute('aria-controls','of-p'+i); var n=document.createElement('span'), d=document.createElement('small'); n.textContent=c.querySelector('h3').textContent; d.textContent=(g.getAttribute('data-desde')||'')+' '+c.querySelector('.pr').textContent; b.appendChild(n); b.appendChild(d);
+    c.id='of-p'+i; c.setAttribute('role','tabpanel'); c.setAttribute('aria-labelledby',b.id);
+    b.addEventListener('click',function(){sel(i);});
+    b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(d){e.preventDefault(); sel((i+d+cols.length)%cols.length,true);}});
+    bs.push(b); tl.appendChild(b);});
+  g.parentNode.insertBefore(tl,g); s.classList.add('tabs'); sel(0);
+  addEventListener('resize',marca); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(marca);
 })();
 </script>
 <script src="/js/page-language-switch.js"></script><script src="/menu.js" defer></script>
