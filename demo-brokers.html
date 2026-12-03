@@ -25,12 +25,26 @@ h1,h2,h3,p{margin:0}
 .top .que{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
 .top .vuelta{font-size:14px;text-decoration:none;padding:9px 14px;border-radius:999px;border:1px solid rgba(0,72,51,.25)}
 
+/* arranque: la demo se abre en claro, sin recorrido */
+.intro{display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(1440px,calc(100% - 48px));margin:0 auto;padding:4px 0 14px}
+.intro h1{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.intro h1 em{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+.intro p{font-size:15px;color:var(--gris);margin-top:5px;line-height:1.4}
+.intro button{flex:none;border-radius:999px;padding:14px 22px;font-weight:500;font-size:15px;border:1px solid var(--bosque);background:var(--bosque);color:#fff;white-space:nowrap}
+body[data-modo="tour"] .intro button{background:transparent;color:var(--bosque);border-color:rgba(0,72,51,.3)}
+body[data-modo="inicio"] .guia{display:none}
+@media (min-width:1700px){.intro h1{font-size:clamp(26px,1.6vw,40px)}.intro p{font-size:clamp(15px,.9vw,20px)}.intro button{font-size:clamp(15px,.85vw,19px);padding:clamp(14px,.9vw,20px) clamp(22px,1.4vw,32px)}}
+
 /* escenario */
 .lienzo{flex:1;display:flex;justify-content:center;align-items:flex-start;padding-top:8px;overflow:hidden}
-.escena{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;width:1392px;flex:none;align-items:start;transform-origin:top center}
-.rot{display:flex;align-items:center;gap:10px;margin:0 0 10px 4px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
-.rot b{font-weight:500;color:var(--tinta)}
-.rot i{width:8px;height:8px;border-radius:50%;background:var(--l-vio)}
+.escena{display:grid;grid-template-columns:minmax(0,1fr) 402px;gap:20px;width:1440px;flex:none;align-items:stretch;transform-origin:top center}
+/* dos cajas numeradas: 1, el broker; 2, el cliente */
+.caja{border-radius:20px;padding:16px 18px 20px}
+.col-broker{background:var(--hielo)}
+.col-cliente{background:#ebe3d0}
+.rot{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:15px;color:var(--gris)}
+.rot b{font-weight:600;font-size:17px;letter-spacing:-.01em;color:var(--tinta)}
+.rot .num{flex:none;width:28px;height:28px;border-radius:8px;background:var(--bosque);color:#fff;display:grid;place-items:center;font:500 13px/1 var(--mono)}
 
 /* navegador del broker */
 .nav{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 30px 70px -40px rgba(20,20,60,.45),0 0 0 1px rgba(23,23,47,.06)}
@@ -198,7 +212,7 @@ h1,h2,h3,p{margin:0}
 
 
 /* tour guiado (wizard) en ordenador */
-.foco{position:fixed;z-index:34;border-radius:16px;pointer-events:none;box-shadow:0 0 0 9999px rgba(8,10,28,.42),0 0 0 3px rgba(255,255,255,.9);opacity:0;transition:left .4s cubic-bezier(.2,.7,.2,1),top .4s cubic-bezier(.2,.7,.2,1),width .4s,height .4s,opacity .3s}
+.foco{position:fixed;z-index:34;border-radius:16px;pointer-events:none;box-shadow:0 0 0 9999px rgba(8,10,28,.3),0 0 0 3px rgba(255,255,255,.9);opacity:0;transition:left .4s cubic-bezier(.2,.7,.2,1),top .4s cubic-bezier(.2,.7,.2,1),width .4s,height .4s,opacity .3s}
 .foco.on{opacity:1}
 .tour{position:fixed;z-index:36;width:330px;background:#fff;color:var(--tinta);border-radius:18px;padding:18px 20px 16px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
 .tour.on{opacity:1;transform:none;pointer-events:auto}
@@ -230,6 +244,15 @@ h1,h2,h3,p{margin:0}
 @media (max-width:1000px){
   .lienzo{display:block;padding:0}
   .escena{grid-template-columns:1fr;padding:0 14px;width:auto}
+  .caja{padding:12px 8px 12px;border-radius:16px}
+  .rot{margin-left:4px}
+  .cont .fila{flex-wrap:wrap}
+  .cont h1{font-size:28px}
+  .intro{width:auto;margin:0;padding:0 14px 12px;gap:12px}
+  .intro h1{font-size:19px}
+  .intro p{display:none}
+  .intro button{padding:11px 16px;font-size:14px}
+  body[data-modo="tour"] .intro h1{font-size:15px;font-weight:500}
   .app{height:auto}
   .movil{height:640px}
   .pestanas{display:flex;gap:6px;padding:0 14px 12px;width:100%}
@@ -250,28 +273,34 @@ h1,h2,h3,p{margin:0}
   .texto p{display:none}
   .texto h2{font-size:17px}
   .flechas button{padding:12px 18px}
-  .rot{font-size:10.5px}
+  .rot{font-size:13.5px;margin-bottom:10px}
+  .rot b{font-size:15px}
   .flechas{justify-content:space-between}
   .top .que{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-v="broker">
+<body data-v="broker" data-modo="inicio">
 <header class="top">
   <a class="logo" href="/" aria-label="amable">amable<i></i></a>
   <span class="que">Demo · Portal de clientes para brokers · Broker, clientes y ofertas inventados</span>
   <a class="vuelta" href="/brokers-hipotecarios">Volver a la página</a>
 </header>
 
+<section class="intro" id="intro">
+  <div><h1>Un portal, dos <em>pantallas.</em></h1><p>La del broker y la de su cliente. Míralas con calma o sigue un expediente de principio a fin, en 8 pasos.</p></div>
+  <button type="button" id="empezar">Ver el recorrido →</button>
+</section>
+
 <div class="pestanas" role="tablist" aria-label="Qué vista ver">
-  <button type="button" data-ver="broker" class="on" role="tab" aria-selected="true">Lo que ve Light</button>
-  <button type="button" data-ver="cliente" role="tab" aria-selected="false">Lo que ven Ferrán y Carlota</button>
+  <button type="button" data-ver="broker" class="on" role="tab" aria-selected="true">1 · El broker</button>
+  <button type="button" data-ver="cliente" role="tab" aria-selected="false">2 · El cliente</button>
 </div>
 
 <div class="lienzo" id="lienzo"><main class="escena" id="escena">
-  <section class="col-broker" aria-label="Lo que ve el broker">
-    <p class="rot"><i></i><b>Lo que ve Light</b> · el broker, en su ordenador</p>
+  <section class="col-broker caja" aria-label="Lo que ve el broker">
+    <p class="rot"><span class="num">1</span><b>Lo que ve el broker</b> en su ordenador</p>
     <div class="nav">
       <div class="nav-bar"><i></i><i></i><i></i><span>clientes.light.es/panel</span></div>
       <div class="app">
@@ -289,8 +318,8 @@ h1,h2,h3,p{margin:0}
     </div>
   </section>
 
-  <section class="col-cliente cliente" aria-label="Lo que ven los clientes">
-    <p class="rot"><i></i><b>Lo que ven Ferrán y Carlota</b> · en su móvil</p>
+  <section class="col-cliente cliente caja" aria-label="Lo que ven los clientes">
+    <p class="rot"><span class="num">2</span><b>Lo que ve el cliente</b> en su móvil</p>
     <div class="movil"><div class="pant" id="cliente" aria-live="polite"></div></div>
   </section>
 </main></div>
@@ -392,6 +421,9 @@ h1,h2,h3,p{margin:0}
      c:function(){return tel(cab()+'<div class="fiesta"><div class="llave"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5a3ee6" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></div><h2 class="c-h">¡Enhorabuena, ya tenéis casa!</h2><p class="c-p">Firmado el 1 de diciembre. Todos vuestros documentos y la escritura quedan aquí guardados.</p></div><div class="c-tarj">'+lineaTiempo(5)+'</div><button type="button" class="c-btn sec">Valorar a Light</button>');}}
   ];
 
+  // Al abrir no hay recorrido: se ven las dos pantallas en claro. El recorrido empieza al pedirlo.
+  var INICIO={b:function(){return PASOS[2].b();},c:function(){return PASOS[1].c().replace(/<button[^>]*data-sig>[^<]*<\/button>/,'');}};
+  var modo='inicio', TXT={ver:'Ver el recorrido →',salir:'Salir del recorrido'};
   var i=0, f=0, N=PASOS.length;
   var puntos=document.getElementById('puntos');
   puntos.innerHTML=PASOS.map(function(p,j){return '<button type="button" aria-label="Paso '+(j+1)+': '+p.t+'">'+(j+1)+'</button>';}).join('');
@@ -400,6 +432,7 @@ h1,h2,h3,p{margin:0}
   var tour=document.getElementById('tour'),foco=document.getElementById('foco');
   function guia(){return PASOS[i].g[f];}
   function pinta(){
+    if(modo==='inicio'){ B.innerHTML=INICIO.b(); C.innerHTML=INICIO.c(); B.scrollTop=0; tour.classList.remove('on'); foco.classList.remove('on'); return; }
     var p=PASOS[i], h=f>0;
     B.innerHTML=p.b(h); C.innerHTML=p.c(h);
     document.getElementById('g-n').textContent='Paso '+(i+1)+' de '+N;
@@ -420,7 +453,7 @@ h1,h2,h3,p{margin:0}
     setTimeout(coloca,60); setTimeout(coloca,520);
   }
   function coloca(){
-    if(fin.classList.contains('on')||innerWidth<=1000) return;
+    if(modo==='inicio'||fin.classList.contains('on')||innerWidth<=1000) return;
     var g=guia(), el=document.querySelector(g.sel); if(!el) return;
     var cu=el.closest('.cuerpo,.cont'); if(cu){ var cr=cu.getBoundingClientRect(), er=el.getBoundingClientRect(); if(er.bottom>cr.bottom-8||er.top<cr.top+8){ var y0=scrollY; el.scrollIntoView({block:'center'}); scrollTo(0,y0); } }
     var r=el.getBoundingClientRect(), m=8;
@@ -453,16 +486,19 @@ h1,h2,h3,p{margin:0}
   document.getElementById('t-sig').addEventListener('click',sigue);
   document.getElementById('t-ant').addEventListener('click',atras);
   pb.forEach(function(b,j){b.addEventListener('click',function(){i=j;f=0;pinta();});});
-  document.getElementById('otra').addEventListener('click',function(){fin.classList.remove('on');i=0;f=0;pinta();});
-  addEventListener('keydown',function(e){ if(fin.classList.contains('on')){ if(e.key==='Escape') fin.classList.remove('on'); return; } if(e.key==='ArrowRight') sigue(); if(e.key==='ArrowLeft') atras(); });
+  var bEmp=document.getElementById('empezar');
+  function pon(m){ modo=m; document.body.dataset.modo=m; bEmp.textContent= m==='tour'?TXT.salir:TXT.ver; i=0; f=0; ajusta(); pinta(); }
+  bEmp.addEventListener('click',function(){ pon(modo==='tour'?'inicio':'tour'); });
+  document.getElementById('otra').addEventListener('click',function(){fin.classList.remove('on');pon('tour');});
+  addEventListener('keydown',function(e){ if(fin.classList.contains('on')){ if(e.key==='Escape') fin.classList.remove('on'); return; } if(modo==='inicio') return; if(e.key==='Escape'){ pon('inicio'); return; } if(e.key==='ArrowRight') sigue(); if(e.key==='ArrowLeft') atras(); });
   [].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(b){b.addEventListener('click',function(){document.body.dataset.v=b.dataset.ver;[].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b);});});});
-  var lz=document.getElementById('lienzo'),es=document.getElementById('escena');
+  var lz=document.getElementById('lienzo'),es=document.getElementById('escena'),intro=document.getElementById('intro');
   function ajusta(){
-    if(innerWidth<=1000){es.style.transform='';lz.style.height='';return;}
-    var arriba=document.querySelector('.top').offsetHeight, abajo=document.querySelector('.guia').offsetHeight;
+    if(innerWidth<=1000){es.style.transform='';lz.style.height='';intro.style.width='';return;}
+    var arriba=document.querySelector('.top').offsetHeight+intro.offsetHeight, abajo=document.querySelector('.guia').offsetHeight;
     var alto=es.offsetHeight, hueco=innerHeight-arriba-abajo-40;
-    var esc=Math.min((innerWidth-48)/1392, hueco/alto); esc=Math.max(esc,.55);
-    es.style.transform='scale('+esc+')'; lz.style.height=Math.ceil(alto*esc+16)+'px';
+    var esc=Math.min((innerWidth-48)/1440, hueco/alto); esc=Math.max(esc,.55);
+    es.style.transform='scale('+esc+')'; lz.style.height=Math.ceil(alto*esc+16)+'px'; intro.style.width=Math.round(1440*esc)+'px';
   }
   addEventListener('resize',function(){ajusta();coloca();});
   pinta(); ajusta();
