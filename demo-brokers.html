@@ -181,6 +181,28 @@ body[data-modo="inicio"] .guia{display:none}
 .fiesta{text-align:center;padding-top:30px}
 .fiesta .llave{width:84px;height:84px;border-radius:26px;background:var(--l-lav);display:grid;place-items:center;margin:0 auto 6px}
 
+/* quién hace cada paso y cuánto tarda */
+.paso>div{flex:1;min-width:0}
+.paso .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:5px;font-size:12px;color:var(--l-gris)}
+.quien{font-size:11.5px;font-weight:500;border-radius:99px;padding:2px 9px;background:#f1f1f4;color:var(--l-gris);white-space:nowrap}
+.quien.tu{background:var(--l-lav);color:var(--l-vio)}
+.tiempo{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.paso.pend .quien.tu{background:#f4f2fd;color:#9d8ff0}
+/* preguntar al broker */
+.c-cab{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.c-preg{border:1px solid var(--l-lin);background:#fff;border-radius:99px;font-size:12.5px;font-weight:500;padding:6px 12px;color:var(--l-vio);display:inline-flex;align-items:center;gap:6px}
+.velo{position:absolute;inset:0;z-index:6;background:rgba(23,23,47,.28)}
+.hoja{position:absolute;z-index:7;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:20px 20px 30px;box-shadow:0 -20px 50px -14px rgba(20,20,60,.4);animation:sube .45s cubic-bezier(.2,.7,.2,1)}
+.h-txt{border:1px solid var(--l-lin);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.4;margin-top:10px;background:#fcfcfe}
+.h-txt.mia{background:var(--l-vio);border-color:var(--l-vio);color:#fff;border-radius:16px 16px 4px 16px;margin-left:28px}
+.h-nota{font-size:12.5px;color:var(--l-gris);margin-top:10px;line-height:1.4}
+.h-ok{display:flex;gap:8px;align-items:center;font-size:13.5px;margin-top:12px;color:var(--l-ok)}
+.h-ok i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--l-okf);display:grid;place-items:center;font-style:normal;font-size:11px}
+.lado a em[hidden]{display:none}
+.hilo{margin-top:20px}
+.hilo .msg{font-size:15px;line-height:1.45;margin-top:14px;padding:12px 14px;border-radius:4px 14px 14px 14px;background:var(--l-lav)}
+.avisos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
 /* barra de pasos */
 .guia{position:sticky;bottom:0;z-index:30;margin-top:16px;background:rgba(244,240,231,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(0,72,51,.12)}
 .guia-in{width:min(1440px,100%);margin:0 auto;padding:16px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
@@ -289,7 +311,7 @@ body[data-modo="inicio"] .guia{display:none}
 </header>
 
 <section class="intro" id="intro">
-  <div><h1>Un portal, dos <em>pantallas.</em></h1><p>La del broker y la de su cliente. Míralas con calma o sigue un expediente de principio a fin, en 8 pasos.</p></div>
+  <div><h1>Un portal, dos <em>pantallas.</em></h1><p>La del broker y la de su cliente. Míralas con calma o sigue un expediente de principio a fin, en 9 pasos.</p></div>
   <button type="button" id="empezar">Ver el recorrido →</button>
 </section>
 
@@ -306,7 +328,8 @@ body[data-modo="inicio"] .guia{display:none}
       <div class="app">
         <aside class="lado" aria-hidden="true">
           <p class="marca"><svg width="26" height="26" viewBox="0 0 26 26"><rect width="26" height="26" rx="8" fill="#5a3ee6"/><path d="M13 5v4M13 17v4M5 13h4M17 13h4M7.3 7.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 7.3l-2.8 2.8M10.1 15.9l-2.8 2.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>Light</p>
-          <a class="on" href="#">Expedientes <em id="n-exp">4</em></a>
+          <a class="on" href="#" id="l-exp">Expedientes <em id="n-exp">4</em></a>
+          <a href="#" id="l-msj">Mensajes <em id="n-msj" hidden>1</em></a>
           <a href="#">Clientes</a>
           <a href="#">Bancos</a>
           <a href="#">Documentos</a>
@@ -358,10 +381,14 @@ body[data-modo="inicio"] .guia{display:none}
   function logo(slug,n){return '<img class="blogo" src="/img/demo-brokers/'+slug+'.webp" alt="'+n+'" width="28" height="28">';}
   function barra(n,t,ok){return '<div class="prog"><div class="barra'+(ok?' okb':'')+'"><i style="width:'+Math.round(n/t*100)+'%"></i></div>'+n+' de '+t+' documentos</div>';}
   function tel(cuerpo,extra){return '<div class="isla"></div><div class="franjas"></div><div class="estado-bar"><span>9:41</span><span>●●● ▮</span></div>'+(extra||'')+'<div class="cuerpo entra">'+cuerpo+'</div>';}
-  function cab(){return '<p class="c-marca">'+LOGO+'Light</p>';}
+  var RELOJ='<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><circle cx="6" cy="6" r="4.6"/><path d="M6 3.6V6l1.6 1"/></svg>', BOCA='<svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2 2.5h9v6H6L3.5 11V8.5H2z"/></svg>';
+  function cab(){return '<div class="c-cab"><p class="c-marca">'+LOGO+'Light</p><button type="button" class="c-preg" data-preg>'+BOCA+'Preguntar</button></div>';}
+  // Preguntar al broker: la hoja del móvil y la bandeja del panel
+  function hoja(env,tour){return '<div class="velo"></div><div class="hoja"><p class="k">Pregunta a Light</p><div class="h-txt'+(env?' mia':'')+'">'+(tour?'¿Sabéis ya algo de los bancos? Es por avisar a los vendedores.':'¿Las nóminas pueden ir en foto o tienen que ser PDF?')+'</div>'+(env?'<p class="h-ok"><i>✓</i>Enviada. Os avisamos en cuanto Lucía conteste.</p>'+(tour?'':'<button type="button" class="c-btn sec" data-cierra>Cerrar</button>'):'<p class="h-nota">Os contesta Lucía aquí mismo, sin llamadas ni WhatsApp.</p><button type="button" class="c-btn" '+(tour?'data-sig':'data-env')+'>Enviar</button>')+'</div>';}
+  function mensajes(hay,tour){return '<h1>Mensajes</h1><p class="sub">Las preguntas de tus clientes, junto a su expediente.</p>'+(hay?'<div class="tarjeta hilo entra"><div class="fila"><div><b style="font-weight:500">Ferrán Soler y Carlota Vidal</b><p class="sub" style="margin-top:2px">'+(tour?'Primera vivienda · Estudio en los bancos':'Primera vivienda · 272.000 €')+'</p></div><span class="pill vio">Nueva · ahora</span></div><p class="msg">'+(tour?'¿Sabéis ya algo de los bancos? Es por avisar a los vendedores.':'¿Las nóminas pueden ir en foto o tienen que ser PDF?')+'</p><div class="campo" style="margin-top:16px"><label>Tu respuesta</label><div>'+(tour?'Hola, Ferrán. Santander y CaixaBank ya lo están estudiando; ING lo recibió ayer. Lo normal es tener respuesta esta semana.':'Hola, Ferrán. En foto vale si se lee todo bien. Si falta algo, os aviso desde aquí.')+'</div></div><div class="fila" style="margin-top:14px;justify-content:flex-end"><button type="button" class="btn">Responder</button></div></div>':'<div class="tarjeta hilo"><p class="sub" style="margin:0">No hay preguntas nuevas.</p></div>')+'<div class="tarjeta" id="avisos" style="margin-top:16px"><p class="k">Avísame de los mensajes nuevos</p><div class="avisos"><span class="pill ok">✓ En el panel</span><span class="pill ok">✓ Por correo</span><span class="pill gr">WhatsApp del despacho · apagado</span></div><p class="sub" style="font-size:13px;margin-top:10px">Tus clientes escriben siempre desde su portal: no ven tu número.</p></div>';}
   function lineaTiempo(i){
-    var p=[['Documentos','Subís vuestros papeles'],['Estudio en los bancos','Lo pedimos a 3 bancos'],['Ofertas','Elegís la que os encaja'],['Oferta vinculante','10 días para revisarla'],['Firma en notaría','Y las llaves']];
-    return '<div class="pasos">'+p.map(function(x,j){var c=j<i?'ok':(j===i?'ahora':'pend');return '<div class="paso '+c+'"><i>'+(j<i?OK:'')+'</i><div><b>'+x[0]+'</b><small>'+x[1]+'</small></div></div>';}).join('')+'</div>';
+    var p=[['Documentos','Subís vuestros papeles',1,'Vosotros','Lo normal, 1 semana'],['Estudio en los bancos','Lo presentamos a 3 bancos',0,'Light y los bancos','De 1 a 2 semanas'],['Ofertas','Elegís la que os encaja',1,'Vosotros','Cuando lo tengáis claro'],['Oferta vinculante','Tasación y 10 días para revisarla',0,'El banco','Unas 2 semanas'],['Firma en notaría','Y las llaves',0,'Todos','Una mañana']];
+    return '<div class="pasos">'+p.map(function(x,j){var c=j<i?'ok':(j===i?'ahora':'pend');return '<div class="paso '+c+'"><i>'+(j<i?OK:'')+'</i><div><b>'+x[0]+'</b><small>'+x[1]+'</small><span class="meta"><span class="quien'+(x[2]?' tu':'')+'">'+x[3]+'</span><span class="tiempo">'+RELOJ+x[4]+'</span></span></div></div>';}).join('')+'</div>';
   }
   var DOCS=[['DNI','Ferrán'],['DNI','Carlota'],['3 últimas nóminas','Ferrán'],['3 últimas nóminas','Carlota'],['Vida laboral','Ferrán'],['Vida laboral','Carlota'],['Declaración de la renta','Ferrán'],['Declaración de la renta','Carlota'],['Contrato de arras','Los dos'],['Extractos del banco (6 meses)','Los dos']];
   function listaB(faltan){return '<div class="docs">'+DOCS.map(function(d,j){var f=faltan.indexOf(j)>-1;return '<div class="doc'+(f?' falta':'')+'"><span class="ic">'+(f?'!':OK)+'</span><span>'+d[0]+' <small>· '+d[1]+'</small></span>'+(f?'<span class="pill am">Falta</span>':'<small>Revisado</small>')+'</div>';}).join('')+'</div>';}
@@ -399,6 +426,10 @@ body[data-modo="inicio"] .guia{display:none}
      g:[{sel:'#broker .bancos',lado:'abajo',t:'A los bancos',x:'Con los 10 papeles, Light envía el expediente a 3 bancos. Ferrán y Carlota ven que está en estudio y que no tienen que hacer nada.'}],
      b:function(){return detCab('Estudio en los bancos')+'<div class="tarjeta" style="margin-top:18px"><div class="fila"><p class="k">Documentos</p><span class="pill ok">10 de 10 · completos</span></div><div style="margin-top:12px">'+barra(10,10,true)+'</div></div><div class="bancos entra">'+[['Santander','santander'],['CaixaBank','caixabank'],['ING','ing']].map(function(x){var n=x[0];return '<div class="banco"><div class="fila"><b class="bn">'+logo(x[1],n)+n+'</b><span class="pill gr">Enviado hoy</span></div><p>Esperando respuesta</p></div>';}).join('')+'</div>'+'<div class="toast"><i>✓</i>Expediente enviado a 3 bancos</div>';},
      c:function(){return tel(cab()+'<h2 class="c-h">Lo estamos estudiando con 3 bancos</h2><p class="c-p">Ya tenemos todo. Ahora no tenéis que hacer nada: os avisamos en cuanto respondan.</p><div class="c-tarj">'+lineaTiempo(1)+'</div>');}},
+    {t:'Una duda mientras esperan',p:'En vez de llamar o escribir por WhatsApp, preguntan desde el portal. A Light le llega al panel, junto al expediente.',msj:1,
+     g:[{sel:'#cliente [data-sig]',lado:'izq',t:'Una duda mientras esperan',x:'En vez de llamar, preguntan desde su portal. Pulsa «Enviar».',accion:1},{sel:'#broker .hilo',lado:'abajo',t:'Llega al panel, con su expediente',x:'Light la ve junto al expediente y contesta desde aquí, sin buscar entre chats.'},{sel:'#avisos',lado:'arriba',t:'Y elige cómo le avisan',x:'En el panel, por correo o en el WhatsApp del despacho. El cliente escribe desde su portal y no ve su número.'}],
+     b:function(h){return h?mensajes(true,true):PASOS[4].b().replace(/<div class="toast">.*<\/div>$/,'');},
+     c:function(h){return PASOS[4].c().replace('<div class="cuerpo',hoja(h,true)+'<div class="cuerpo');}},
     {t:'Llegan las ofertas',p:'Light compara las respuestas y comparte las dos mejores. Los clientes las ven explicadas en claro y eligen desde el móvil. (Ofertas inventadas: no son reales de estos bancos.)',
      g:[{sel:'#cliente [data-sig]',lado:'izq',t:'Llegan las ofertas',x:'Light comparte las dos mejores, explicadas en claro. Pulsa «Elegimos la fija». (Ofertas inventadas para la demo.)'}],
      b:function(){return detCab('Ofertas')+'<div class="bancos">'+
@@ -423,6 +454,17 @@ body[data-modo="inicio"] .guia{display:none}
 
   // Al abrir no hay recorrido: se ven las dos pantallas en claro. El recorrido empieza al pedirlo.
   var INICIO={b:function(){return PASOS[2].b();},c:function(){return PASOS[1].c().replace(/<button[^>]*data-sig>[^<]*<\/button>/,'');}};
+  var msgs=0, lExp=document.getElementById('l-exp'), lMsj=document.getElementById('l-msj'), nMsj=document.getElementById('n-msj');
+  function lado(v){ lExp.classList.toggle('on',v!=='msj'); lMsj.classList.toggle('on',v==='msj'); nMsj.hidden=!(msgs||v==='msj'); }
+  function cierraHoja(){ [].slice.call(C.querySelectorAll('.velo,.hoja')).forEach(function(e){e.remove();}); }
+  function abreHoja(env){ cierraHoja(); C.insertAdjacentHTML('beforeend',hoja(env,false));
+    var e=C.querySelector('[data-env]'), x=C.querySelector('[data-cierra]');
+    if(e) e.addEventListener('click',function(){ msgs=1; abreHoja(true); lado('exp'); var t0=B.querySelector('.toast'); if(t0) t0.remove(); B.insertAdjacentHTML('beforeend','<div class="toast"><i>✓</i>Nueva pregunta de Ferrán y Carlota</div>'); });
+    if(x) x.addEventListener('click',cierraHoja);
+    C.querySelector('.velo').addEventListener('click',cierraHoja); }
+  function engancha(){ [].slice.call(C.querySelectorAll('[data-preg]')).forEach(function(el){el.addEventListener('click',function(){abreHoja(false);});}); }
+  lMsj.addEventListener('click',function(e){ e.preventDefault(); tour.classList.remove('on'); foco.classList.remove('on'); B.innerHTML=mensajes(msgs>0); B.scrollTop=0; lado('msj'); nMsj.hidden=!msgs; });
+  lExp.addEventListener('click',function(e){ e.preventDefault(); pinta(); });
   var modo='inicio', TXT={ver:'Ver el recorrido →',salir:'Salir del recorrido'};
   var i=0, f=0, N=PASOS.length;
   var puntos=document.getElementById('puntos');
@@ -432,9 +474,9 @@ body[data-modo="inicio"] .guia{display:none}
   var tour=document.getElementById('tour'),foco=document.getElementById('foco');
   function guia(){return PASOS[i].g[f];}
   function pinta(){
-    if(modo==='inicio'){ B.innerHTML=INICIO.b(); C.innerHTML=INICIO.c(); B.scrollTop=0; tour.classList.remove('on'); foco.classList.remove('on'); return; }
+    if(modo==='inicio'){ B.innerHTML=INICIO.b(); C.innerHTML=INICIO.c(); B.scrollTop=0; lado('exp'); engancha(); tour.classList.remove('on'); foco.classList.remove('on'); return; }
     var p=PASOS[i], h=f>0;
-    B.innerHTML=p.b(h); C.innerHTML=p.c(h);
+    B.innerHTML=p.b(h); C.innerHTML=p.c(h); lado(p.msj&&h?'msj':'exp'); engancha();
     document.getElementById('g-n').textContent='Paso '+(i+1)+' de '+N;
     document.getElementById('g-t').textContent=p.t;
     document.getElementById('g-p').textContent=p.p;
@@ -487,7 +529,7 @@ body[data-modo="inicio"] .guia{display:none}
   document.getElementById('t-ant').addEventListener('click',atras);
   pb.forEach(function(b,j){b.addEventListener('click',function(){i=j;f=0;pinta();});});
   var bEmp=document.getElementById('empezar');
-  function pon(m){ modo=m; document.body.dataset.modo=m; bEmp.textContent= m==='tour'?TXT.salir:TXT.ver; i=0; f=0; ajusta(); pinta(); }
+  function pon(m){ modo=m; msgs=0; document.body.dataset.modo=m; bEmp.textContent= m==='tour'?TXT.salir:TXT.ver; i=0; f=0; ajusta(); pinta(); }
   bEmp.addEventListener('click',function(){ pon(modo==='tour'?'inicio':'tour'); });
   document.getElementById('otra').addEventListener('click',function(){fin.classList.remove('on');pon('tour');});
   addEventListener('keydown',function(e){ if(fin.classList.contains('on')){ if(e.key==='Escape') fin.classList.remove('on'); return; } if(modo==='inicio') return; if(e.key==='Escape'){ pon('inicio'); return; } if(e.key==='ArrowRight') sigue(); if(e.key==='ArrowLeft') atras(); });

@@ -181,6 +181,28 @@ body[data-modo="inicio"] .guia{display:none}
 .fiesta{text-align:center;padding-top:30px}
 .fiesta .llave{width:84px;height:84px;border-radius:26px;background:var(--l-lav);display:grid;place-items:center;margin:0 auto 6px}
 
+/* quién hace cada paso y cuánto tarda */
+.paso>div{flex:1;min-width:0}
+.paso .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:5px;font-size:12px;color:var(--l-gris)}
+.quien{font-size:11.5px;font-weight:500;border-radius:99px;padding:2px 9px;background:#f1f1f4;color:var(--l-gris);white-space:nowrap}
+.quien.tu{background:var(--l-lav);color:var(--l-vio)}
+.tiempo{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.paso.pend .quien.tu{background:#f4f2fd;color:#9d8ff0}
+/* preguntar al broker */
+.c-cab{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.c-preg{border:1px solid var(--l-lin);background:#fff;border-radius:99px;font-size:12.5px;font-weight:500;padding:6px 12px;color:var(--l-vio);display:inline-flex;align-items:center;gap:6px}
+.velo{position:absolute;inset:0;z-index:6;background:rgba(23,23,47,.28)}
+.hoja{position:absolute;z-index:7;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:20px 20px 30px;box-shadow:0 -20px 50px -14px rgba(20,20,60,.4);animation:sube .45s cubic-bezier(.2,.7,.2,1)}
+.h-txt{border:1px solid var(--l-lin);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.4;margin-top:10px;background:#fcfcfe}
+.h-txt.mia{background:var(--l-vio);border-color:var(--l-vio);color:#fff;border-radius:16px 16px 4px 16px;margin-left:28px}
+.h-nota{font-size:12.5px;color:var(--l-gris);margin-top:10px;line-height:1.4}
+.h-ok{display:flex;gap:8px;align-items:center;font-size:13.5px;margin-top:12px;color:var(--l-ok)}
+.h-ok i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--l-okf);display:grid;place-items:center;font-style:normal;font-size:11px}
+.lado a em[hidden]{display:none}
+.hilo{margin-top:20px}
+.hilo .msg{font-size:15px;line-height:1.45;margin-top:14px;padding:12px 14px;border-radius:4px 14px 14px 14px;background:var(--l-lav)}
+.avisos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
 /* barra de pasos */
 .guia{position:sticky;bottom:0;z-index:30;margin-top:16px;background:rgba(244,240,231,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(0,72,51,.12)}
 .guia-in{width:min(1440px,100%);margin:0 auto;padding:16px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
@@ -289,7 +311,7 @@ body[data-modo="inicio"] .guia{display:none}
 </header>
 
 <section class="intro" id="intro">
-  <div><h1>One portal, two <em>screens.</em></h1><p>The broker's and their client's. Look around, or follow one case from start to finish, in 8 steps.</p></div>
+  <div><h1>One portal, two <em>screens.</em></h1><p>The broker's and their client's. Look around, or follow one case from start to finish, in 9 steps.</p></div>
   <button type="button" id="empezar">Take the tour →</button>
 </section>
 
@@ -306,7 +328,8 @@ body[data-modo="inicio"] .guia{display:none}
       <div class="app">
         <aside class="lado" aria-hidden="true">
           <p class="marca"><svg width="26" height="26" viewBox="0 0 26 26"><rect width="26" height="26" rx="8" fill="#5a3ee6"/><path d="M13 5v4M13 17v4M5 13h4M17 13h4M7.3 7.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 7.3l-2.8 2.8M10.1 15.9l-2.8 2.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>Light</p>
-          <a class="on" href="#">Cases <em id="n-exp">4</em></a>
+          <a class="on" href="#" id="l-exp">Cases <em id="n-exp">4</em></a>
+          <a href="#" id="l-msj">Messages <em id="n-msj" hidden>1</em></a>
           <a href="#">Clients</a>
           <a href="#">Banks</a>
           <a href="#">Documents</a>
@@ -358,10 +381,14 @@ body[data-modo="inicio"] .guia{display:none}
   function logo(slug,n){return '<img class="blogo" src="/img/demo-brokers/'+slug+'.webp" alt="'+n+'" width="28" height="28">';}
   function barra(n,t,ok){return '<div class="prog"><div class="barra'+(ok?' okb':'')+'"><i style="width:'+Math.round(n/t*100)+'%"></i></div>'+n+' of '+t+' documents</div>';}
   function tel(cuerpo,extra){return '<div class="isla"></div><div class="franjas"></div><div class="estado-bar"><span>9:41</span><span>●●● ▮</span></div>'+(extra||'')+'<div class="cuerpo entra">'+cuerpo+'</div>';}
-  function cab(){return '<p class="c-marca">'+LOGO+'Light</p>';}
+  var RELOJ='<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><circle cx="6" cy="6" r="4.6"/><path d="M6 3.6V6l1.6 1"/></svg>', BOCA='<svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2 2.5h9v6H6L3.5 11V8.5H2z"/></svg>';
+  function cab(){return '<div class="c-cab"><p class="c-marca">'+LOGO+'Light</p><button type="button" class="c-preg" data-preg>'+BOCA+'Ask</button></div>';}
+  // Preguntar al broker: la hoja del móvil y la bandeja del panel
+  function hoja(env,tour){return '<div class="velo"></div><div class="hoja"><p class="k">Ask Light</p><div class="h-txt'+(env?' mia':'')+'">'+(tour?'Any news from the banks yet? We’d like to let the sellers know.':'Can the payslips be photos, or do they have to be PDFs?')+'</div>'+(env?'<p class="h-ok"><i>✓</i>Sent. We’ll let you know as soon as Lucía answers.</p>'+(tour?'':'<button type="button" class="c-btn sec" data-cierra>Close</button>'):'<p class="h-nota">Lucía answers you right here, no calls or WhatsApp.</p><button type="button" class="c-btn" '+(tour?'data-sig':'data-env')+'>Send</button>')+'</div>';}
+  function mensajes(hay,tour){return '<h1>Messages</h1><p class="sub">Your clients’ questions, next to their case.</p>'+(hay?'<div class="tarjeta hilo entra"><div class="fila"><div><b style="font-weight:500">Ferrán Soler and Carlota Vidal</b><p class="sub" style="margin-top:2px">'+(tour?'First home · With the banks':'First home · €272,000')+'</p></div><span class="pill vio">New · just now</span></div><p class="msg">'+(tour?'Any news from the banks yet? We’d like to let the sellers know.':'Can the payslips be photos, or do they have to be PDFs?')+'</p><div class="campo" style="margin-top:16px"><label>Your reply</label><div>'+(tour?'Hi Ferrán. Santander and CaixaBank are already looking at it; ING received it yesterday. We’d normally hear back this week.':'Hi Ferrán. Photos are fine as long as everything is legible. If anything is missing, I’ll let you know from here.')+'</div></div><div class="fila" style="margin-top:14px;justify-content:flex-end"><button type="button" class="btn">Reply</button></div></div>':'<div class="tarjeta hilo"><p class="sub" style="margin:0">No new questions.</p></div>')+'<div class="tarjeta" id="avisos" style="margin-top:16px"><p class="k">Notify me about new messages</p><div class="avisos"><span class="pill ok">✓ In the panel</span><span class="pill ok">✓ By email</span><span class="pill gr">Office WhatsApp · off</span></div><p class="sub" style="font-size:13px;margin-top:10px">Your clients always write from their portal: they never see your number.</p></div>';}
   function lineaTiempo(i){
-    var p=[['Documents','You upload your papers'],['With the banks','We ask 3 banks'],['Offers','You choose the one that fits'],['Binding offer','10 days to review it'],['Signing at the notary','And the keys']];
-    return '<div class="pasos">'+p.map(function(x,j){var c=j<i?'ok':(j===i?'ahora':'pend');return '<div class="paso '+c+'"><i>'+(j<i?OK:'')+'</i><div><b>'+x[0]+'</b><small>'+x[1]+'</small></div></div>';}).join('')+'</div>';
+    var p=[['Documents','You upload your papers',1,'You','Usually 1 week'],['With the banks','We take it to 3 banks',0,'Light and the banks','1 to 2 weeks'],['Offers','You choose the one that fits',1,'You','Whenever you’re sure'],['Binding offer','Valuation and 10 days to review it',0,'The bank','About 2 weeks'],['Signing at the notary','And the keys',0,'Everyone','One morning']];
+    return '<div class="pasos">'+p.map(function(x,j){var c=j<i?'ok':(j===i?'ahora':'pend');return '<div class="paso '+c+'"><i>'+(j<i?OK:'')+'</i><div><b>'+x[0]+'</b><small>'+x[1]+'</small><span class="meta"><span class="quien'+(x[2]?' tu':'')+'">'+x[3]+'</span><span class="tiempo">'+RELOJ+x[4]+'</span></span></div></div>';}).join('')+'</div>';
   }
   var DOCS=[['ID card (DNI)','Ferrán'],['ID card (DNI)','Carlota'],['Last 3 payslips','Ferrán'],['Last 3 payslips','Carlota'],['Employment record','Ferrán'],['Employment record','Carlota'],['Tax return','Ferrán'],['Tax return','Carlota'],['Deposit contract (arras)','Both'],['Bank statements (6 months)','Both']];
   function listaB(faltan){return '<div class="docs">'+DOCS.map(function(d,j){var f=faltan.indexOf(j)>-1;return '<div class="doc'+(f?' falta':'')+'"><span class="ic">'+(f?'!':OK)+'</span><span>'+d[0]+' <small>· '+d[1]+'</small></span>'+(f?'<span class="pill am">Missing</span>':'<small>Checked</small>')+'</div>';}).join('')+'</div>';}
@@ -399,6 +426,10 @@ body[data-modo="inicio"] .guia{display:none}
      g:[{sel:'#broker .bancos',lado:'abajo',t:'Off to the banks',x:'With all 10 papers, Light sends the case to 3 banks. Ferrán and Carlota see it’s being reviewed and that they don’t need to do anything.'}],
      b:function(){return detCab('With the banks')+'<div class="tarjeta" style="margin-top:18px"><div class="fila"><p class="k">Documents</p><span class="pill ok">10 of 10 · complete</span></div><div style="margin-top:12px">'+barra(10,10,true)+'</div></div><div class="bancos entra">'+[['Santander','santander'],['CaixaBank','caixabank'],['ING','ing']].map(function(x){var n=x[0];return '<div class="banco"><div class="fila"><b class="bn">'+logo(x[1],n)+n+'</b><span class="pill gr">Sent today</span></div><p>Waiting for a reply</p></div>';}).join('')+'</div>'+'<div class="toast"><i>✓</i>Case sent to 3 banks</div>';},
      c:function(){return tel(cab()+'<h2 class="c-h">We’re reviewing it with 3 banks</h2><p class="c-p">We have everything. You don’t need to do anything now: we’ll let you know as soon as they reply.</p><div class="c-tarj">'+lineaTiempo(1)+'</div>');}},
+    {t:'A question while they wait',p:'Instead of calling or sending a WhatsApp, they ask from the portal. Light gets it in the panel, next to the case.',msj:1,
+     g:[{sel:'#cliente [data-sig]',lado:'izq',t:'A question while they wait',x:'Instead of calling, they ask from their portal. Press “Send”.',accion:1},{sel:'#broker .hilo',lado:'abajo',t:'It lands in the panel, with their case',x:'Light sees it next to the case and answers from here, without digging through chats.'},{sel:'#avisos',lado:'arriba',t:'And chooses how to be notified',x:'In the panel, by email or on the office WhatsApp. The client writes from their portal and never sees the number.'}],
+     b:function(h){return h?mensajes(true,true):PASOS[4].b().replace(/<div class="toast">.*<\/div>$/,'');},
+     c:function(h){return PASOS[4].c().replace('<div class="cuerpo',hoja(h,true)+'<div class="cuerpo');}},
     {t:'The offers arrive',p:'Light compares the replies and shares the two best. The clients see them explained plainly and choose from their phone. (Made-up offers: not real offers from these banks.)',
      g:[{sel:'#cliente [data-sig]',lado:'izq',t:'The offers arrive',x:'Light shares the two best, explained plainly. Press “We’ll take the fixed one”. (Offers made up for the demo.)'}],
      b:function(){return detCab('Offers')+'<div class="bancos">'+
@@ -423,6 +454,17 @@ body[data-modo="inicio"] .guia{display:none}
 
   // Al abrir no hay recorrido: se ven las dos pantallas en claro. El recorrido empieza al pedirlo.
   var INICIO={b:function(){return PASOS[2].b();},c:function(){return PASOS[1].c().replace(/<button[^>]*data-sig>[^<]*<\/button>/,'');}};
+  var msgs=0, lExp=document.getElementById('l-exp'), lMsj=document.getElementById('l-msj'), nMsj=document.getElementById('n-msj');
+  function lado(v){ lExp.classList.toggle('on',v!=='msj'); lMsj.classList.toggle('on',v==='msj'); nMsj.hidden=!(msgs||v==='msj'); }
+  function cierraHoja(){ [].slice.call(C.querySelectorAll('.velo,.hoja')).forEach(function(e){e.remove();}); }
+  function abreHoja(env){ cierraHoja(); C.insertAdjacentHTML('beforeend',hoja(env,false));
+    var e=C.querySelector('[data-env]'), x=C.querySelector('[data-cierra]');
+    if(e) e.addEventListener('click',function(){ msgs=1; abreHoja(true); lado('exp'); var t0=B.querySelector('.toast'); if(t0) t0.remove(); B.insertAdjacentHTML('beforeend','<div class="toast"><i>✓</i>New question from Ferrán and Carlota</div>'); });
+    if(x) x.addEventListener('click',cierraHoja);
+    C.querySelector('.velo').addEventListener('click',cierraHoja); }
+  function engancha(){ [].slice.call(C.querySelectorAll('[data-preg]')).forEach(function(el){el.addEventListener('click',function(){abreHoja(false);});}); }
+  lMsj.addEventListener('click',function(e){ e.preventDefault(); tour.classList.remove('on'); foco.classList.remove('on'); B.innerHTML=mensajes(msgs>0); B.scrollTop=0; lado('msj'); nMsj.hidden=!msgs; });
+  lExp.addEventListener('click',function(e){ e.preventDefault(); pinta(); });
   var modo='inicio', TXT={ver:'Take the tour →',salir:'Exit the tour'};
   var i=0, f=0, N=PASOS.length;
   var puntos=document.getElementById('puntos');
@@ -432,9 +474,9 @@ body[data-modo="inicio"] .guia{display:none}
   var tour=document.getElementById('tour'),foco=document.getElementById('foco');
   function guia(){return PASOS[i].g[f];}
   function pinta(){
-    if(modo==='inicio'){ B.innerHTML=INICIO.b(); C.innerHTML=INICIO.c(); B.scrollTop=0; tour.classList.remove('on'); foco.classList.remove('on'); return; }
+    if(modo==='inicio'){ B.innerHTML=INICIO.b(); C.innerHTML=INICIO.c(); B.scrollTop=0; lado('exp'); engancha(); tour.classList.remove('on'); foco.classList.remove('on'); return; }
     var p=PASOS[i], h=f>0;
-    B.innerHTML=p.b(h); C.innerHTML=p.c(h);
+    B.innerHTML=p.b(h); C.innerHTML=p.c(h); lado(p.msj&&h?'msj':'exp'); engancha();
     document.getElementById('g-n').textContent='Step '+(i+1)+' of '+N;
     document.getElementById('g-t').textContent=p.t;
     document.getElementById('g-p').textContent=p.p;
@@ -487,7 +529,7 @@ body[data-modo="inicio"] .guia{display:none}
   document.getElementById('t-ant').addEventListener('click',atras);
   pb.forEach(function(b,j){b.addEventListener('click',function(){i=j;f=0;pinta();});});
   var bEmp=document.getElementById('empezar');
-  function pon(m){ modo=m; document.body.dataset.modo=m; bEmp.textContent= m==='tour'?TXT.salir:TXT.ver; i=0; f=0; ajusta(); pinta(); }
+  function pon(m){ modo=m; msgs=0; document.body.dataset.modo=m; bEmp.textContent= m==='tour'?TXT.salir:TXT.ver; i=0; f=0; ajusta(); pinta(); }
   bEmp.addEventListener('click',function(){ pon(modo==='tour'?'inicio':'tour'); });
   document.getElementById('otra').addEventListener('click',function(){fin.classList.remove('on');pon('tour');});
   addEventListener('keydown',function(e){ if(fin.classList.contains('on')){ if(e.key==='Escape') fin.classList.remove('on'); return; } if(modo==='inicio') return; if(e.key==='Escape'){ pon('inicio'); return; } if(e.key==='ArrowRight') sigue(); if(e.key==='ArrowLeft') atras(); });
