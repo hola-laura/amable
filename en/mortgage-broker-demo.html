@@ -219,6 +219,13 @@ body[data-modo="inicio"] .guia{display:none}
 .contacto{display:flex;gap:8px;flex-wrap:wrap}
 .contacto .btn{padding:8px 14px;font-size:13px}
 
+/* invitar al portal */
+.canales{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.canales button{border:1px solid var(--l-lin);background:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:500;color:var(--l-gris)}
+.canales button.on{border-color:var(--l-vio);background:var(--l-lav);color:var(--l-vio)}
+.invita .btn{margin-top:14px}
+.aviso .ap.wa{background:#1f9d55}.aviso .ap.sms{background:#2e8b57}.aviso .ap.email{background:#3b6fd8}
+
 /* barra de pasos */
 .guia{position:sticky;bottom:0;z-index:30;margin-top:16px;background:rgba(244,240,231,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(0,72,51,.12)}
 .guia-in{width:min(1440px,100%);margin:0 auto;padding:16px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
@@ -400,7 +407,7 @@ body[data-modo="inicio"] .guia{display:none}
   function detCab(fase){return '<p class="miga">Cases / <b>Ferrán Soler and Carlota Vidal</b></p><div class="fila"><div><h1>Ferrán and Carlota</h1><p class="sub">First home · €340,000 house · €272,000 mortgage over 30 years</p></div><span class="pill vio">'+fase+'</span></div>';}
 
   function bienvenida(){return tel(cab()+'<h2 class="c-h">Hi, Ferrán and Carlota</h2><p class="c-p">This is what we’ll do together for your first home.</p><div class="c-tarj"><p class="k">Your mortgage</p><p class="c-num" style="margin-top:8px">€272,000 <small>over 30 years</small></p><p class="c-p" style="margin-top:6px">For a €340,000 house</p></div><div class="c-tarj">'+lineaTiempo(0)+'</div><button type="button" class="c-btn" data-sig>Start with the documents</button>');}
-  var SOL=[{"n": "Ferrán Soler and Carlota Vidal", "c": "Ferrán and Carlota", "de": "Puerta Sur estate agency", "cu": "Today, 9:30", "r": "First home · €340,000", "campos": [["Home", "3-bedroom flat"], ["Price", "€340,000"], ["Contact", "ferran.soler@correo.es · carlota.vidal@correo.es", 1], ["Note from the agency", "Deposit contract signed; they want to complete before February.", 1]]}, {"n": "Irene and Pablo Reyes", "c": "Irene and Pablo", "de": "Referred by Elena Prieto", "cu": "Yesterday", "r": "Still house hunting · up to €260,000", "campos": [["Home", "Still looking"], ["Up to", "€260,000"], ["Contact", "irene.reyes@correo.es", 1], ["Note", "They want to know how much they can borrow before looking.", 1]]}, {"n": "Andrés Gil", "c": "Andrés", "de": "Website form", "cu": "2 days ago", "r": "Remortgage · €150,000", "campos": [["Purchase", "Remortgage"], ["Left to pay", "€150,000"], ["Contact", "andres.gil@correo.es", 1], ["Form message", "I have a variable rate and want to switch to fixed.", 1]]}];
+  var SOL=[{"n": "Ferrán Soler and Carlota Vidal", "c": "Ferrán and Carlota", "de": "Puerta Sur estate agency", "cu": "Today, 9:30", "r": "First home · €340,000", "campos": [["Home", "3-bedroom flat"], ["Price", "€340,000"], ["Contact", "ferran.soler@correo.es · carlota.vidal@correo.es · 600 12 34 56", 1], ["Note from the agency", "Deposit contract signed; they want to complete before February.", 1]]}, {"n": "Irene and Pablo Reyes", "c": "Irene and Pablo", "de": "Referred by Elena Prieto", "cu": "Yesterday", "r": "Still house hunting · up to €260,000", "campos": [["Home", "Still looking"], ["Up to", "€260,000"], ["Contact", "irene.reyes@correo.es · 611 22 33 44", 1], ["Note", "They want to know how much they can borrow before looking.", 1]]}, {"n": "Andrés Gil", "c": "Andrés", "de": "Website form", "cu": "2 days ago", "r": "Remortgage · €150,000", "campos": [["Purchase", "Remortgage"], ["Left to pay", "€150,000"], ["Contact", "andres.gil@correo.es · 622 98 76 54", 1], ["Form message", "I have a variable rate and want to switch to fixed.", 1]]}];
   function solLista(hecho){
     var est=['<span class="pill vio">New</span>','<span class="pill gr">Seen</span>','<span class="pill gr">Contacted</span>'];
     if(hecho) est[0]='<span class="pill ok">Case opened ✓</span>';
@@ -413,16 +420,20 @@ body[data-modo="inicio"] .guia{display:none}
       '<div class="tarjeta entra" style="margin-top:18px"><p class="k">Check what came in</p>'+campos(s)+'<p class="sub" style="font-size:13px;margin-top:12px">Income, savings and contract: they fill those in when they open their portal.</p></div>'+
       '<div class="tarjeta" style="margin-top:14px"><div class="fila"><p class="k">Contact</p><div class="contacto"><button type="button" class="btn sec">Email</button><button type="button" class="btn sec">WhatsApp</button><button type="button" class="btn sec">Call</button></div></div></div>';
   }
-  function solCreado(j){var s=SOL[j];
-    return '<p class="miga">Cases / <b>'+s.n+'</b></p><div class="fila"><div><h1>'+s.c+'</h1><p class="sub">'+s.r+' · From a request by '+s.de+'</p></div><span class="pill ok">Invitation sent ✓</span></div>'+
-      '<div class="det"><div class="tarjeta"><p class="k">What we already know</p>'+campos(s)+'</div><div><div class="tarjeta"><p class="k">What’s missing</p><p class="sub" style="margin-top:8px">Income, savings and contract. We ask for them when they open their portal: no need to call them for that.</p></div><div class="tarjeta" style="margin-top:14px"><p class="k">Activity</p><div class="act"><p><i></i><span>Request from '+s.de+'<small>'+s.cu+'</small></span></p><p class="entra"><i></i><span>Case created<small>Now</small></span></p><p class="entra"><i></i><span>Invitation sent to the portal<small>Now</small></span></p></div></div></div></div>'+
-      '<div class="toast"><i>✓</i>Case created and invitation sent</div>';
+  var CANAL='wa', CANALES={wa:'WhatsApp',sms:'Text message',email:'Email'};
+  function solCreado(j,env){var s=SOL[j];
+    return '<p class="miga">Cases / <b>'+s.n+'</b></p><div class="fila"><div><h1>'+s.c+'</h1><p class="sub">'+s.r+' · From a request by '+s.de+'</p></div>'+(env?'<span class="pill ok">Invitation sent ✓</span>':'<span class="pill am">Not invited</span>')+'</div>'+
+      '<div class="det"><div class="tarjeta"><p class="k">What we already know</p>'+campos(s)+'</div><div>'+
+      '<div class="tarjeta invita'+(env?'':' entra')+'"><p class="k">Invite them to their portal</p>'+(env?'<p class="h-ok" style="margin-top:10px"><i>✓</i>Invitation sent by '+CANALES[CANAL]+'</p>':'<p class="sub" style="margin-top:8px;font-size:13.5px">They get a link to their portal. Nothing to install and no password to create.</p><p class="k" style="margin-top:14px">Send by</p><div class="canales">'+['wa','sms','email'].map(function(c){return '<button type="button" data-canal="'+c+'"'+(c===CANAL?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+CANALES[c]+'</button>';}).join('')+'</div><button type="button" class="btn pul" data-invitar="'+j+'">Send invitation</button>')+'</div>'+
+      '<div class="tarjeta" style="margin-top:14px"><p class="k">What’s missing</p><p class="sub" style="margin-top:8px;font-size:13.5px">Income, savings and contract. We ask for them when they open their portal: no need to call them for that.</p></div>'+
+      '<div class="tarjeta" style="margin-top:14px"><p class="k">Activity</p><div class="act"><p><i></i><span>Request from '+s.de+'<small>'+s.cu+'</small></span></p><p><i></i><span>Case created<small>Now</small></span></p>'+(env?'<p class="entra"><i></i><span>Invitation sent by '+CANALES[CANAL]+'<small>Now</small></span></p>':'')+'</div></div></div></div>'+
+      '<div class="toast"><i>✓</i>'+(env?'Invitation sent by '+CANALES[CANAL]:'Case created')+'</div>';
   }
   var PASOS=[
     {t:'A request comes in',p:'Puerta Sur estate agency passes Ferrán and Carlota on. Light opens the request, checks what the agency sent and creates the case. The couple get the invitation to their portal.',sol:1,
-     b:function(h,f){return f===0?solLista(false):(f===1?solDetalle(0):solCreado(0));},
-     g:[{sel:'#broker [data-sol="0"]',lado:'abajo',t:'A request comes in',x:'Puerta Sur estate agency passes on Ferrán and Carlota. Click their name to see what came in.'},{sel:'#broker [data-crear]',lado:'abajo',t:'Check it and create the case',x:'Light sees the flat, the price, the contact details and the agency’s note. Press “Create case”.'},{sel:'#cliente .aviso',lado:'izq',t:'Case created: it reaches them instantly',x:'Their case is now in the panel. They get the link to their portal, nothing to install.'}],
-     c:function(h,f){return tel('',' <div class="bloqueo"><p class="hora">9:41</p><p class="dia">Monday, 2 November</p></div>'+(f===2?'<div class="aviso abajo"><span class="ap">'+LOGO+'</span><div><b>Light <small>now</small></b><p>Ferrán, you can start on your mortgage now. Tap here to see what we need.</p></div></div>':''));}},
+     b:function(h,f){return f===0?solLista(false):(f===1?solDetalle(0):solCreado(0,f===3));},
+     g:[{sel:'#broker [data-sol="0"]',lado:'abajo',t:'A request comes in',x:'Puerta Sur estate agency passes on Ferrán and Carlota. Click their name to see what came in.'},{sel:'#broker [data-crear]',lado:'abajo',t:'Check it and create the case',x:'Light sees the flat, the price, the contact details and the agency’s note. Press “Create case”.'},{sel:'#broker .invita',lado:'abajo',t:'Send the invitation',x:'The case is created. Choose how it reaches them: WhatsApp, text message or email. Press “Send invitation”.'},{sel:'#cliente .aviso',lado:'izq',t:'It reaches them instantly',x:'A message with the link to their portal. Nothing to install.'}],
+     c:function(h,f){return tel('',' <div class="bloqueo"><p class="hora">9:41</p><p class="dia">Monday, 2 November</p></div>'+(f===3?'<div class="aviso abajo"><span class="ap '+CANAL+'">'+(CANAL==='email'?'✉':LOGO)+'</span><div><b>'+CANALES[CANAL]+' <small>now</small></b><p>Light: Ferrán, you can start on your mortgage now. Tap here to see what we need.</p></div></div>':''));}},
     {t:'They fill in what’s missing',p:'Nothing to install: it opens in the phone’s browser. Light already has the flat and the price; they only add income, savings and contract, then see their mortgage and the steps ahead.',
      g:[{sel:'#cliente [data-sig]',lado:'izq',t:'They fill in what’s missing',x:'Light already has the flat and the price. They only add 3 details. Press “Save and continue”.'}],
      b:function(){return '<div class="fila"><div><h1>Cases</h1><p class="sub">4 active · 1 new today</p></div><button type="button" class="btn sec">New case</button></div>'+tabla(['Documents',0,'<span class="pill vio">Invitation opened</span>']);},
@@ -482,9 +493,12 @@ body[data-modo="inicio"] .guia{display:none}
   lSol.addEventListener('click',function(e){ e.preventDefault(); tour.classList.remove('on'); foco.classList.remove('on'); B.innerHTML=solLista(false); B.scrollTop=0; lado('sol'); });
   // abrir una solicitud, volver a la lista y crear el expediente
   B.addEventListener('click',function(e){ var r=e.target.closest('[data-sol]'), c=e.target.closest('[data-crear]'), l=e.target.closest('[data-sollista]');
-    if(modo==='tour'){ if(i===0&&f===0&&r&&r.dataset.sol==='0') sigue(); else if(i===0&&f===1&&c) sigue(); if(l) e.preventDefault(); return; }
+    var cn=e.target.closest('[data-canal]'), iv=e.target.closest('[data-invitar]');
+    if(cn){ CANAL=cn.dataset.canal; [].slice.call(B.querySelectorAll('[data-canal]')).forEach(function(x){var on=x===cn; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on);}); return; }
+    if(modo==='tour'){ if(i===0&&f===0&&r&&r.dataset.sol==='0') sigue(); else if(i===0&&f===1&&c) sigue(); else if(i===0&&f===2&&iv) sigue(); if(l) e.preventDefault(); return; }
+    if(iv){ B.innerHTML=solCreado(+iv.dataset.invitar,true); lado('exp'); return; }
     if(l){ e.preventDefault(); B.innerHTML=solLista(false); lado('sol'); }
-    else if(c){ B.innerHTML=solCreado(+c.dataset.crear); lado('exp'); }
+    else if(c){ B.innerHTML=solCreado(+c.dataset.crear,false); lado('exp'); }
     else if(r){ B.innerHTML=solDetalle(+r.dataset.sol); lado('sol'); }
     else return; B.scrollTop=0; tour.classList.remove('on'); foco.classList.remove('on'); });
   B.addEventListener('keydown',function(e){ var r=e.target.closest('[data-sol]'); if(r&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); r.click(); } });
@@ -499,7 +513,7 @@ body[data-modo="inicio"] .guia{display:none}
   function pinta(){
     if(modo==='inicio'){ B.innerHTML=INICIO.b(); C.innerHTML=INICIO.c(); B.scrollTop=0; lado('exp'); engancha(); tour.classList.remove('on'); foco.classList.remove('on'); return; }
     var p=PASOS[i], h=f>0;
-    B.innerHTML=p.b(h,f); C.innerHTML=p.c(h,f); lado(p.msj&&h?'msj':(p.sol&&f<2?'sol':'exp')); engancha();
+    B.innerHTML=p.b(h,f); C.innerHTML=p.c(h,f); lado(p.msj&&h?'msj':(p.sol&&f<2?'sol':'exp')); if(i===0&&f===0) CANAL='wa'; engancha();
     document.getElementById('g-n').textContent='Step '+(i+1)+' of '+N;
     document.getElementById('g-t').textContent=p.t;
     document.getElementById('g-p').textContent=p.p;

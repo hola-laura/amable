@@ -219,6 +219,13 @@ body[data-modo="inicio"] .guia{display:none}
 .contacto{display:flex;gap:8px;flex-wrap:wrap}
 .contacto .btn{padding:8px 14px;font-size:13px}
 
+/* invitar al portal */
+.canales{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.canales button{border:1px solid var(--l-lin);background:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:500;color:var(--l-gris)}
+.canales button.on{border-color:var(--l-vio);background:var(--l-lav);color:var(--l-vio)}
+.invita .btn{margin-top:14px}
+.aviso .ap.wa{background:#1f9d55}.aviso .ap.sms{background:#2e8b57}.aviso .ap.email{background:#3b6fd8}
+
 /* barra de pasos */
 .guia{position:sticky;bottom:0;z-index:30;margin-top:16px;background:rgba(244,240,231,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(0,72,51,.12)}
 .guia-in{width:min(1440px,100%);margin:0 auto;padding:16px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
@@ -400,7 +407,7 @@ body[data-modo="inicio"] .guia{display:none}
   function detCab(fase){return '<p class="miga">Expedientes / <b>Ferrán Soler y Carlota Vidal</b></p><div class="fila"><div><h1>Ferrán y Carlota</h1><p class="sub">Primera vivienda · Casa de 340.000 € · Hipoteca de 272.000 € a 30 años</p></div><span class="pill vio">'+fase+'</span></div>';}
 
   function bienvenida(){return tel(cab()+'<h2 class="c-h">Hola, Ferrán y Carlota</h2><p class="c-p">Esto es lo que vamos a hacer juntos para vuestra primera casa.</p><div class="c-tarj"><p class="k">Vuestra hipoteca</p><p class="c-num" style="margin-top:8px">272.000 € <small>a 30 años</small></p><p class="c-p" style="margin-top:6px">Para una casa de 340.000 €</p></div><div class="c-tarj">'+lineaTiempo(0)+'</div><button type="button" class="c-btn" data-sig>Empezar con los documentos</button>');}
-  var SOL=[{"n": "Ferrán Soler y Carlota Vidal", "c": "Ferrán y Carlota", "de": "Puerta Sur Inmobiliaria", "cu": "Hoy, 9:30", "r": "Primera vivienda · 340.000 €", "campos": [["Vivienda", "Piso de 3 habitaciones"], ["Precio", "340.000 €"], ["Contacto", "ferran.soler@correo.es · carlota.vidal@correo.es", 1], ["Nota de la inmobiliaria", "Arras firmadas; quieren firmar antes de febrero.", 1]]}, {"n": "Irene y Pablo Reyes", "c": "Irene y Pablo", "de": "Recomendación de Elena Prieto", "cu": "Ayer", "r": "Aún buscando piso · hasta 260.000 €", "campos": [["Vivienda", "Aún buscando"], ["Hasta", "260.000 €"], ["Contacto", "irene.reyes@correo.es", 1], ["Nota", "Quieren saber cuánto les pueden prestar antes de buscar.", 1]]}, {"n": "Andrés Gil", "c": "Andrés", "de": "Formulario de la web", "cu": "Hace 2 días", "r": "Cambio de hipoteca · 150.000 €", "campos": [["Operación", "Cambio de hipoteca"], ["Le quedan", "150.000 €"], ["Contacto", "andres.gil@correo.es", 1], ["Mensaje del formulario", "Tengo una variable y quiero pasarme a fija.", 1]]}];
+  var SOL=[{"n": "Ferrán Soler y Carlota Vidal", "c": "Ferrán y Carlota", "de": "Puerta Sur Inmobiliaria", "cu": "Hoy, 9:30", "r": "Primera vivienda · 340.000 €", "campos": [["Vivienda", "Piso de 3 habitaciones"], ["Precio", "340.000 €"], ["Contacto", "ferran.soler@correo.es · carlota.vidal@correo.es · 600 12 34 56", 1], ["Nota de la inmobiliaria", "Arras firmadas; quieren firmar antes de febrero.", 1]]}, {"n": "Irene y Pablo Reyes", "c": "Irene y Pablo", "de": "Recomendación de Elena Prieto", "cu": "Ayer", "r": "Aún buscando piso · hasta 260.000 €", "campos": [["Vivienda", "Aún buscando"], ["Hasta", "260.000 €"], ["Contacto", "irene.reyes@correo.es · 611 22 33 44", 1], ["Nota", "Quieren saber cuánto les pueden prestar antes de buscar.", 1]]}, {"n": "Andrés Gil", "c": "Andrés", "de": "Formulario de la web", "cu": "Hace 2 días", "r": "Cambio de hipoteca · 150.000 €", "campos": [["Operación", "Cambio de hipoteca"], ["Le quedan", "150.000 €"], ["Contacto", "andres.gil@correo.es · 622 98 76 54", 1], ["Mensaje del formulario", "Tengo una variable y quiero pasarme a fija.", 1]]}];
   function solLista(hecho){
     var est=['<span class="pill vio">Nueva</span>','<span class="pill gr">Vista</span>','<span class="pill gr">Contactado</span>'];
     if(hecho) est[0]='<span class="pill ok">Expediente abierto ✓</span>';
@@ -413,16 +420,20 @@ body[data-modo="inicio"] .guia{display:none}
       '<div class="tarjeta entra" style="margin-top:18px"><p class="k">Revisa lo que ha llegado</p>'+campos(s)+'<p class="sub" style="font-size:13px;margin-top:12px">Ingresos, ahorros y contrato los completan ellos al entrar en su portal.</p></div>'+
       '<div class="tarjeta" style="margin-top:14px"><div class="fila"><p class="k">Contactar</p><div class="contacto"><button type="button" class="btn sec">Email</button><button type="button" class="btn sec">WhatsApp</button><button type="button" class="btn sec">Llamar</button></div></div></div>';
   }
-  function solCreado(j){var s=SOL[j];
-    return '<p class="miga">Expedientes / <b>'+s.n+'</b></p><div class="fila"><div><h1>'+s.c+'</h1><p class="sub">'+s.r+' · Desde una solicitud de '+s.de+'</p></div><span class="pill ok">Invitación enviada ✓</span></div>'+
-      '<div class="det"><div class="tarjeta"><p class="k">Lo que ya sabemos</p>'+campos(s)+'</div><div><div class="tarjeta"><p class="k">Lo que falta</p><p class="sub" style="margin-top:8px">Ingresos, ahorros y contrato. Se lo pedimos al entrar en su portal: no tienes que llamarles para eso.</p></div><div class="tarjeta" style="margin-top:14px"><p class="k">Actividad</p><div class="act"><p><i></i><span>Solicitud de '+s.de+'<small>'+s.cu+'</small></span></p><p class="entra"><i></i><span>Expediente creado<small>Ahora</small></span></p><p class="entra"><i></i><span>Invitación enviada al portal<small>Ahora</small></span></p></div></div></div></div>'+
-      '<div class="toast"><i>✓</i>Expediente creado e invitación enviada</div>';
+  var CANAL='wa', CANALES={wa:'WhatsApp',sms:'SMS',email:'Email'};
+  function solCreado(j,env){var s=SOL[j];
+    return '<p class="miga">Expedientes / <b>'+s.n+'</b></p><div class="fila"><div><h1>'+s.c+'</h1><p class="sub">'+s.r+' · Desde una solicitud de '+s.de+'</p></div>'+(env?'<span class="pill ok">Invitación enviada ✓</span>':'<span class="pill am">Sin invitar</span>')+'</div>'+
+      '<div class="det"><div class="tarjeta"><p class="k">Lo que ya sabemos</p>'+campos(s)+'</div><div>'+
+      '<div class="tarjeta invita'+(env?'':' entra')+'"><p class="k">Invitar a su portal</p>'+(env?'<p class="h-ok" style="margin-top:10px"><i>✓</i>Invitación enviada por '+CANALES[CANAL]+'</p>':'<p class="sub" style="margin-top:8px;font-size:13.5px">Les llega un enlace a su portal. No tienen que instalar nada ni crear contraseña.</p><p class="k" style="margin-top:14px">Enviar por</p><div class="canales">'+['wa','sms','email'].map(function(c){return '<button type="button" data-canal="'+c+'"'+(c===CANAL?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+CANALES[c]+'</button>';}).join('')+'</div><button type="button" class="btn pul" data-invitar="'+j+'">Enviar invitación</button>')+'</div>'+
+      '<div class="tarjeta" style="margin-top:14px"><p class="k">Lo que falta</p><p class="sub" style="margin-top:8px;font-size:13.5px">Ingresos, ahorros y contrato. Se lo pedimos al entrar en su portal: no tienes que llamarles para eso.</p></div>'+
+      '<div class="tarjeta" style="margin-top:14px"><p class="k">Actividad</p><div class="act"><p><i></i><span>Solicitud de '+s.de+'<small>'+s.cu+'</small></span></p><p><i></i><span>Expediente creado<small>Ahora</small></span></p>'+(env?'<p class="entra"><i></i><span>Invitación enviada por '+CANALES[CANAL]+'<small>Ahora</small></span></p>':'')+'</div></div></div></div>'+
+      '<div class="toast"><i>✓</i>'+(env?'Invitación enviada por '+CANALES[CANAL]:'Expediente creado')+'</div>';
   }
   var PASOS=[
     {t:'Llega una solicitud',p:'Puerta Sur Inmobiliaria le pasa a Ferrán y Carlota. Light abre la solicitud, revisa lo que ha mandado la inmobiliaria y crea el expediente. A ellos les llega la invitación a su portal.',sol:1,
-     b:function(h,f){return f===0?solLista(false):(f===1?solDetalle(0):solCreado(0));},
-     g:[{sel:'#broker [data-sol="0"]',lado:'abajo',t:'Llega una solicitud',x:'Puerta Sur Inmobiliaria le pasa a Ferrán y Carlota. Pulsa en su nombre para ver lo que ha llegado.'},{sel:'#broker [data-crear]',lado:'abajo',t:'Revisa y crea el expediente',x:'Light ve el piso, el precio, el contacto y la nota de la inmobiliaria. Pulsa «Crear expediente».'},{sel:'#cliente .aviso',lado:'izq',t:'Expediente creado: les llega al momento',x:'En el panel ya está su expediente. Ellos reciben el enlace a su portal, sin instalar nada.'}],
-     c:function(h,f){return tel('',' <div class="bloqueo"><p class="hora">9:41</p><p class="dia">lunes, 2 de noviembre</p></div>'+(f===2?'<div class="aviso abajo"><span class="ap">'+LOGO+'</span><div><b>Light <small>ahora</small></b><p>Ferrán, ya podéis empezar con vuestra hipoteca. Entrad aquí para ver qué necesitamos.</p></div></div>':''));}},
+     b:function(h,f){return f===0?solLista(false):(f===1?solDetalle(0):solCreado(0,f===3));},
+     g:[{sel:'#broker [data-sol="0"]',lado:'abajo',t:'Llega una solicitud',x:'Puerta Sur Inmobiliaria le pasa a Ferrán y Carlota. Pulsa en su nombre para ver lo que ha llegado.'},{sel:'#broker [data-crear]',lado:'abajo',t:'Revisa y crea el expediente',x:'Light ve el piso, el precio, el contacto y la nota de la inmobiliaria. Pulsa «Crear expediente».'},{sel:'#broker .invita',lado:'abajo',t:'Envía la invitación',x:'El expediente ya está creado. Elige por dónde les llega: WhatsApp, SMS o email. Pulsa «Enviar invitación».'},{sel:'#cliente .aviso',lado:'izq',t:'Les llega al momento',x:'Un mensaje con el enlace a su portal. No tienen que instalar nada.'}],
+     c:function(h,f){return tel('',' <div class="bloqueo"><p class="hora">9:41</p><p class="dia">lunes, 2 de noviembre</p></div>'+(f===3?'<div class="aviso abajo"><span class="ap '+CANAL+'">'+(CANAL==='email'?'✉':LOGO)+'</span><div><b>'+CANALES[CANAL]+' <small>ahora</small></b><p>Light: Ferrán, ya podéis empezar con vuestra hipoteca. Entrad aquí para ver qué necesitamos.</p></div></div>':''));}},
     {t:'Completan lo que falta',p:'Sin instalar nada: se abre en el navegador del móvil. Light ya tiene el piso y el precio; ellos solo añaden ingresos, ahorros y contrato, y ven su hipoteca y los pasos que vienen.',
      g:[{sel:'#cliente [data-sig]',lado:'izq',t:'Completan lo que falta',x:'Light ya tiene el piso y el precio. Ellos añaden solo 3 datos. Pulsa «Guardar y seguir».'}],
      b:function(){return '<div class="fila"><div><h1>Expedientes</h1><p class="sub">4 activos · 1 nuevo hoy</p></div><button type="button" class="btn sec">Nuevo expediente</button></div>'+tabla(['Documentos',0,'<span class="pill vio">Invitación abierta</span>']);},
@@ -482,9 +493,12 @@ body[data-modo="inicio"] .guia{display:none}
   lSol.addEventListener('click',function(e){ e.preventDefault(); tour.classList.remove('on'); foco.classList.remove('on'); B.innerHTML=solLista(false); B.scrollTop=0; lado('sol'); });
   // abrir una solicitud, volver a la lista y crear el expediente
   B.addEventListener('click',function(e){ var r=e.target.closest('[data-sol]'), c=e.target.closest('[data-crear]'), l=e.target.closest('[data-sollista]');
-    if(modo==='tour'){ if(i===0&&f===0&&r&&r.dataset.sol==='0') sigue(); else if(i===0&&f===1&&c) sigue(); if(l) e.preventDefault(); return; }
+    var cn=e.target.closest('[data-canal]'), iv=e.target.closest('[data-invitar]');
+    if(cn){ CANAL=cn.dataset.canal; [].slice.call(B.querySelectorAll('[data-canal]')).forEach(function(x){var on=x===cn; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on);}); return; }
+    if(modo==='tour'){ if(i===0&&f===0&&r&&r.dataset.sol==='0') sigue(); else if(i===0&&f===1&&c) sigue(); else if(i===0&&f===2&&iv) sigue(); if(l) e.preventDefault(); return; }
+    if(iv){ B.innerHTML=solCreado(+iv.dataset.invitar,true); lado('exp'); return; }
     if(l){ e.preventDefault(); B.innerHTML=solLista(false); lado('sol'); }
-    else if(c){ B.innerHTML=solCreado(+c.dataset.crear); lado('exp'); }
+    else if(c){ B.innerHTML=solCreado(+c.dataset.crear,false); lado('exp'); }
     else if(r){ B.innerHTML=solDetalle(+r.dataset.sol); lado('sol'); }
     else return; B.scrollTop=0; tour.classList.remove('on'); foco.classList.remove('on'); });
   B.addEventListener('keydown',function(e){ var r=e.target.closest('[data-sol]'); if(r&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); r.click(); } });
@@ -499,7 +513,7 @@ body[data-modo="inicio"] .guia{display:none}
   function pinta(){
     if(modo==='inicio'){ B.innerHTML=INICIO.b(); C.innerHTML=INICIO.c(); B.scrollTop=0; lado('exp'); engancha(); tour.classList.remove('on'); foco.classList.remove('on'); return; }
     var p=PASOS[i], h=f>0;
-    B.innerHTML=p.b(h,f); C.innerHTML=p.c(h,f); lado(p.msj&&h?'msj':(p.sol&&f<2?'sol':'exp')); engancha();
+    B.innerHTML=p.b(h,f); C.innerHTML=p.c(h,f); lado(p.msj&&h?'msj':(p.sol&&f<2?'sol':'exp')); if(i===0&&f===0) CANAL='wa'; engancha();
     document.getElementById('g-n').textContent='Paso '+(i+1)+' de '+N;
     document.getElementById('g-t').textContent=p.t;
     document.getElementById('g-p').textContent=p.p;
