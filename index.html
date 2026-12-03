@@ -725,6 +725,8 @@ main{overflow-x:clip}
 .of-tabs{position:relative;display:flex;width:fit-content;max-width:100%;margin:0 auto clamp(30px,3.4vw,44px);padding:5px;border-radius:999px;background:var(--papel)}
 .of-tabs::before{content:"";position:absolute;top:5px;bottom:5px;left:0;width:var(--w,0px);transform:translateX(var(--x,0px));border-radius:999px;background:var(--bosque);transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1)}
 .of-tabs button{position:relative;z-index:1;border:0;background:none;cursor:pointer;white-space:nowrap;font:500 15px/1 "DM Sans",system-ui,sans-serif;padding:12px 20px;border-radius:999px;color:var(--bosque);transition:color .3s}
+.of-tabs button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:11px 22px 10px}
+.of-tabs button small{font:400 11.5px/1 var(--mono);letter-spacing:.02em;opacity:.72}
 .of-tabs button[aria-selected="true"]{color:#fff}
 .of-tabs button:focus-visible{outline:2px solid var(--bosque);outline-offset:2px}
 .ofer.tabs .of-col{display:none;margin-top:0}.ofer.tabs .of-col.on{display:grid}
@@ -735,10 +737,10 @@ main{overflow-x:clip}
 @media(max-width:760px){
   .of-col{grid-template-columns:1fr}.of-op,.of-op.rec{min-height:0;margin:0}
   .of-op p.pl{padding-top:16px}
-  .of-tabs button{font-size:13.5px;padding:11px 12px}
+  .of-tabs button{font-size:13.5px;padding:10px 12px 9px}
 }
 @media(max-width:480px){
-  .of-tabs{width:100%}.of-tabs button{flex:1 1 auto;font-size:12.5px;padding:11px 5px;letter-spacing:-.01em}
+  .of-tabs{width:100%}.of-tabs button{flex:1 1 auto;font-size:12.5px;padding:10px 5px 9px;letter-spacing:-.01em}.of-tabs button small{font-size:10px;letter-spacing:0}
 }
 @media(prefers-reduced-motion:reduce){.ofer.tabs .of-col.on .of-op{animation:none}.of-op,.of-tabs::before{transition:none}}
 @media(prefers-reduced-motion:reduce){.c3 .tel{transition:none}}
@@ -827,7 +829,7 @@ main{overflow-x:clip}
       <h2 id="ofer-t">Tú eliges hasta dónde <span class="ac">llegamos.</span></h2>
       <p class="lead">Precios sin IVA, cerrados antes de empezar. Los plazos son en días laborables y cuentan desde que aceptas el presupuesto y tenemos tus textos, fotos y accesos.</p>
     </div>
-    <div class="of-grid">
+    <div class="of-grid" data-desde="desde">
       <div class="of-col"><h3>La app o el software</h3>
         <div class="of-op"><div class="top"><b>Para tu equipo</b><span class="pr">3.000 €</span></div><p>Una herramienta para lo que hoy hacéis a mano: presupuestos, facturas o seguimiento.</p></div>
         <div class="of-op rec"><p class="rt">Recomendada</p><div class="top"><b>Para tu equipo y tus clientes</b><span class="pr">6.000 €</span></div><p>La herramienta y una app para que tus clientes la usen.</p></div>
@@ -945,7 +947,7 @@ catch(x){b.disabled=false;b.firstChild.textContent='Enviar';er.textContent='No s
   var tl=document.createElement('div'), bs=[], act=0; tl.className='of-tabs'; tl.setAttribute('role','tablist'); tl.setAttribute('aria-label',s.querySelector('.et').textContent);
   function marca(){var b=bs[act]; tl.style.setProperty('--x',b.offsetLeft+'px'); tl.style.setProperty('--w',b.offsetWidth+'px');}
   function sel(i,foco){act=i; cols.forEach(function(c,j){c.classList.toggle('on',j===i);}); bs.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false'); b.tabIndex=j===i?0:-1;}); marca(); if(foco) bs[i].focus();}
-  cols.forEach(function(c,i){var b=document.createElement('button'); b.type='button'; b.id='of-t'+i; b.setAttribute('role','tab'); b.setAttribute('aria-controls','of-p'+i); b.textContent=c.querySelector('h3').textContent;
+  cols.forEach(function(c,i){var b=document.createElement('button'); b.type='button'; b.id='of-t'+i; b.setAttribute('role','tab'); b.setAttribute('aria-controls','of-p'+i); var n=document.createElement('span'), d=document.createElement('small'); n.textContent=c.querySelector('h3').textContent; d.textContent=(g.getAttribute('data-desde')||'')+' '+c.querySelector('.pr').textContent; b.appendChild(n); b.appendChild(d);
     c.id='of-p'+i; c.setAttribute('role','tabpanel'); c.setAttribute('aria-labelledby',b.id);
     b.addEventListener('click',function(){sel(i);});
     b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(d){e.preventDefault(); sel((i+d+cols.length)%cols.length,true);}});
