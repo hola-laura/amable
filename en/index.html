@@ -563,6 +563,39 @@ main{overflow-x:clip}
 /* ── muestra bajo la portada: tres trabajos reales en una rejilla tranquila ── */
 .portada{padding-bottom:clamp(70px,8vw,104px)!important}
 .muestra{padding-top:clamp(14px,1.4vw,20px)}
+/* ── 3/12/2026 · arranque con la estructura de Deel: portada, confían, tres tarjetas ── */
+@media (min-width:861px){.portada h1{max-width:none!important;font-size:clamp(40px,4.9vw,72px);white-space:nowrap;margin-inline:calc((100% - 100vw)/2 + 32px)!important}}
+@media (max-width:860px){.portada h1 br{display:none}}
+.conf{padding:clamp(30px,3.2vw,48px) 20px 0;text-align:center}
+.conf .et{color:var(--pizarra)}
+.conf ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px clamp(26px,4.4vw,72px);list-style:none;margin:16px 0 0;padding:0;font-weight:600;font-size:clamp(18px,1.7vw,24px);letter-spacing:-.03em;color:#3d4a45}
+.que{padding:clamp(64px,7.5vw,116px) 0 clamp(40px,5vw,72px)}
+.que-in{width:min(1680px,100% - 40px);margin-inline:auto}
+@media (min-width:2200px){.que-in{width:min(2040px,100% - 40px)}.portada .sub{font-size:24px;max-width:44ch}}
+.que .et{color:var(--pizarra)}
+.que h2{margin:14px 0 clamp(28px,3.4vw,48px)}
+.que-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.qc{position:relative;display:flex;flex-direction:column;background:var(--papel);border-radius:20px;overflow:hidden;container-type:inline-size;isolation:isolate}
+.qc-t{padding:clamp(22px,2.2vw,32px) clamp(22px,2.2vw,32px) clamp(20px,2vw,28px)}
+.qc h3{font-size:clamp(24px,2.1vw,30px);font-weight:600;letter-spacing:-.03em;line-height:1.05;margin:0}
+.qc h3 a{color:inherit;text-decoration:none}
+.qc h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.qc h3 a:focus-visible{outline:none}.qc:has(h3 a:focus-visible){outline:2px solid var(--bosque);outline-offset:3px}
+.qc-t p{margin-top:10px;font-size:clamp(16px,1.3vw,18px);line-height:1.4;color:var(--gris);max-width:30ch}
+.qc-t p.qc-p{margin-top:14px;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--bosque);max-width:none}
+.qc-v{position:relative;margin-top:auto;height:75cqw;overflow:hidden}
+.qc-v>img,.qtel{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.qtel{position:absolute;width:34cqw;aspect-ratio:552/1200;border-radius:5.2cqw;padding:1cqw;background:#0b0d0c;box-shadow:0 6cqw 10cqw -5cqw rgba(0,30,20,.45)}
+.qtel img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:4.2cqw}
+.qtel.a{left:13cqw;top:10cqw}.qtel.b{left:53cqw;top:3cqw}
+.qv-foto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.qv-hojas>img{position:absolute;height:auto;background:#fff;border-radius:1.6cqw;box-shadow:0 5cqw 9cqw -5cqw rgba(0,30,20,.4),0 0 0 1px rgba(0,30,20,.06)}
+.qv-hojas>img.a{left:12cqw;top:3cqw;width:46cqw}.qv-hojas>img.b{left:52cqw;top:14cqw;width:38cqw}
+.qc:hover .qtel,.qc:hover .qv-hojas>img{transform:translateY(-1.6cqw)}.qc:hover .qv-foto>img{transform:scale(1.03)}
+.qc .mu-etq{color:#111;text-decoration:none}.qc .mu-etq:hover i{transform:translateX(3px)}
+@media (max-width:860px){.que-grid{grid-template-columns:1fr;gap:16px}}
+@media (min-width:561px) and (max-width:860px){.qc-v{height:50cqw}}
+@media (prefers-reduced-motion:reduce){.qc-v>img,.qtel{transition:none}}
 .mu-in{width:calc(100% - 24px);max-width:1680px;margin:0 auto;display:grid;grid-template-columns:1.62fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(10px,1vw,14px);height:clamp(460px,45vw,640px)}
 .mu-c{position:relative;display:block;overflow:hidden;border-radius:clamp(18px,1.8vw,26px);color:#111;text-decoration:none;isolation:isolate;
   opacity:0;transform:translateY(26px);animation:muIn .9s cubic-bezier(.2,.7,.2,1) forwards}
@@ -679,77 +712,36 @@ main{overflow-x:clip}
     <div class="amanecer" aria-hidden="true"></div>
     <div class="in">
       <p class="firma">Digital, but <span class="ac">kind.</span></p>
-      <h1>We design, build and launch digital <span class="ac">products.</span></h1>
+      <h1>We design, build and launch<br> digital <span class="ac">products.</span></h1>
       <p class="sub">The app, the brand and how to get it known, without hiring three teams. We explain every decision and give you a price and a date in writing before we start.</p>
-      <div class="pildora"><span>Trusted by</span><i></i><span>Arco Club</span><i></i><span>Blue Brick</span><i></i><span>Ram² Immobilien</span></div>
     </div>
   </header>
 </div>
 
-<!-- 1b · Real work that straightens as you scroll -->
-<section class="muestra" aria-label="Work by amable">
-  <div class="mu-in" id="mu">
-    <a class="mu-c mu-a" href="/en/case-seo-ram2-immobilien"><div class="mu-rep"><div class="mu-tab"><img src="/img/ram2-seo/mini/portada.webp" alt="Cover of the Ram² Immobilien SEO report" width="760" height="1074"></div><div class="mu-pags"><img src="/img/ram2-seo/mini/resumen.webp" alt="Summary" width="360" height="509" loading="lazy" style="--k:0"><img src="/img/ram2-seo/mini/anuncios.webp" alt="Listings" width="360" height="509" loading="lazy" style="--k:1"><img src="/img/ram2-seo/mini/busquedas.webp" alt="Searches" width="360" height="509" loading="lazy" style="--k:2"><img src="/img/ram2-seo/mini/propuesta-portada.webp" alt="Homepage proposal" width="360" height="509" loading="lazy" style="--k:3"><img src="/img/ram2-seo/mini/texto-modling.webp" alt="Mödling page copy" width="360" height="509" loading="lazy" style="--k:4"><img src="/img/ram2-seo/mini/plan.webp" alt="Twelve-week plan" width="360" height="509" loading="lazy" style="--k:5"></div></div><span class="mu-etq"><span>Local SEO</span><b>Ram² Immobilien</b><i aria-hidden="true">→</i></span></a>
-    <a class="mu-c mu-b" href="/en/case-drivo-test"><div class="mu-tel"><img src="/img/drivo/inicio.webp" alt="Drivo Test app home screen" loading="lazy"></div><span class="mu-etq"><span>App</span><b>Drivo Test</b><i aria-hidden="true">→</i></span></a>
-    <a class="mu-c mu-v" href="/en/case-olive-oil-brand"><img class="mu-ph" src="/img/vereda/botellas.webp" alt="Vereda olive oil bottles" width="1800" height="1200" loading="lazy"><span class="mu-etq"><span>Brand</span><b>Vereda</b><i aria-hidden="true">→</i></span></a>
-  </div>
+<!-- 1b · Confían en amable -->
+<section class="conf" aria-label="amable clients">
+  <p class="et">Trusted by</p>
+  <ul><li>Arco Club</li><li>Blue Brick</li><li>Ram² Immobilien</li><li>Vereda</li></ul>
 </section>
 
-<!-- 2 · Tres respuestas, cada una con su caso real -->
-<section class="hecho" id="resolvemos">
-  <div class="in hecho-grid">
-    <div class="pasos">
-      <div class="paso" data-p="0">
-        <p class="et num">01</p>
-        <h2>The app or the <span class="ac">software.</span></h2>
-        <p>Apps for your customers and tools for your team, from the first idea until it’s live.</p>
-        <p class="precio">From €3,000 · first version in 2 weeks</p>
-        <div class="caso-mini">
-          <p class="et">Real case · Drivo Test</p>
-          <p>An app for learning to drive that explains the rule when you get it wrong. <b>4.7 out of 5</b> on the App Store.</p>
-        </div>
-        <p class="enlaces"><a href="/en/custom-software">Custom apps and software</a><a href="/en/case-drivo-test">See the case study</a></p>
-      </div>
-      <div class="paso" data-p="1">
-        <p class="et num">02</p>
-        <h2>The <span class="ac">brand.</span></h2>
-        <p>Name, logo, colours and how they’re applied, so people recognise it everywhere.</p>
-        <p class="precio">From €1,100 · 3 weeks</p>
-        <div class="caso-mini">
-          <p class="et">Real case · Vereda</p>
-          <p>Our own olive oil brand, from scratch: a hand-made logo, labels, illustrations and a box.</p>
-        </div>
-        <p class="enlaces"><a href="/en/logo-design">Brand and logo</a><a href="/en/case-olive-oil-brand">See the case study</a></p>
-      </div>
-      <div class="paso" data-p="2">
-        <p class="et num">03</p>
-        <h2>How to get it <span class="ac">known.</span></h2>
-        <p>A clear website, your Google profile, reviews and social media, so the people looking for you find you.</p>
-        <p class="precio">From €1,200 · 3 weeks</p>
-        <div class="caso-mini">
-          <p class="et">Real case · Ram² Immobilien</p>
-          <p><b>Before,</b> it didn’t show up when people searched for an estate agent in its area. <b>Now</b> it’s first in its area and third overall.</p>
-        </div>
-        <p class="enlaces"><a href="/en/web-design">Web design</a><a href="/en/case-seo-ram2-immobilien">See the case study</a></p>
-      </div>
-    </div>
-    <div class="fijo">
-      <div class="escena" id="escena" data-p="0">
-        <div class="mancha" aria-hidden="true"></div>
-        <!-- 01 · la app: Drivo -->
-        <div class="cuadro c3 on"><figure class="tel t1"><img src="/img/drivo/inicio.webp" alt="Drivo Test app: home" width="552" height="1200" loading="lazy"></figure><figure class="tel t2"><img src="/img/drivo/explicacion.webp" alt="Drivo Test app: the explanation when you get it wrong" width="552" height="1200" loading="lazy"></figure><figure class="tel t3"><img src="/img/drivo/examen.webp" alt="Drivo Test app: mock exam" width="552" height="1200" loading="lazy"></figure></div>
-        <!-- 03 · Vereda -->
-        <div class="cuadro c2">
-          <img class="foto" src="/img/vereda/botellas.webp" alt="Three bottles of Vereda olive oil with their labels" width="1800" height="1200">
-          <img class="ficha" src="/img/vereda/identidad.webp" alt="Vereda identity: logo, illustrations and colours" width="1800" height="1200">
-        </div>
-      <!-- 01 · informe de Ram² -->
-        <div class="cuadro c0">
-          <figure class="pz pz-web"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>mountain & climbing guide</span></div><img src="/img/portada/montana-web.webp" alt="Website for a mountain and climbing guide built by amable: home page with upcoming trips and bookings" width="1400" height="795" loading="lazy"></figure>
-          <figure class="pz pz-ig"><div class="scr ig2"><div class="sb" aria-hidden="true"><b>0:55</b><span><i></i><i></i><i></i><i></i><svg class="wf" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/></svg><em>90</em></span></div><div class="tp" aria-hidden="true"><span class="bk">‹</span><span class="tt"><b>Posts</b>labeltrana</span></div><div class="igh" aria-hidden="true"><i>LB</i><span class="nm"><b>labeltrana</b>2 hours ago</span><span class="mn"></span></div><img src="/img/portada/redes-post.webp" alt="Instagram post from a restaurant template: «Un brindis por vernos» (a toast to seeing each other)" width="1080" height="1350" loading="lazy"><div class="dt" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div><div class="igi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-4-7.2 8.5 8.5 0 0 1 4 7.2zM20.5 20.5l-2.2-4.4"/></svg><svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p class="cap" aria-hidden="true"><b>labeltrana</b> Un brindis por vernos. Good times are for sharing.</p></div></figure>
-          <div class="pz pz-res"><div class="gr"><span class="av" aria-hidden="true">M</span><p class="gn">Maria L.<small>2 days ago</small></p><svg class="gg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div><p class="gs" aria-label="5/5">★★★★★</p><p class="gt">Lovely service and booking was so easy. We’ll definitely be back.</p><span class="ej">Example</span></div>
-        </div>
-      </div>
+<!-- 2 · Qué hace amable: tres tarjetas -->
+<section class="que" id="resolvemos" aria-labelledby="que-t">
+  <div class="que-in">
+    <p class="et">What amable does</p>
+    <h2 id="que-t">Three things, one <span class="ac">team.</span></h2>
+    <div class="que-grid">
+    <article class="qc">
+      <div class="qc-t"><h3><a href="/en/custom-software">The app or the <span class="ac">software.</span></a></h3><p>Apps for your customers and tools for your team.</p><p class="qc-p">From €3,000 · first version in 2 weeks</p></div>
+      <div class="qc-v"><div class="qtel a"><img src="/img/drivo/inicio.webp" alt="Drivo Test app: home" width="552" height="1200"></div><div class="qtel b"><img src="/img/drivo/explicacion.webp" alt="Drivo Test app: the explanation when you get it wrong" width="552" height="1200" loading="lazy"></div><a class="mu-etq" href="/en/case-drivo-test"><span>Case</span><b>Drivo Test</b><i aria-hidden="true">→</i></a></div>
+    </article>
+    <article class="qc">
+      <div class="qc-t"><h3><a href="/en/logo-design">The <span class="ac">brand.</span></a></h3><p>Name, logo and colours, so people recognise it.</p><p class="qc-p">From €1,100 · 3 weeks</p></div>
+      <div class="qc-v qv-foto"><img src="/img/vereda/botellas.webp" alt="Three bottles of Vereda olive oil with their labels" width="1800" height="1200"><a class="mu-etq" href="/en/case-olive-oil-brand"><span>Case</span><b>Vereda</b><i aria-hidden="true">→</i></a></div>
+    </article>
+    <article class="qc">
+      <div class="qc-t"><h3><a href="/en/web-design">How to get it <span class="ac">known.</span></a></h3><p>Website, Google, reviews and social media, so people find you.</p><p class="qc-p">From €1,200 · 3 weeks</p></div>
+      <div class="qc-v qv-hojas"><img class="a" src="/img/ram2-seo/mini/portada.webp" alt="Cover of the Ram² Immobilien SEO report" width="760" height="1074"><img class="b" src="/img/ram2-seo/mini/resumen.webp" alt="Report summary" width="360" height="509" loading="lazy"><a class="mu-etq" href="/en/case-seo-ram2-immobilien"><span>Case</span><b>Ram² Immobilien</b><i aria-hidden="true">→</i></a></div>
+    </article>
     </div>
   </div>
 </section>
@@ -894,12 +886,8 @@ catch(x){b.disabled=false;b.firstChild.textContent='Send';er.textContent='It cou
     marcas.forEach(function(m,j){m.classList.toggle('on',j===i);});
   }
   function pinta(){
-    var vh=innerHeight, i=0;
-    pasos.forEach(function(x,j){ if(x.getBoundingClientRect().top<vh*.55) i=j; }); paso(i);
-    if(movil.matches||quieto){ circ.style.setProperty('--r','150%'); circ.style.setProperty('--o',1); escena.style.setProperty('--ex','0deg'); escena.style.setProperty('--es',1); mu.style.setProperty('--mx','0deg'); mu.style.setProperty('--ms',1); return; }
-    var mr=mu.parentNode.getBoundingClientRect(); obj=cl((vh-mr.top)/(vh*.9),0,1); animaMu();
-    var e=escena.getBoundingClientRect(), q=cl((vh-e.top)/(vh*.8),0,1), ee=1-Math.pow(1-q,2);
-    escena.style.setProperty('--ex',(26*(1-ee))+'deg'); escena.style.setProperty('--es',.94+.06*ee);
+    var vh=innerHeight;
+    if(movil.matches||quieto){ circ.style.setProperty('--r','150%'); circ.style.setProperty('--o',1); return; }
     var z=cz.getBoundingClientRect(), t=cl(-z.top/(z.height-vh),0,1);
     circ.style.setProperty('--r',(14+cl(t/.55,0,1)*100)+'%');
     circ.style.setProperty('--o',cl((t-.3)/.3,0,1));
