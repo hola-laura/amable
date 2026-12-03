@@ -563,6 +563,13 @@ main{overflow-x:clip}
 /* ── muestra bajo la portada: tres trabajos reales en una rejilla tranquila ── */
 .portada{padding-bottom:clamp(70px,8vw,104px)!important}
 .muestra{padding-top:clamp(14px,1.4vw,20px)}
+/* pantallas altas: la escena y el primer paso empiezan justo bajo la muestra (sin el hueco de 100vh) y la escena se fija al llegar al centro */
+@media (min-width:861px){
+  .hecho{--eh:min(620px,84vh);--sep:clamp(20px,3vw,48px)}
+  .pasos{padding-top:var(--sep)}
+  .paso:first-child{min-height:var(--eh);margin-bottom:max(0px,calc(39vh - var(--eh)/2))}
+  .fijo{align-self:start;height:auto;top:calc((100vh - var(--eh))/2);margin:var(--sep) 0 calc((100vh - var(--eh))/2)}
+}
 .mu-in{width:calc(100% - 24px);max-width:1680px;margin:0 auto;display:grid;grid-template-columns:1.62fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(10px,1vw,14px);height:clamp(460px,45vw,640px)}
 .mu-c{position:relative;display:block;overflow:hidden;border-radius:clamp(18px,1.8vw,26px);color:#111;text-decoration:none;isolation:isolate;
   opacity:0;transform:translateY(26px);animation:muIn .9s cubic-bezier(.2,.7,.2,1) forwards}
