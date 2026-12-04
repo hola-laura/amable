@@ -25,15 +25,6 @@ h1,h2,h3,p{margin:0}
 .top .que{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
 .top .vuelta{font-size:14px;text-decoration:none;padding:9px 14px;border-radius:999px;border:1px solid rgba(0,72,51,.25)}
 
-/* arranque: la demo se abre en claro, sin recorrido */
-.intro{display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(1440px,calc(100% - 48px));margin:0 auto;padding:4px 0 14px}
-.intro h1{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
-.intro h1 em{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
-.intro p{font-size:15px;color:var(--gris);margin-top:5px;line-height:1.4}
-.intro button{flex:none;border-radius:999px;padding:14px 22px;font-weight:500;font-size:15px;border:1px solid var(--bosque);background:var(--bosque);color:#fff;white-space:nowrap}
-body[data-modo="tour"] .intro button{background:transparent;color:var(--bosque);border-color:rgba(0,72,51,.3)}
-body[data-modo="inicio"] .guia{display:none}
-@media (min-width:1700px){.intro h1{font-size:clamp(26px,1.6vw,40px)}.intro p{font-size:clamp(15px,.9vw,20px)}.intro button{font-size:clamp(15px,.85vw,19px);padding:clamp(14px,.9vw,20px) clamp(22px,1.4vw,32px)}}
 
 /* escenario */
 .lienzo{flex:1;display:flex;justify-content:center;align-items:flex-start;padding-top:8px;overflow:hidden}
@@ -240,45 +231,7 @@ body[data-modo="inicio"] .guia{display:none}
 .aviso p u{text-decoration:none;color:var(--l-vio)}
 .aviso .ap svg{display:block}
 
-/* barra de pasos */
-.guia{position:sticky;bottom:0;z-index:30;margin-top:16px;background:rgba(244,240,231,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(0,72,51,.12)}
-.guia-in{width:min(1440px,100%);margin:0 auto;padding:16px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
-.puntos{display:flex;gap:6px}
-.puntos button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,72,51,.25);background:transparent;font:500 12px var(--mono);color:var(--gris);padding:0}
-.puntos button.on{background:var(--bosque);border-color:var(--bosque);color:#fff}
-.puntos button.hecho{background:var(--hielo);border-color:var(--hielo);color:var(--bosque)}
-.texto .k2{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
-.texto h2{font-size:21px;font-weight:600;letter-spacing:-.02em;margin-top:3px}
-.texto p{font-size:15px;color:var(--gris);margin-top:3px;max-width:70ch}
-.flechas{display:flex;gap:10px}
-.flechas button{border-radius:999px;padding:14px 22px;font-weight:500;font-size:15px;border:1px solid rgba(0,72,51,.3);background:transparent}
-.flechas .sig{background:var(--bosque);border-color:var(--bosque);color:#fff}
-.flechas button:disabled{opacity:.35;cursor:default}
-@media (min-width:1700px){.guia-in{width:min(2200px,100%)}.texto h2{font-size:clamp(21px,1.25vw,30px)}.texto p{font-size:clamp(15px,.9vw,20px)}.texto .k2{font-size:clamp(11px,.6vw,14px)}.flechas button{font-size:clamp(15px,.85vw,19px);padding:clamp(14px,.9vw,20px) clamp(22px,1.4vw,32px)}.puntos button{width:clamp(30px,1.8vw,40px);height:clamp(30px,1.8vw,40px);font-size:clamp(12px,.7vw,15px)}}
 
-/* tour guiado (wizard) en ordenador */
-.foco{position:fixed;z-index:34;border-radius:16px;pointer-events:none;box-shadow:0 0 0 9999px rgba(8,10,28,.3),0 0 0 3px rgba(255,255,255,.9);opacity:0;transition:left .4s cubic-bezier(.2,.7,.2,1),top .4s cubic-bezier(.2,.7,.2,1),width .4s,height .4s,opacity .3s}
-.foco.on{opacity:1}
-.tour{position:fixed;z-index:36;width:330px;background:#fff;color:var(--tinta);border-radius:18px;padding:18px 20px 16px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
-.tour.on{opacity:1;transform:none;pointer-events:auto}
-.t-flecha{position:absolute;width:16px;height:16px;background:#fff;transform:rotate(45deg);border-radius:3px}
-.tour[data-lado="izq"] .t-flecha{right:-7px;margin-top:-8px}
-.tour[data-lado="der"] .t-flecha{left:-7px;margin-top:-8px}
-.tour[data-lado="abajo"] .t-flecha{top:-7px;margin-left:-8px}
-.tour[data-lado="arriba"] .t-flecha{bottom:-7px;margin-left:-8px}
-.t-cab{display:flex;align-items:center;gap:12px}
-.t-n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);white-space:nowrap}
-.t-prog{flex:1;height:4px;border-radius:9px;background:var(--hielo);overflow:hidden}
-.t-prog i{display:block;height:100%;background:var(--bosque);border-radius:9px;transition:width .4s}
-.tour h3{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:12px 0 6px}
-.t-x{font-size:15px;line-height:1.45;color:var(--gris)}
-.t-b{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
-.t-b button{border-radius:999px;padding:10px 16px;font-weight:500;font-size:14px;border:1px solid rgba(0,72,51,.25);background:transparent}
-.t-b button:disabled{opacity:.35;cursor:default}
-.t-b .t-sig{background:var(--bosque);border-color:var(--bosque);color:#fff}
-@media (min-width:1001px){.guia{display:none}}
-@media (min-width:1700px){.tour{width:clamp(330px,19vw,460px);padding:22px 24px 20px}.tour h3{font-size:clamp(19px,1.15vw,26px)}.t-x{font-size:clamp(15px,.9vw,19px)}.t-n{font-size:clamp(11px,.6vw,13px)}.t-b button{font-size:clamp(14px,.8vw,17px);padding:clamp(10px,.6vw,13px) clamp(16px,1vw,22px)}}
-@media (max-width:1000px){.tour,.foco{display:none}}
 .brilla{animation:brilla 1.4s ease-out}
 @keyframes brilla{0%{box-shadow:0 0 0 0 rgba(90,62,230,.5)}100%{box-shadow:0 0 0 14px rgba(90,62,230,0)}}
 .entra{animation:entra .45s cubic-bezier(.2,.7,.2,1)}
@@ -293,11 +246,6 @@ body[data-modo="inicio"] .guia{display:none}
   .rot{margin-left:4px}
   .cont .fila{flex-wrap:wrap}
   .cont h1{font-size:28px}
-  .intro{width:auto;margin:0;padding:0 14px 12px;gap:12px}
-  .intro h1{font-size:19px}
-  .intro p{display:none}
-  .intro button{padding:11px 16px;font-size:14px}
-  body[data-modo="tour"] .intro h1{font-size:15px;font-weight:500}
   .app{height:auto}
   .movil{height:640px}
   .pestanas{display:flex;gap:6px;padding:0 14px 12px;width:100%}
@@ -313,29 +261,79 @@ body[data-modo="inicio"] .guia{display:none}
   .tr.th .c3,.tr.th .c4{display:none}
   .cliente{position:static}
   .movil{width:min(360px,100%)}
-  .guia-in{grid-template-columns:1fr;gap:12px;padding:14px}
-  .puntos{display:none}
-  .texto p{display:none}
-  .texto h2{font-size:17px}
-  .flechas button{padding:12px 18px}
   .rot{font-size:13.5px;margin-bottom:10px}
   .rot b{font-size:15px}
-  .flechas{justify-content:space-between}
   .top .que{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* la historia: capítulos arriba en ordenador, abajo y fija en móvil */
+.historia{order:1;width:min(1440px,calc(100% - 48px));margin:0 auto;padding:2px 0 14px}
+.top{order:0}.pestanas{order:2}.lienzo{order:3}
+.caps{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.caps li{flex:1 1 0;min-width:0}
+.caps button{display:block;width:100%;border:0;background:none;padding:0 0 2px;text-align:left}
+.caps button i{display:block;height:4px;border-radius:9px;background:rgba(0,72,51,.14);transition:background .3s}
+.caps button span{display:block;margin-top:7px;font-size:12.5px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.caps button.hecho i{background:var(--bosque)}
+.caps button.on i{background:var(--bosque)}
+.caps button.on span{color:var(--tinta);font-weight:600}
+.caps button:hover span{color:var(--tinta)}
+.h-fila{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:14px}
+.h-texto{min-width:0}
+.h-n{font-size:13px;font-weight:400;color:var(--gris);letter-spacing:0}
+.h-n b{font-weight:500;color:var(--tinta)}
+.h-texto h2{font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.15;margin-top:4px}
+.h-p{font-size:15px;color:var(--gris);line-height:1.45;margin-top:4px;max-width:88ch;min-height:2.9em}
+.h-pista{font-size:14px;font-weight:500;color:var(--l-vio);margin-top:6px}
+.h-pista{min-height:1.45em;line-height:1.45}
+.h-pista[hidden]{display:block;visibility:hidden}
+.h-b{display:flex;gap:10px;flex:none}
+.h-b button{border-radius:999px;padding:13px 22px;font-weight:500;font-size:15px;border:1px solid rgba(0,72,51,.3);background:transparent;white-space:nowrap}
+.h-b .sig{background:var(--bosque);border-color:var(--bosque);color:#fff}
+.h-b button:disabled{opacity:.35;cursor:default}
+@media (min-width:1700px){.h-texto h2{font-size:clamp(24px,1.4vw,34px)}.h-p,.h-n{font-size:clamp(15px,.9vw,20px)}.h-pista{font-size:clamp(14px,.85vw,19px)}.caps button span{font-size:clamp(12.5px,.75vw,16px)}.h-b button{font-size:clamp(15px,.85vw,19px);padding:clamp(13px,.9vw,20px) clamp(22px,1.4vw,32px)}}
+/* lo que se puede pulsar en cada momento: un aro que late, sin oscurecer nada */
+.toca{position:relative;z-index:1}
+.toca::after{content:"";position:absolute;inset:-5px;border-radius:14px;border:2px solid var(--l-vio);pointer-events:none;animation:toca .9s ease-in-out infinite alternate}
+.btn.toca::after,.c-btn.toca::after{border-radius:999px}
+.tr.toca::after{inset:3px;border-radius:12px}
+@keyframes toca{from{opacity:1;transform:none}to{opacity:.3;transform:scale(1.025)}}
+.tr.toca{background:#f7f5ff}
+.tr[data-exp]{cursor:pointer}
+.tr[data-exp]:hover{background:#faf9fe}
+.acepta{display:flex;gap:8px;flex-wrap:wrap}
+.nota-no{margin-top:12px;font-size:13.5px;color:var(--l-gris);background:#f6f5fb;border-radius:12px;padding:10px 14px}
+.nota-no[hidden]{display:none}
+@media (max-width:1000px){
+  body{padding-bottom:0}
+  .historia{order:9;position:sticky;bottom:0;z-index:30;width:100%;margin:16px 0 0;padding:12px 14px 14px;background:rgba(244,240,231,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(0,72,51,.12)}
+  .caps{gap:3px}
+  .caps button span{display:none}
+  .caps button i{height:3px}
+  .h-fila{display:block;margin-top:10px}
+  .h-n{font-size:12px}
+  .h-texto h2{font-size:18px}
+  .h-p{font-size:13.5px;min-height:0}
+  .h-pista{font-size:13.5px}
+  .h-b{margin-top:10px;justify-content:space-between}
+  .h-b button{padding:11px 18px;font-size:14px}
+  .pestanas{padding-top:4px}
+}
 </style>
 </head>
-<body data-v="broker" data-modo="inicio">
+<body data-v="broker">
 <header class="top">
   <a class="logo" href="/" aria-label="amable">amable<i></i></a>
   <span class="que">Demo · Portal de clientes para brokers · Broker, clientes y propuestas inventados</span>
   <a class="vuelta" href="/brokers-hipotecarios">Volver a la página</a>
 </header>
 
-<section class="intro" id="intro">
-  <div><h1>Un portal, dos <em>pantallas.</em></h1><p>La del broker y la de su cliente. Míralas con calma o sigue un expediente de principio a fin, en 9 pasos.</p></div>
-  <button type="button" id="empezar">Ver el recorrido →</button>
+<section class="historia" id="historia" aria-label="La historia, capítulo a capítulo">
+  <ol class="caps" id="caps" aria-label="Capítulos"></ol>
+  <div class="h-fila">
+    <div class="h-texto" aria-live="polite"><h1 class="h-n"><b>La hipoteca de Ferrán y Carlota, de la solicitud a la firma</b> · <span id="h-n"></span></h1><h2 id="h-t"></h2><p class="h-p" id="h-p"></p><p class="h-pista" id="h-pista"></p></div>
+    <div class="h-b"><button type="button" id="ant">← Anterior</button><button type="button" class="sig" id="sig">Siguiente →</button></div>
+  </div>
 </section>
 
 <div class="pestanas" role="tablist" aria-label="Qué vista ver">
@@ -371,23 +369,6 @@ body[data-modo="inicio"] .guia{display:none}
   </section>
 </main></div>
 
-<nav class="guia" aria-label="Pasos de la demo">
-  <div class="guia-in">
-    <div class="puntos" id="puntos"></div>
-    <div class="texto"><p class="k2" id="g-n"></p><h2 id="g-t"></h2><p id="g-p"></p></div>
-    <div class="flechas"><button type="button" id="ant">← Anterior</button><button type="button" class="sig" id="sig">Siguiente →</button></div>
-  </div>
-</nav>
-
-<div class="foco" id="foco" aria-hidden="true"></div>
-<div class="tour" id="tour" role="dialog" aria-live="polite" aria-labelledby="t-t">
-  <span class="t-flecha" id="t-flecha"></span>
-  <div class="t-cab"><p class="t-n" id="t-n"></p><div class="t-prog"><i id="t-barra"></i></div></div>
-  <h3 id="t-t"></h3>
-  <p class="t-x" id="t-x"></p>
-  <div class="t-b"><button type="button" id="t-ant">← Anterior</button><button type="button" class="t-sig" id="t-sig">Siguiente →</button></div>
-</div>
-
 <script>
 (function(){
   var B=document.getElementById('broker'),C=document.getElementById('cliente');
@@ -408,16 +389,17 @@ body[data-modo="inicio"] .guia{display:none}
   var DOCS=[['DNI','Ferrán'],['DNI','Carlota'],['3 últimas nóminas','Ferrán'],['3 últimas nóminas','Carlota'],['Vida laboral','Ferrán'],['Vida laboral','Carlota'],['Declaración de la renta','Ferrán'],['Declaración de la renta','Carlota'],['Contrato de arras','Los dos'],['Extractos del banco (6 meses)','Los dos']];
   function listaB(faltan){return '<div class="docs">'+DOCS.map(function(d,j){var f=faltan.indexOf(j)>-1;return '<div class="doc'+(f?' falta':'')+'"><span class="ic">'+(f?'!':OK)+'</span><span>'+d[0]+' <small>· '+d[1]+'</small></span>'+(f?'<span class="pill am">Falta</span>':'<small>Revisado</small>')+'</div>';}).join('')+'</div>';}
   function listaC(faltan,boton){return '<div class="c-tarj">'+DOCS.map(function(d,j){var f=faltan.indexOf(j)>-1;return '<div class="c-doc'+(f?' falta':'')+'"><span class="ic">'+(f?MAS:OK)+'</span><span>'+d[0]+'<small>'+d[1]+(f?'':' · Recibido')+'</small></span>'+(f&&boton?'<button type="button" class="subir" data-sig>Subir</button>':'')+'</div>';}).join('')+'</div>';}
-  function tabla(fc){
+  function tabla(fc,clic){
     var filas=[
-      ['Ferrán Soler y Carlota Vidal','Primera vivienda · 272.000 €',fc[0],fc[1],fc[2]],
+      ['Ferrán Soler y Carlota Vidal',fc[3]||'Primera vivienda · 272.000 €',fc[0],fc[1],fc[2]],
       ['Marina Ortega','Cambio de hipoteca · 145.000 €','Estudio en los bancos',10,'<span class="pill vio">2 respuestas</span>'],
       ['Hugo y Sara Castro','Primera vivienda · 210.000 €','Documentos',4,'<span class="pill am">Faltan 6</span>'],
       ['Elena Prieto','Segunda vivienda · 180.000 €','Firma en notaría',10,'<span class="pill ok">Firma el jueves</span>']
     ];
     return '<div class="tabla"><div class="tr th"><span>Clientes</span><span>Fase</span><span class="c3">Documentos</span><span class="c4">Siguiente paso</span></div>'+
-      filas.map(function(f,j){return '<div class="tr'+(j===0?' entra':'')+'"><span><b>'+f[0]+'</b><small>'+f[1]+'</small></span><span>'+f[2]+'</span><span class="c3">'+barra(f[3],10,f[3]===10)+'</span><span class="c4">'+f[4]+'</span></div>';}).join('')+'</div>';
+      filas.map(function(f,j){return '<div class="tr'+(j===0?' entra':'')+'"'+(j===0&&clic?' data-exp role="button" tabindex="0"':'')+'><span><b>'+f[0]+'</b><small>'+f[1]+'</small></span><span>'+f[2]+'</span><span class="c3">'+barra(f[3],10,f[3]===10)+'</span><span class="c4">'+f[4]+(j===0&&clic?' <span class="ir">›</span>':'')+'</span></div>';}).join('')+'</div>';
   }
+  function expLista(fase,n,pill,clic){return '<div class="fila"><div><h1>'+L.expH+'</h1><p class="sub">'+L.expS+'</p></div><button type="button" class="btn sec">'+L.expN+'</button></div>'+tabla([fase,n,pill,L.expSub],clic);}
   function detCab(fase){return '<p class="miga">Expedientes / <b>Ferrán Soler y Carlota Vidal</b></p><div class="fila"><div><h1>Ferrán y Carlota</h1><p class="sub">Primera vivienda · Casa de 340.000 € · Hipoteca de 272.000 € a 30 años</p></div><span class="pill vio">'+fase+'</span></div>';}
 
   function bienvenida(){return tel(cab()+'<h2 class="c-h">Hola, Ferrán y Carlota</h2><p class="c-p">Esto es lo que vamos a hacer juntos para vuestra primera casa.</p><div class="c-tarj"><p class="k">Vuestra hipoteca</p><p class="c-num" style="margin-top:8px">272.000 € <small>a 30 años</small></p><p class="c-p" style="margin-top:6px">Para una casa de 340.000 €</p></div><div class="c-tarj">'+lineaTiempo(0)+'</div><button type="button" class="c-btn" data-sig>Empezar con los documentos</button>');}
@@ -430,7 +412,7 @@ body[data-modo="inicio"] .guia{display:none}
   }
   function campos(s){return '<div class="form" style="margin-top:14px">'+s.campos.map(function(c){return '<div class="campo'+(c[2]?' ancho':'')+'"><label>'+c[0]+'</label><div>'+c[1]+'</div></div>';}).join('')+'</div>';}
   function solDetalle(j){var s=SOL[j];
-    return '<p class="miga"><a href="#" data-sollista>Solicitudes</a> / <b>'+s.n+'</b></p><div class="fila"><div><h1>'+s.c+'</h1><p class="sub">Solicitud de '+s.de+' · '+s.cu+'</p></div><button type="button" class="btn pul" data-crear="'+j+'">Crear expediente</button></div>'+
+    return '<p class="miga"><a href="#" data-sollista>Solicitudes</a> / <b>'+s.n+'</b></p><div class="fila"><div><h1>'+s.c+'</h1><p class="sub">Solicitud de '+s.de+' · '+s.cu+'</p></div><div class="acepta"><button type="button" class="btn sec" data-rechazar>No es para nosotros</button><button type="button" class="btn pul" data-aceptar="'+j+'">Aceptar</button></div></div><p class="nota-no" id="nota-no" hidden>Si no le encaja, la archiva y se lo dice a la inmobiliaria. En esta demo, Lucía sigue con Ferrán y Carlota.</p>'+
       '<div class="tarjeta entra" style="margin-top:18px"><p class="k">Revisa lo que ha llegado</p>'+campos(s)+'<p class="sub" style="font-size:13px;margin-top:12px">Ingresos, ahorros y contrato los completan ellos al entrar en su portal.</p></div>'+
       '<div class="tarjeta" style="margin-top:14px"><div class="fila"><p class="k">Contactar</p><div class="contacto"><button type="button" class="btn sec">Email</button><button type="button" class="btn sec">WhatsApp</button><button type="button" class="btn sec">Llamar</button></div></div></div>';
   }
@@ -443,33 +425,19 @@ body[data-modo="inicio"] .guia{display:none}
       '<div class="tarjeta" style="margin-top:14px"><p class="k">Actividad</p><div class="act"><p><i></i><span>Solicitud de '+s.de+'<small>'+s.cu+'</small></span></p><p><i></i><span>Expediente creado<small>Ahora</small></span></p>'+(env?'<p class="entra"><i></i><span>Invitación enviada por '+CANALES[CANAL]+'<small>Ahora</small></span></p>':'')+'</div></div></div></div>';
   }
   var PASOS=[
-    {t:'Llega una solicitud',p:'Puerta Sur Inmobiliaria le pasa a Ferrán y Carlota. Light abre la solicitud, revisa lo que ha mandado la inmobiliaria y crea el expediente. A ellos les llega la invitación a su portal.',sol:1,
-     b:function(h,f){return f===0?solLista(false):(f===1?solDetalle(0):solCreado(0,f===3));},
-     g:[{sel:'#broker [data-sol="0"]',lado:'abajo',t:'Llega una solicitud',x:'Puerta Sur Inmobiliaria le pasa a Ferrán y Carlota. Pulsa en su nombre para ver lo que ha llegado.'},{sel:'#broker [data-crear]',lado:'abajo',t:'Revisa y crea el expediente',x:'Light ve el piso, el precio, el contacto y la nota de la inmobiliaria. Pulsa «Crear expediente».'},{sel:'#broker .invita',lado:'abajo',t:'Envía la invitación',x:'El expediente ya está creado. Elige por dónde les llega: WhatsApp, SMS o email. Pulsa «Enviar invitación».'},{sel:'#cliente .aviso',lado:'izq',t:'Les llega un mensaje de Lucía',x:'Con el enlace a su portal: ahí siguen su hipoteca, suben sus documentos y le escriben. No tienen que instalar nada.'}],
+    {b:function(h,f){return f===0?solLista(false):(f===1?solDetalle(0):solCreado(0,f===3));},
      c:function(h,f){var IC={wa:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><path d="M10 3a7 7 0 0 0-6 10.6L3 17l3.5-1A7 7 0 1 0 10 3z"/></svg>',sms:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><path d="M3 4.5h14v9H8l-4 3v-3H3z"/></svg>',email:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="14" height="10" rx="2"/><path d="m3.5 6 6.5 5 6.5-5"/></svg>'};return tel('','<div class="inicio-m" aria-hidden="true"><div class="rej"><span class="ico"><i style="background:#f2c14e"></i>Calendario</span><span class="ico"><i style="background:#7fb3e6"></i>Fotos</span><span class="ico"><i style="background:#9aa3ad"></i>Cámara</span><span class="ico"><i style="background:#f4e3a1"></i>Notas</span><span class="ico"><i style="background:#2b2b33"></i>Reloj</span><span class="ico"><i style="background:#5fa8e8"></i>Tiempo</span><span class="ico"><i style="background:#7cc58b"></i>Mapas</span><span class="ico"><i style="background:#8e8e96"></i>Ajustes</span><span class="ico"><i style="background:#f5f5f7"></i>Recordatorios</span><span class="ico"><i style="background:#3b3b44"></i>Calculadora</span><span class="ico"><i style="background:#f29b38"></i>Libros</span><span class="ico"><i style="background:#2f6fd6"></i>Banco</span><span class="ico"><i style="background:#9b5de5"></i>Podcasts</span><span class="ico"><i style="background:#f7f7fa"></i>Salud</span><span class="ico"><i style="background:#f6c344"></i>Casa</span><span class="ico"><i style="background:#4f8ef7"></i>Archivos</span></div><div class="dock"><i style="background:#3fb36b" aria-label="Teléfono"></i><i style="background:#4a8ef0" aria-label="Navegador"></i><i style="background:#4f7be0" aria-label="Correo"></i><i style="background:#f06b6b" aria-label="Música"></i></div></div>'+(f===3?'<div class="aviso"><span class="ap '+CANAL+'">'+IC[CANAL]+'</span><div><b>'+CANALES[CANAL]+' <small>ahora</small></b><p class="de">Light · Lucía M.</p><p>Hola, Ferrán y Carlota. Abrid este enlace para seguir vuestra hipoteca: <u>clientes.light.es/ferran-carlota</u>. Ahí podréis subir vuestros documentos, ver en qué punto está todo y escribirme cuando queráis.</p></div></div>':''));}},
-    {t:'Completan lo que falta',p:'Sin instalar nada: se abre en el navegador del móvil. Light ya tiene el piso y el precio; ellos solo añaden ingresos, ahorros y contrato, y ven su hipoteca y los pasos que vienen.',
-     g:[{sel:'#cliente [data-sig]',lado:'izq',t:'Completan lo que falta',x:'Light ya tiene el piso y el precio. Ellos añaden solo 3 datos. Pulsa «Guardar y seguir».'}],
-     b:function(){return '<div class="fila"><div><h1>Expedientes</h1><p class="sub">4 activos · 1 nuevo hoy</p></div><button type="button" class="btn sec">Nuevo expediente</button></div>'+tabla(['Documentos',0,'<span class="pill vio">Invitación abierta</span>']);},
+    {b:function(){return '<div class="fila"><div><h1>Expedientes</h1><p class="sub">4 activos · 1 nuevo hoy</p></div><button type="button" class="btn sec">Nuevo expediente</button></div>'+tabla(['Documentos',0,'<span class="pill vio">Invitación abierta</span>']);},
      c:function(){return tel(cab()+'<h2 class="c-h">Hola, Ferrán y Carlota</h2><p class="c-p">Ya tenemos vuestro piso y el precio. Para preparar la hipoteca nos faltan 3 datos.</p><div class="c-tarj"><div class="c-dato"><small>Ingresos netos al mes, entre los dos</small><b>4.300 €</b></div><div class="c-dato"><small>Ahorros para la entrada</small><b>68.000 € + gastos</b></div><div class="c-dato"><small>Contrato</small><b>Indefinido, los dos</b></div></div><button type="button" class="c-btn" data-sig>Guardar y seguir</button>');}},
-    {t:'Suben sus papeles desde el móvil',p:'Cada uno ve su lista: lo que ya está y lo que falta. Light lo ve al momento en su panel, sin WhatsApp ni correos sueltos.',
-     g:[{sel:'#broker .tabla .tr:nth-child(2)',lado:'abajo',t:'Suben sus papeles desde el móvil',x:'Cada uno ve su lista a la derecha. Light ve el avance al momento en su panel: 7 de 10, sin WhatsApp ni correos sueltos.'}],
-     b:function(){return '<div class="fila"><div><h1>Expedientes</h1><p class="sub">4 activos</p></div><button type="button" class="btn sec">Nuevo expediente</button></div>'+tabla(['Documentos',7,'<span class="pill am">Faltan 3</span>'])+'<div class="tarjeta entra" style="margin-top:16px"><p class="k">Hace un momento</p><div class="act"><p><i></i><span>Ferrán subió sus 3 últimas nóminas y su vida laboral<small>9:52</small></span></p><p><i></i><span>Carlota subió su DNI y sus nóminas<small>9:58</small></span></p></div></div>';},
+    {b:function(){return '<div class="fila"><div><h1>Expedientes</h1><p class="sub">4 activos</p></div><button type="button" class="btn sec">Nuevo expediente</button></div>'+tabla(['Documentos',7,'<span class="pill am">Faltan 3</span>'])+'<div class="tarjeta entra" style="margin-top:16px"><p class="k">Hace un momento</p><div class="act"><p><i></i><span>Ferrán subió sus 3 últimas nóminas y su vida laboral<small>9:52</small></span></p><p><i></i><span>Carlota subió su DNI y sus nóminas<small>9:58</small></span></p></div></div>';},
      c:function(){return tel(cab()+'<h2 class="c-h">Vuestros documentos</h2><p class="c-p">7 de 10. Os quedan 3.</p>'+listaC([5,7,9],false));}},
-    {t:'Light recuerda lo que falta, sin perseguir',p:'En el expediente, el broker ve qué falta de cada titular. Pulsa «Recordar» y a Carlota le llega el aviso con el enlace para subirlo.',
-     g:[{sel:'#broker [data-sig]',lado:'abajo',t:'Falta algo: un clic',x:'A Carlota le faltan papeles. Pulsa «Recordar lo que falta».',accion:1},{sel:'#cliente .aviso',lado:'izq',t:'Carlota recibe el aviso',x:'Con el enlace para subirlo en un minuto. Sin perseguirla por WhatsApp ni por teléfono.'}],
-     b:function(h){return detCab('Documentos')+'<div class="det"><div class="tarjeta"><div class="fila"><p class="k">Documentos · 7 de 10</p><button type="button" class="btn'+(h?' sec':' pul')+'" data-sig>'+(h?'Recordatorio enviado ✓':'Recordar lo que falta')+'</button></div><div style="margin-top:8px">'+listaB([5,7,9])+'</div></div><div class="tarjeta"><p class="k">Actividad</p><div class="act"><p><i></i><span>Invitación abierta por Ferrán<small>Ayer, 9:44</small></span></p><p><i></i><span>7 documentos recibidos<small>Ayer, 9:58</small></span></p><p><i></i><span>Faltan 3 desde ayer<small>Hoy</small></span></p>'+(h?'<p class="entra"><i></i><span>Recordatorio enviado a Carlota<small>Ahora</small></span></p>':'')+'</div></div></div>';},
+    {b:function(h){return detCab('Documentos')+'<div class="det"><div class="tarjeta"><div class="fila"><p class="k">Documentos · 7 de 10</p><button type="button" class="btn'+(h?' sec':' pul')+'" data-sig>'+(h?'Recordatorio enviado ✓':'Recordar lo que falta')+'</button></div><div style="margin-top:8px">'+listaB([5,7,9])+'</div></div><div class="tarjeta"><p class="k">Actividad</p><div class="act"><p><i></i><span>Invitación abierta por Ferrán<small>Ayer, 9:44</small></span></p><p><i></i><span>7 documentos recibidos<small>Ayer, 9:58</small></span></p><p><i></i><span>Faltan 3 desde ayer<small>Hoy</small></span></p>'+(h?'<p class="entra"><i></i><span>Recordatorio enviado a Carlota<small>Ahora</small></span></p>':'')+'</div></div></div>';},
      c:function(h){return tel(cab()+'<h2 class="c-h">Vuestros documentos</h2><p class="c-p">7 de 10. Os quedan 3.</p>'+listaC([5,7,9],true),!h?'':'<div class="aviso"><span class="ap">'+LOGO+'</span><div><b>Light <small>ahora</small></b><p>Carlota, te faltan tu vida laboral y tu declaración de la renta. Súbelas aquí en un minuto.</p></div></div>');}},
-    {t:'Papeles completos: a los bancos',p:'Con los 10 documentos, Light envía el expediente a Santander, CaixaBank e ING. Los clientes ven que está en estudio y que no tienen que hacer nada.',
-     g:[{sel:'#broker .bancos',lado:'abajo',t:'A los bancos',x:'Con los 10 papeles, Light envía el expediente a 3 bancos. Ferrán y Carlota ven que está en estudio y que no tienen que hacer nada.'}],
-     b:function(){return detCab('Estudio en los bancos')+'<div class="tarjeta" style="margin-top:18px"><div class="fila"><p class="k">Documentos</p><span class="pill ok">10 de 10 · completos</span></div><div style="margin-top:12px">'+barra(10,10,true)+'</div></div><div class="bancos entra">'+[['Santander','santander'],['CaixaBank','caixabank'],['ING','ing']].map(function(x){var n=x[0];return '<div class="banco"><div class="fila"><b class="bn">'+logo(x[1],n)+n+'</b><span class="pill gr">Enviado hoy</span></div><p>Esperando respuesta</p></div>';}).join('')+'</div>'+'<div class="toast"><i>✓</i>Expediente enviado a 3 bancos</div>';},
+    {b:function(){return detCab('Estudio en los bancos')+'<div class="tarjeta" style="margin-top:18px"><div class="fila"><p class="k">Documentos</p><span class="pill ok">10 de 10 · completos</span></div><div style="margin-top:12px">'+barra(10,10,true)+'</div></div><div class="bancos entra">'+[['Santander','santander'],['CaixaBank','caixabank'],['ING','ing']].map(function(x){var n=x[0];return '<div class="banco"><div class="fila"><b class="bn">'+logo(x[1],n)+n+'</b><span class="pill gr">Enviado hoy</span></div><p>Esperando respuesta</p></div>';}).join('')+'</div>'+'<div class="toast"><i>✓</i>Expediente enviado a 3 bancos</div>';},
      c:function(){return tel(cab()+'<h2 class="c-h">Lo estamos estudiando con 3 bancos</h2><p class="c-p">Ya tenemos todo. Ahora no tenéis que hacer nada: os avisamos en cuanto respondan.</p><div class="c-tarj">'+lineaTiempo(1)+'</div>');}},
-    {t:'Una duda mientras esperan',p:'En vez de llamar o escribir por WhatsApp, preguntan desde el portal. A Light le llega al panel, junto al expediente.',msj:1,
-     g:[{sel:'#cliente [data-sig]',lado:'izq',t:'Una duda mientras esperan',x:'En vez de llamar, preguntan desde su portal. Pulsa «Enviar».',accion:1},{sel:'#broker .hilo',lado:'abajo',t:'Llega al panel, con su expediente',x:'Light la ve junto al expediente y contesta desde aquí, sin buscar entre chats.'},{sel:'#avisos',lado:'arriba',t:'Y elige cómo le avisan',x:'En el panel, por correo o en el WhatsApp del despacho. El cliente escribe desde su portal y no ve su número.'}],
-     b:function(h){return h?mensajes(true,true):PASOS[4].b().replace(/<div class="toast">.*<\/div>$/,'');},
+    {b:function(h){return h?mensajes(true,true):PASOS[4].b().replace(/<div class="toast">.*<\/div>$/,'');},
      c:function(h){return PASOS[4].c().replace('<div class="cuerpo',hoja(h,true)+'<div class="cuerpo');}},
-    {t:'Llegan las propuestas',p:'Light compara las propuestas de los bancos y comparte las dos mejores. Aún no son una aprobación: el banco aprueba después de tasar la casa. (Propuestas inventadas: no son reales de estos bancos.)',
-     g:[{sel:'#cliente [data-sig]',lado:'izq',t:'Llegan las propuestas',x:'Light comparte las dos mejores, explicadas en claro, y avisa de que aún no están aprobadas. Pulsa «Seguimos con la fija». (Inventadas para la demo.)'}],
-     b:function(){return detCab('Propuestas')+'<div class="bancos">'+
+    {b:function(){return detCab('Propuestas')+'<div class="bancos">'+
        '<div class="banco elegida"><div class="fila"><b class="bn">'+logo('santander','Santander')+'Santander</b><span class="pill vio">Propuesta</span></div><p class="cifra">1.068 € <small>al mes</small></p><p>Fija al 2,45 % · 30 años</p></div>'+
        '<div class="banco"><div class="fila"><b class="bn">'+logo('caixabank','CaixaBank')+'CaixaBank</b><span class="pill vio">Propuesta</span></div><p class="cifra">1.019 € <small>al mes</small></p><p>Mixta: 2,10 % los 10 primeros años; después, euríbor + 0,75 %</p></div>'+
        '<div class="banco"><div class="fila"><b class="bn">'+logo('ing','ING')+'ING</b><span class="pill am">Estudiando</span></div><p>Respuesta prevista esta semana</p></div>'+
@@ -479,121 +447,93 @@ body[data-modo="inicio"] .guia{display:none}
        '<div class="oferta sel"><p class="k bn">'+logo('santander','Santander')+'Santander · Fija</p><p class="c-num" style="margin-top:6px">1.068 € <small>al mes</small></p><p>Pagáis siempre lo mismo durante los 30 años, aunque suba el euríbor.</p></div>'+
        '<div class="oferta"><p class="k bn">'+logo('caixabank','CaixaBank')+'CaixaBank · Mixta</p><p class="c-num" style="margin-top:6px">1.019 € <small>al mes</small></p><p>Los 10 primeros años pagáis menos. Después, la cuota cambia con el euríbor.</p></div>'+
        '<button type="button" class="c-btn" data-sig>Seguimos con la fija</button><p class="c-nota">Datos inventados para esta demo: no son propuestas reales de estos bancos ni trabajamos con ellos.</p>');}},
-    {t:'Tasación, aprobación y FEIN',p:'Primero se tasa la casa; con la tasación, el banco aprueba la operación y emite la FEIN, su oferta firme. La ley da al menos 10 días para revisarla, y antes de firmar hay que pasar por la notaría. El portal se lo recuerda.',
-     g:[{sel:'#notaria',lado:'izq',t:'FEIN y notaría',x:'Ya está aprobada: la FEIN es la oferta firme del banco. La ley da al menos 10 días para revisarla, y el portal les recuerda la cita en la notaría.'}],
-     b:function(){return detCab('FEIN')+'<div class="det"><div class="tarjeta"><p class="k">Propuesta elegida · aprobada</p><p style="font-weight:300;font-size:30px;letter-spacing:-.03em;margin-top:8px">Santander · 1.068 € al mes</p><p class="sub">Fija al 2,45 % · 30 años</p><div class="hitos"><span class="pill ok">Tasación · 12 nov</span><span class="pill ok">Aprobada en riesgos · 18 nov</span><span class="pill ok">FEIN emitida · 20 nov</span><span class="pill vio">Notaría · 30 nov</span><span class="pill gr">Firma · 1 dic</span></div></div><div class="tarjeta"><p class="k">Actividad</p><div class="act"><p><i></i><span>Los clientes eligieron la propuesta fija<small>6 nov</small></span></p><p><i></i><span>Tasación recibida<small>12 nov</small></span></p><p><i></i><span>Santander aprueba la operación<small>18 nov</small></span></p><p><i></i><span>FEIN enviada a los clientes<small>20 nov</small></span></p><p><i></i><span>Recordatorio de notaría programado<small>29 nov</small></span></p></div></div></div>';},
+    {b:function(){return detCab('FEIN')+'<div class="det"><div class="tarjeta"><p class="k">Propuesta elegida · aprobada</p><p style="font-weight:300;font-size:30px;letter-spacing:-.03em;margin-top:8px">Santander · 1.068 € al mes</p><p class="sub">Fija al 2,45 % · 30 años</p><div class="hitos"><span class="pill ok">Tasación · 12 nov</span><span class="pill ok">Aprobada en riesgos · 18 nov</span><span class="pill ok">FEIN emitida · 20 nov</span><span class="pill vio">Notaría · 30 nov</span><span class="pill gr">Firma · 1 dic</span></div></div><div class="tarjeta"><p class="k">Actividad</p><div class="act"><p><i></i><span>Los clientes eligieron la propuesta fija<small>6 nov</small></span></p><p><i></i><span>Tasación recibida<small>12 nov</small></span></p><p><i></i><span>Santander aprueba la operación<small>18 nov</small></span></p><p><i></i><span>FEIN enviada a los clientes<small>20 nov</small></span></p><p><i></i><span>Recordatorio de notaría programado<small>29 nov</small></span></p></div></div></div>';},
      c:function(){return tel(cab()+'<h2 class="c-h">Aprobada: ya tenéis la FEIN</h2><p class="c-p">Es la oferta firme del banco. La ley os da al menos 10 días para revisarla con calma antes de firmar.</p><div class="c-tarj"><p class="k bn">'+logo('santander','Santander')+'Santander · Fija</p><p class="c-num" style="margin-top:6px">1.068 € <small>al mes</small></p><button type="button" class="c-btn sec" style="margin-top:12px">Ver la FEIN</button></div><div class="c-tarj" id="notaria"><p class="k">Antes de firmar</p><p style="font-size:15px;margin-top:8px;font-weight:500">Cita en la notaría · lunes 30, 10:00</p><p class="c-p" style="margin-top:4px">El notario os explica la hipoteca y resuelve vuestras dudas.</p></div><div class="c-tarj">'+lineaTiempo(4)+'</div>');}},
-    {t:'Firmada',p:'Ferrán y Carlota firman y tienen sus llaves. El expediente queda cerrado y con todo guardado en un solo sitio.',
-     g:[{sel:'#cliente .fiesta',lado:'izq',t:'¡Firmado!',x:'Ferrán y Carlota tienen su casa, y Light cierra el expediente con todo guardado en un solo sitio.'}],
-     b:function(){return '<div class="fila"><div><h1>Expedientes</h1><p class="sub">3 activos · 1 cerrado hoy</p></div><button type="button" class="btn sec">Nuevo expediente</button></div>'+tabla(['Firmada',10,'<span class="pill ok">Cerrado ✓</span>'])+'<div class="toast"><i>✓</i>Ferrán y Carlota han firmado</div>';},
+    {b:function(){return '<div class="fila"><div><h1>Expedientes</h1><p class="sub">3 activos · 1 cerrado hoy</p></div><button type="button" class="btn sec">Nuevo expediente</button></div>'+tabla(['Firmada',10,'<span class="pill ok">Cerrado ✓</span>'])+'<div class="toast"><i>✓</i>Ferrán y Carlota han firmado</div>';},
      c:function(){return tel(cab()+'<div class="fiesta"><div class="llave"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5a3ee6" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></div><h2 class="c-h">¡Enhorabuena, ya tenéis casa!</h2><p class="c-p">Firmado el 1 de diciembre. Todos vuestros documentos y la escritura quedan aquí guardados.</p></div><div class="c-tarj">'+lineaTiempo(6)+'</div><button type="button" class="c-btn sec">Valorar a Light</button>');}}
   ];
 
-  // Al abrir no hay recorrido: se ven las dos pantallas en claro. El recorrido empieza al pedirlo.
-  var INICIO={b:function(){return PASOS[2].b();},c:function(){return bienvenida().replace(/<button[^>]*data-sig>[^<]*<\/button>/,'');}};
+  var L={"expH": "Expedientes", "expS": "4 activos · 1 nuevo hoy", "expN": "Nuevo expediente", "expSub": "Primera vivienda · 340.000 €", "nuevo": "Nuevo", "sinInv": "Sin invitar", "docs": "Documentos", "abierta": "Invitación abierta"};
+  // La historia: once capítulos, de la solicitud a la firma. Se abre en el primero, en claro.
+  var CAPS=[
+    {t:"Llega",h:"Llega una solicitud",p:"Lunes, 9:30. Puerta Sur Inmobiliaria le pasa a Lucía una pareja que acaba de firmar arras: Ferrán y Carlota. Ellos todavía no conocen a Light.",m:[{b:function(){return solLista(false);},c:function(){return PASOS[0].c(false,0);},lado:'sol',v:'broker',sel:"#broker [data-sol=\"0\"]",pista:"Pulsa en sus nombres para abrirla."}]},
+    {t:"La revisa",h:"Lucía la revisa",p:"Ve lo que ha mandado la inmobiliaria: el piso, el precio, el contacto y una nota. Los ingresos y los ahorros no los tiene: eso lo pondrán ellos. Si no le encaja, puede decir que no.",m:[{b:function(){return solDetalle(0);},c:function(){return PASOS[0].c(false,0);},lado:'sol',v:'broker',sel:"#broker [data-aceptar]",pista:"Pulsa «Aceptar»."}]},
+    {t:"La acepta",h:"La acepta",p:"Le encaja, así que la acepta. La solicitud pasa a Expedientes, todavía sin invitar.",m:[{b:function(){return expLista(L.nuevo,0,'<span class="pill am">'+L.sinInv+'</span>',true);},c:function(){return PASOS[0].c(false,0);},lado:'exp',v:'broker',sel:"#broker [data-exp]",pista:"Pulsa en su expediente."}]},
+    {t:"Les invita",h:"Les invita a su portal",p:"Elige WhatsApp y les manda el enlace. No tienen que instalar nada ni crear contraseña.",m:[{b:function(){return solCreado(0,false);},c:function(){return PASOS[0].c(false,0);},lado:'exp',v:'broker',sel:"#broker [data-invitar]",pista:"Pulsa «Enviar invitación»."},
+      {b:function(){return solCreado(0,true);},c:function(){return PASOS[0].c(true,3);},lado:'exp',v:'cliente',sel:"",pista:"A Ferrán le llega el mensaje de Lucía."}]},
+    {t:"Completan",h:"Completan lo que falta",p:"Abren el enlace en el móvil. Light ya tiene el piso y el precio: ellos solo añaden ingresos, ahorros y contrato.",m:[{b:function(){return expLista(L.docs,0,'<span class="pill vio">'+L.abierta+'</span>');},c:function(){return PASOS[1].c();},lado:'exp',v:'cliente',sel:"#cliente [data-sig]",pista:"Pulsa «Guardar y seguir»."}]},
+    {t:"Suben papeles",h:"Suben sus papeles",p:"Cada uno tiene su lista en el móvil. Lucía ve que van por 7 de 10 y le recuerda a Carlota lo que le falta, sin perseguirla por WhatsApp.",m:[{b:function(){return PASOS[3].b(false);},c:function(){return PASOS[2].c();},lado:'exp',v:'broker',sel:"#broker [data-sig]",pista:"Pulsa «Recordar lo que falta»."},
+      {b:function(){return PASOS[3].b(true);},c:function(){return PASOS[3].c(true);},lado:'exp',v:'cliente',sel:"",pista:"A Carlota le llega el aviso con el enlace."}]},
+    {t:"A los bancos",h:"A los bancos",p:"Con los 10 papeles, Lucía manda el expediente a tres bancos. Ferrán y Carlota ven que ahora no tienen que hacer nada.",m:[{b:function(){return PASOS[4].b();},c:function(){return PASOS[4].c();},lado:'exp',v:'broker',sel:"",pista:""}]},
+    {t:"Una duda",h:"Una duda mientras esperan",p:"En vez de llamar, preguntan desde su portal. A Lucía le llega al panel, junto al expediente, y contesta desde ahí.",m:[{b:function(){return PASOS[5].b(false);},c:function(){return PASOS[5].c(false);},lado:'exp',v:'cliente',sel:"#cliente .hoja [data-sig]",pista:"Pulsa «Enviar»."},
+      {b:function(){return PASOS[5].b(true);},c:function(){return PASOS[5].c(true);},lado:'msj',v:'broker',sel:"",pista:"Lucía la ve en Mensajes. Ellos nunca ven su número."}]},
+    {t:"Propuestas",h:"Llegan las propuestas",p:"Lucía comparte las dos mejores, explicadas en claro. Todavía no es la aprobación: el banco la da después de tasar la casa. (Propuestas inventadas.)",m:[{b:function(){return PASOS[6].b();},c:function(){return PASOS[6].c();},lado:'exp',v:'cliente',sel:"#cliente [data-sig]",pista:"Pulsa «Seguimos con la fija»."}]},
+    {t:"FEIN",h:"Tasación, aprobación y FEIN",p:"Tasan la casa, el banco aprueba y les manda la FEIN, su oferta firme. Tienen al menos 10 días para revisarla, y el portal les recuerda la notaría.",m:[{b:function(){return PASOS[7].b();},c:function(){return PASOS[7].c();},lado:'exp',v:'cliente',sel:"",pista:""}]},
+    {t:"Firman",h:"Firman",p:"Ya tienen casa. Lucía cierra el expediente con todo guardado en un solo sitio.",m:[{b:function(){return PASOS[8].b();},c:function(){return PASOS[8].c();},lado:'exp',v:'cliente',sel:"",pista:""}]}
+  ];
+  var TXT={"cap": "Capítulo", "de": "de", "sig": "Siguiente →", "fin": "Volver al principio", "preg": "Nueva pregunta de Ferrán y Carlota"};
   var lSol=document.getElementById('l-sol'), nSol=document.getElementById('n-sol');
   var msgs=0, lExp=document.getElementById('l-exp'), lMsj=document.getElementById('l-msj'), nMsj=document.getElementById('n-msj');
-  function lado(v){ lSol.classList.toggle('on',v==='sol'); nSol.textContent=(modo==='tour'&&i===0&&f<2)?'3':'2'; lExp.classList.toggle('on',v==='exp'); lMsj.classList.toggle('on',v==='msj'); nMsj.hidden=!(msgs||v==='msj'); }
+  var i=0, f=0, N=CAPS.length;
+  function lado(v){ lSol.classList.toggle('on',v==='sol'); nSol.textContent=i<2?'3':'2'; lExp.classList.toggle('on',v==='exp'); lMsj.classList.toggle('on',v==='msj'); nMsj.hidden=!(msgs||v==='msj'); }
   function cierraHoja(){ [].slice.call(C.querySelectorAll('.velo,.hoja')).forEach(function(e){e.remove();}); }
   function abreHoja(env){ cierraHoja(); C.insertAdjacentHTML('beforeend',hoja(env,false));
     var e=C.querySelector('[data-env]'), x=C.querySelector('[data-cierra]');
-    if(e) e.addEventListener('click',function(){ msgs=1; abreHoja(true); lado('exp'); var t0=B.querySelector('.toast'); if(t0) t0.remove(); B.insertAdjacentHTML('beforeend','<div class="toast"><i>✓</i>Nueva pregunta de Ferrán y Carlota</div>'); });
+    if(e) e.addEventListener('click',function(){ msgs=1; abreHoja(true); var t0=B.querySelector('.toast'); if(t0) t0.remove(); B.insertAdjacentHTML('beforeend','<div class="toast"><i>✓</i>'+TXT.preg+'</div>'); lado(lExp.classList.contains('on')?'exp':(lSol.classList.contains('on')?'sol':'msj')); });
     if(x) x.addEventListener('click',cierraHoja);
     C.querySelector('.velo').addEventListener('click',cierraHoja); }
   function engancha(){ [].slice.call(C.querySelectorAll('[data-preg]')).forEach(function(el){el.addEventListener('click',function(){abreHoja(false);});}); }
-  lMsj.addEventListener('click',function(e){ e.preventDefault(); tour.classList.remove('on'); foco.classList.remove('on'); B.innerHTML=mensajes(msgs>0); B.scrollTop=0; lado('msj'); nMsj.hidden=!msgs; });
+  function suelta(){ [].slice.call(document.querySelectorAll('.toca')).forEach(function(e){e.classList.remove('toca');}); }
+  lMsj.addEventListener('click',function(e){ e.preventDefault(); suelta(); B.innerHTML=mensajes(msgs>0); B.scrollTop=0; lado('msj'); });
   lExp.addEventListener('click',function(e){ e.preventDefault(); pinta(); });
-  lSol.addEventListener('click',function(e){ e.preventDefault(); tour.classList.remove('on'); foco.classList.remove('on'); B.innerHTML=solLista(false); B.scrollTop=0; lado('sol'); });
-  // abrir una solicitud, volver a la lista y crear el expediente
-  B.addEventListener('click',function(e){ var r=e.target.closest('[data-sol]'), c=e.target.closest('[data-crear]'), l=e.target.closest('[data-sollista]');
-    var cn=e.target.closest('[data-canal]'), iv=e.target.closest('[data-invitar]');
+  lSol.addEventListener('click',function(e){ e.preventDefault(); suelta(); B.innerHTML=solLista(false); B.scrollTop=0; lado('sol'); if(i===0) marca('#broker [data-sol="0"]'); });
+  // lo que se pulsa en el panel hace avanzar la historia
+  B.addEventListener('click',function(e){ var t=e.target, r=t.closest('[data-sol]'), a=t.closest('[data-aceptar]'), no=t.closest('[data-rechazar]'), ex=t.closest('[data-exp]'), l=t.closest('[data-sollista]');
+    var cn=t.closest('[data-canal]'), iv=t.closest('[data-invitar]');
     if(cn){ CANAL=cn.dataset.canal; [].slice.call(B.querySelectorAll('[data-canal]')).forEach(function(x){var on=x===cn; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on);}); return; }
-    if(modo==='tour'){ if(i===0&&f===0&&r&&r.dataset.sol==='0') sigue(); else if(i===0&&f===1&&c) sigue(); else if(i===0&&f===2&&iv) sigue(); if(l) e.preventDefault(); return; }
-    if(iv){ B.innerHTML=solCreado(+iv.dataset.invitar,true); lado('exp'); return; }
-    if(l){ e.preventDefault(); B.innerHTML=solLista(false); lado('sol'); }
-    else if(c){ B.innerHTML=solCreado(+c.dataset.crear,false); lado('exp'); }
-    else if(r){ B.innerHTML=solDetalle(+r.dataset.sol); lado('sol'); }
-    else return; B.scrollTop=0; tour.classList.remove('on'); foco.classList.remove('on'); });
-  B.addEventListener('keydown',function(e){ var r=e.target.closest('[data-sol]'); if(r&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); r.click(); } });
-  var modo='inicio', TXT={ver:'Ver el recorrido →',salir:'Salir del recorrido'};
-  var i=0, f=0, N=PASOS.length;
-  var puntos=document.getElementById('puntos');
-  puntos.innerHTML=PASOS.map(function(p,j){return '<button type="button" aria-label="Paso '+(j+1)+': '+p.t+'">'+(j+1)+'</button>';}).join('');
-  var pb=[].slice.call(puntos.children);
-  var ant=document.getElementById('ant'),sig=document.getElementById('sig');
-  var tour=document.getElementById('tour'),foco=document.getElementById('foco');
-  function guia(){return PASOS[i].g[f];}
+    if(l){ e.preventDefault(); suelta(); B.innerHTML=solLista(false); B.scrollTop=0; lado('sol'); if(i===0) marca('#broker [data-sol="0"]'); return; }
+    if(no){ var n=document.getElementById('nota-no'); if(n) n.hidden=false; return; }
+    if(r&&r.dataset.sol==='0'){ if(i===0) sigue(); else if(i===1) pinta(); return; }
+    if((i===1&&a)||(i===2&&ex)||(i===3&&f===0&&iv)) sigue(); });
+  B.addEventListener('keydown',function(e){ var r=e.target.closest('[data-sol],[data-exp]'); if(r&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); r.click(); } });
+  var capsEl=document.getElementById('caps');
+  capsEl.innerHTML=CAPS.map(function(c,j){return '<li><button type="button" aria-label="'+TXT.cap+' '+(j+1)+': '+c.h+'"><i></i><span>'+c.t+'</span></button></li>';}).join('');
+  var cb=[].slice.call(capsEl.querySelectorAll('button'));
+  var ant=document.getElementById('ant'), sig=document.getElementById('sig');
+  var hN=document.getElementById('h-n'), hT=document.getElementById('h-t'), hP=document.getElementById('h-p'), hPi=document.getElementById('h-pista');
+  function pestana(v){ document.body.dataset.v=v; [].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(x){var on=x.dataset.ver===v; x.classList.toggle('on',on); x.setAttribute('aria-selected',on);}); }
+  // marca lo que hay que pulsar y lo deja a la vista dentro de su pantalla (sin mover la página)
+  function marca(sel){ if(!sel) return; var el=document.querySelector(sel); if(!el) return; el.classList.add('toca');
+    var cu=el.closest('.cuerpo,.cont'); if(!cu) return; var cr=cu.getBoundingClientRect(), er=el.getBoundingClientRect();
+    if(er.bottom>cr.bottom-12||er.top<cr.top+12) cu.scrollTop+=er.top-cr.top-(cr.height-er.height)/2; }
   function pinta(){
-    if(modo==='inicio'){ B.innerHTML=INICIO.b(); C.innerHTML=INICIO.c(); B.scrollTop=0; lado('exp'); engancha(); tour.classList.remove('on'); foco.classList.remove('on'); return; }
-    var p=PASOS[i], h=f>0;
-    B.innerHTML=p.b(h,f); C.innerHTML=p.c(h,f); lado(p.msj&&h?'msj':(p.sol&&f<2?'sol':'exp')); if(i===0&&f===0) CANAL='wa'; engancha();
-    document.getElementById('g-n').textContent='Paso '+(i+1)+' de '+N;
-    document.getElementById('g-t').textContent=p.t;
-    document.getElementById('g-p').textContent=p.p;
-    pb.forEach(function(b,j){b.classList.toggle('on',j===i);b.classList.toggle('hecho',j<i);b.setAttribute('aria-current',j===i?'step':'false');});
-    ant.disabled=i===0; sig.textContent=i===N-1?'Terminar':'Siguiente →';
+    var c=CAPS[i], m=c.m[f];
+    B.innerHTML=m.b(); C.innerHTML=m.c(); B.scrollTop=0; lado(m.lado); if(i===0) CANAL='wa'; engancha();
     [].slice.call(document.querySelectorAll('[data-sig]')).forEach(function(el){el.addEventListener('click',sigue);});
-    B.scrollTop=0;
-    var g=guia();
-    document.getElementById('t-n').textContent='Paso '+(i+1)+' de '+N;
-    document.getElementById('t-barra').style.width=Math.round((i+1)/N*100)+'%';
-    document.getElementById('t-t').textContent=g.t;
-    document.getElementById('t-x').textContent=g.x;
-    document.getElementById('t-ant').disabled=(i===0&&f===0);
-    document.getElementById('t-sig').textContent=(i===N-1&&f===p.g.length-1)?'Terminar':'Siguiente →';
-    tour.classList.remove('on'); foco.classList.remove('on');
-    setTimeout(coloca,60); setTimeout(coloca,520);
+    hN.textContent=TXT.cap+' '+(i+1)+' '+TXT.de+' '+N; hT.textContent=c.h; hP.textContent=c.p; hPi.textContent=m.pista; hPi.hidden=!m.pista;
+    cb.forEach(function(b,j){b.classList.toggle('on',j===i); b.classList.toggle('hecho',j<i); b.setAttribute('aria-current',j===i?'step':'false');});
+    ant.disabled=(i===0&&f===0); sig.textContent=(i===N-1)?TXT.fin:TXT.sig;
+    if(innerWidth<=1000) pestana(m.v);
+    setTimeout(function(){marca(m.sel);},60);
   }
-  function coloca(){
-    if(modo==='inicio'||innerWidth<=1000) return;
-    var g=guia(), el=document.querySelector(g.sel); if(!el) return;
-    var cu=el.closest('.cuerpo,.cont'); if(cu){ var cr=cu.getBoundingClientRect(), er=el.getBoundingClientRect(); if(er.bottom>cr.bottom-8||er.top<cr.top+8){ var y0=scrollY; el.scrollIntoView({block:'center'}); scrollTo(0,y0); } }
-    var r=el.getBoundingClientRect(), m=8;
-    foco.style.left=(r.left-m)+'px'; foco.style.top=(r.top-m)+'px'; foco.style.width=(r.width+2*m)+'px'; foco.style.height=(r.height+2*m)+'px';
-    var tw=tour.offsetWidth, th=tour.offsetHeight, sep=22, W=innerWidth, H=innerHeight, x, y, lado=g.lado;
-    function cabe(l){ if(l==='izq') return r.left-m-sep-tw>12; if(l==='der') return r.right+m+sep+tw<W-12; if(l==='abajo') return r.bottom+m+sep+th<H-12; return r.top-m-sep-th>12; }
-    var orden=[lado,'izq','abajo','arriba','der']; for(var k=0;k<orden.length;k++){ if(cabe(orden[k])){lado=orden[k];break;} }
-    if(lado==='izq'||lado==='der'){ x= lado==='izq'? r.left-m-sep-tw : r.right+m+sep; y=r.top+r.height/2-th/2; }
-    else { y= lado==='abajo'? r.bottom+m+sep : r.top-m-sep-th; x=r.left+r.width/2-tw/2; }
-    x=Math.max(12,Math.min(W-tw-12,x)); y=Math.max(12,Math.min(H-th-12,y));
-    tour.style.left=x+'px'; tour.style.top=y+'px'; tour.dataset.lado=lado;
-    var fl=document.getElementById('t-flecha');
-    if(lado==='izq'||lado==='der'){ fl.style.top=Math.max(18,Math.min(th-18,r.top+r.height/2-y))+'px'; fl.style.left=''; }
-    else { fl.style.left=Math.max(18,Math.min(tw-18,r.left+r.width/2-x))+'px'; fl.style.top=''; }
-    tour.classList.add('on'); foco.classList.add('on');
-  }
-  function sigue(){
-    var p=PASOS[i];
-    if(f<p.g.length-1){ f++; pinta(); return; }
-    if(i<N-1){ i++; f=0; pinta(); }
-    else { pon('inicio'); }
-  }
-  function atras(){
-    if(f>0){ f--; pinta(); return; }
-    if(i>0){ i--; f=0; pinta(); }
-  }
-  function avanza(){ if(i<N-1){i++;f=0;pinta();} else { pon('inicio'); } }
-  function vuelve(){ if(i>0){i--;f=0;pinta();} }
-  sig.addEventListener('click',avanza); ant.addEventListener('click',vuelve);
-  document.getElementById('t-sig').addEventListener('click',sigue);
-  document.getElementById('t-ant').addEventListener('click',atras);
-  pb.forEach(function(b,j){b.addEventListener('click',function(){i=j;f=0;pinta();});});
-  var bEmp=document.getElementById('empezar');
-  function pon(m){ modo=m; msgs=0; document.body.dataset.modo=m; bEmp.textContent= m==='tour'?TXT.salir:TXT.ver; i=0; f=0; ajusta(); pinta(); }
-  bEmp.addEventListener('click',function(){ pon(modo==='tour'?'inicio':'tour'); });
-  addEventListener('keydown',function(e){ if(modo==='inicio') return; if(e.key==='Escape'){ pon('inicio'); return; } if(e.key==='ArrowRight') sigue(); if(e.key==='ArrowLeft') atras(); });
-  [].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(b){b.addEventListener('click',function(){document.body.dataset.v=b.dataset.ver;[].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b);});});});
-  var lz=document.getElementById('lienzo'),es=document.getElementById('escena'),intro=document.getElementById('intro');
+  function sigue(){ if(f<CAPS[i].m.length-1){ f++; } else if(i<N-1){ i++; f=0; } else { i=0; f=0; } msgs=0; pinta(); }
+  function atras(){ if(f>0){ f--; } else if(i>0){ i--; f=0; } else return; pinta(); }
+  sig.addEventListener('click',sigue); ant.addEventListener('click',atras);
+  cb.forEach(function(b,j){b.addEventListener('click',function(){i=j;f=0;pinta();});});
+  addEventListener('keydown',function(e){ if(e.target.closest&&e.target.closest('input,textarea')) return; if(e.key==='ArrowRight') sigue(); if(e.key==='ArrowLeft') atras(); });
+  [].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(b){b.addEventListener('click',function(){pestana(b.dataset.ver);});});
+  var lz=document.getElementById('lienzo'),es=document.getElementById('escena'),hi=document.getElementById('historia');
   function ajusta(){
-    if(innerWidth<=1000){es.style.transform='';lz.style.height='';intro.style.width='';return;}
-    var arriba=document.querySelector('.top').offsetHeight+intro.offsetHeight, abajo=document.querySelector('.guia').offsetHeight;
-    var alto=es.offsetHeight, hueco=innerHeight-arriba-abajo-40;
+    if(innerWidth<=1000){es.style.transform='';lz.style.height='';hi.style.width='';return;}
+    hi.style.width='';
+    var arriba=document.querySelector('.top').offsetHeight+hi.offsetHeight;
+    var alto=es.offsetHeight, hueco=innerHeight-arriba-28;
     var esc=Math.min((innerWidth-48)/1440, hueco/alto); esc=Math.max(esc,.55);
-    es.style.transform='scale('+esc+')'; lz.style.height=Math.ceil(alto*esc+16)+'px'; intro.style.width=Math.round(1440*esc)+'px';
+    es.style.transform='scale('+esc+')'; lz.style.height=Math.ceil(alto*esc+16)+'px'; hi.style.width=Math.round(1440*esc)+'px';
   }
-  addEventListener('resize',function(){ajusta();coloca();});
+  addEventListener('resize',ajusta);
   pinta(); ajusta();
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ajusta();coloca();});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(ajusta);
 })();
 </script>
 </body></html>

@@ -25,15 +25,6 @@ h1,h2,h3,p{margin:0}
 .top .que{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
 .top .vuelta{font-size:14px;text-decoration:none;padding:9px 14px;border-radius:999px;border:1px solid rgba(0,72,51,.25)}
 
-/* arranque: la demo se abre en claro, sin recorrido */
-.intro{display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(1440px,calc(100% - 48px));margin:0 auto;padding:4px 0 14px}
-.intro h1{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
-.intro h1 em{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
-.intro p{font-size:15px;color:var(--gris);margin-top:5px;line-height:1.4}
-.intro button{flex:none;border-radius:999px;padding:14px 22px;font-weight:500;font-size:15px;border:1px solid var(--bosque);background:var(--bosque);color:#fff;white-space:nowrap}
-body[data-modo="tour"] .intro button{background:transparent;color:var(--bosque);border-color:rgba(0,72,51,.3)}
-body[data-modo="inicio"] .guia{display:none}
-@media (min-width:1700px){.intro h1{font-size:clamp(26px,1.6vw,40px)}.intro p{font-size:clamp(15px,.9vw,20px)}.intro button{font-size:clamp(15px,.85vw,19px);padding:clamp(14px,.9vw,20px) clamp(22px,1.4vw,32px)}}
 
 /* escenario */
 .lienzo{flex:1;display:flex;justify-content:center;align-items:flex-start;padding-top:8px;overflow:hidden}
@@ -240,45 +231,7 @@ body[data-modo="inicio"] .guia{display:none}
 .aviso p u{text-decoration:none;color:var(--l-vio)}
 .aviso .ap svg{display:block}
 
-/* barra de pasos */
-.guia{position:sticky;bottom:0;z-index:30;margin-top:16px;background:rgba(244,240,231,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(0,72,51,.12)}
-.guia-in{width:min(1440px,100%);margin:0 auto;padding:16px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
-.puntos{display:flex;gap:6px}
-.puntos button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,72,51,.25);background:transparent;font:500 12px var(--mono);color:var(--gris);padding:0}
-.puntos button.on{background:var(--bosque);border-color:var(--bosque);color:#fff}
-.puntos button.hecho{background:var(--hielo);border-color:var(--hielo);color:var(--bosque)}
-.texto .k2{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
-.texto h2{font-size:21px;font-weight:600;letter-spacing:-.02em;margin-top:3px}
-.texto p{font-size:15px;color:var(--gris);margin-top:3px;max-width:70ch}
-.flechas{display:flex;gap:10px}
-.flechas button{border-radius:999px;padding:14px 22px;font-weight:500;font-size:15px;border:1px solid rgba(0,72,51,.3);background:transparent}
-.flechas .sig{background:var(--bosque);border-color:var(--bosque);color:#fff}
-.flechas button:disabled{opacity:.35;cursor:default}
-@media (min-width:1700px){.guia-in{width:min(2200px,100%)}.texto h2{font-size:clamp(21px,1.25vw,30px)}.texto p{font-size:clamp(15px,.9vw,20px)}.texto .k2{font-size:clamp(11px,.6vw,14px)}.flechas button{font-size:clamp(15px,.85vw,19px);padding:clamp(14px,.9vw,20px) clamp(22px,1.4vw,32px)}.puntos button{width:clamp(30px,1.8vw,40px);height:clamp(30px,1.8vw,40px);font-size:clamp(12px,.7vw,15px)}}
 
-/* tour guiado (wizard) en ordenador */
-.foco{position:fixed;z-index:34;border-radius:16px;pointer-events:none;box-shadow:0 0 0 9999px rgba(8,10,28,.3),0 0 0 3px rgba(255,255,255,.9);opacity:0;transition:left .4s cubic-bezier(.2,.7,.2,1),top .4s cubic-bezier(.2,.7,.2,1),width .4s,height .4s,opacity .3s}
-.foco.on{opacity:1}
-.tour{position:fixed;z-index:36;width:330px;background:#fff;color:var(--tinta);border-radius:18px;padding:18px 20px 16px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
-.tour.on{opacity:1;transform:none;pointer-events:auto}
-.t-flecha{position:absolute;width:16px;height:16px;background:#fff;transform:rotate(45deg);border-radius:3px}
-.tour[data-lado="izq"] .t-flecha{right:-7px;margin-top:-8px}
-.tour[data-lado="der"] .t-flecha{left:-7px;margin-top:-8px}
-.tour[data-lado="abajo"] .t-flecha{top:-7px;margin-left:-8px}
-.tour[data-lado="arriba"] .t-flecha{bottom:-7px;margin-left:-8px}
-.t-cab{display:flex;align-items:center;gap:12px}
-.t-n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);white-space:nowrap}
-.t-prog{flex:1;height:4px;border-radius:9px;background:var(--hielo);overflow:hidden}
-.t-prog i{display:block;height:100%;background:var(--bosque);border-radius:9px;transition:width .4s}
-.tour h3{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:12px 0 6px}
-.t-x{font-size:15px;line-height:1.45;color:var(--gris)}
-.t-b{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
-.t-b button{border-radius:999px;padding:10px 16px;font-weight:500;font-size:14px;border:1px solid rgba(0,72,51,.25);background:transparent}
-.t-b button:disabled{opacity:.35;cursor:default}
-.t-b .t-sig{background:var(--bosque);border-color:var(--bosque);color:#fff}
-@media (min-width:1001px){.guia{display:none}}
-@media (min-width:1700px){.tour{width:clamp(330px,19vw,460px);padding:22px 24px 20px}.tour h3{font-size:clamp(19px,1.15vw,26px)}.t-x{font-size:clamp(15px,.9vw,19px)}.t-n{font-size:clamp(11px,.6vw,13px)}.t-b button{font-size:clamp(14px,.8vw,17px);padding:clamp(10px,.6vw,13px) clamp(16px,1vw,22px)}}
-@media (max-width:1000px){.tour,.foco{display:none}}
 .brilla{animation:brilla 1.4s ease-out}
 @keyframes brilla{0%{box-shadow:0 0 0 0 rgba(90,62,230,.5)}100%{box-shadow:0 0 0 14px rgba(90,62,230,0)}}
 .entra{animation:entra .45s cubic-bezier(.2,.7,.2,1)}
@@ -293,11 +246,6 @@ body[data-modo="inicio"] .guia{display:none}
   .rot{margin-left:4px}
   .cont .fila{flex-wrap:wrap}
   .cont h1{font-size:28px}
-  .intro{width:auto;margin:0;padding:0 14px 12px;gap:12px}
-  .intro h1{font-size:19px}
-  .intro p{display:none}
-  .intro button{padding:11px 16px;font-size:14px}
-  body[data-modo="tour"] .intro h1{font-size:15px;font-weight:500}
   .app{height:auto}
   .movil{height:640px}
   .pestanas{display:flex;gap:6px;padding:0 14px 12px;width:100%}
@@ -313,29 +261,79 @@ body[data-modo="inicio"] .guia{display:none}
   .tr.th .c3,.tr.th .c4{display:none}
   .cliente{position:static}
   .movil{width:min(360px,100%)}
-  .guia-in{grid-template-columns:1fr;gap:12px;padding:14px}
-  .puntos{display:none}
-  .texto p{display:none}
-  .texto h2{font-size:17px}
-  .flechas button{padding:12px 18px}
   .rot{font-size:13.5px;margin-bottom:10px}
   .rot b{font-size:15px}
-  .flechas{justify-content:space-between}
   .top .que{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* la historia: capítulos arriba en ordenador, abajo y fija en móvil */
+.historia{order:1;width:min(1440px,calc(100% - 48px));margin:0 auto;padding:2px 0 14px}
+.top{order:0}.pestanas{order:2}.lienzo{order:3}
+.caps{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.caps li{flex:1 1 0;min-width:0}
+.caps button{display:block;width:100%;border:0;background:none;padding:0 0 2px;text-align:left}
+.caps button i{display:block;height:4px;border-radius:9px;background:rgba(0,72,51,.14);transition:background .3s}
+.caps button span{display:block;margin-top:7px;font-size:12.5px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.caps button.hecho i{background:var(--bosque)}
+.caps button.on i{background:var(--bosque)}
+.caps button.on span{color:var(--tinta);font-weight:600}
+.caps button:hover span{color:var(--tinta)}
+.h-fila{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:14px}
+.h-texto{min-width:0}
+.h-n{font-size:13px;font-weight:400;color:var(--gris);letter-spacing:0}
+.h-n b{font-weight:500;color:var(--tinta)}
+.h-texto h2{font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.15;margin-top:4px}
+.h-p{font-size:15px;color:var(--gris);line-height:1.45;margin-top:4px;max-width:88ch;min-height:2.9em}
+.h-pista{font-size:14px;font-weight:500;color:var(--l-vio);margin-top:6px}
+.h-pista{min-height:1.45em;line-height:1.45}
+.h-pista[hidden]{display:block;visibility:hidden}
+.h-b{display:flex;gap:10px;flex:none}
+.h-b button{border-radius:999px;padding:13px 22px;font-weight:500;font-size:15px;border:1px solid rgba(0,72,51,.3);background:transparent;white-space:nowrap}
+.h-b .sig{background:var(--bosque);border-color:var(--bosque);color:#fff}
+.h-b button:disabled{opacity:.35;cursor:default}
+@media (min-width:1700px){.h-texto h2{font-size:clamp(24px,1.4vw,34px)}.h-p,.h-n{font-size:clamp(15px,.9vw,20px)}.h-pista{font-size:clamp(14px,.85vw,19px)}.caps button span{font-size:clamp(12.5px,.75vw,16px)}.h-b button{font-size:clamp(15px,.85vw,19px);padding:clamp(13px,.9vw,20px) clamp(22px,1.4vw,32px)}}
+/* lo que se puede pulsar en cada momento: un aro que late, sin oscurecer nada */
+.toca{position:relative;z-index:1}
+.toca::after{content:"";position:absolute;inset:-5px;border-radius:14px;border:2px solid var(--l-vio);pointer-events:none;animation:toca .9s ease-in-out infinite alternate}
+.btn.toca::after,.c-btn.toca::after{border-radius:999px}
+.tr.toca::after{inset:3px;border-radius:12px}
+@keyframes toca{from{opacity:1;transform:none}to{opacity:.3;transform:scale(1.025)}}
+.tr.toca{background:#f7f5ff}
+.tr[data-exp]{cursor:pointer}
+.tr[data-exp]:hover{background:#faf9fe}
+.acepta{display:flex;gap:8px;flex-wrap:wrap}
+.nota-no{margin-top:12px;font-size:13.5px;color:var(--l-gris);background:#f6f5fb;border-radius:12px;padding:10px 14px}
+.nota-no[hidden]{display:none}
+@media (max-width:1000px){
+  body{padding-bottom:0}
+  .historia{order:9;position:sticky;bottom:0;z-index:30;width:100%;margin:16px 0 0;padding:12px 14px 14px;background:rgba(244,240,231,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(0,72,51,.12)}
+  .caps{gap:3px}
+  .caps button span{display:none}
+  .caps button i{height:3px}
+  .h-fila{display:block;margin-top:10px}
+  .h-n{font-size:12px}
+  .h-texto h2{font-size:18px}
+  .h-p{font-size:13.5px;min-height:0}
+  .h-pista{font-size:13.5px}
+  .h-b{margin-top:10px;justify-content:space-between}
+  .h-b button{padding:11px 18px;font-size:14px}
+  .pestanas{padding-top:4px}
+}
 </style>
 </head>
-<body data-v="broker" data-modo="inicio">
+<body data-v="broker">
 <header class="top">
   <a class="logo" href="/" aria-label="amable">amable<i></i></a>
   <span class="que">Demo · Client portal for mortgage brokers · Made-up broker, clients and proposals</span>
   <a class="vuelta" href="/en/mortgage-brokers">Back to the page</a>
 </header>
 
-<section class="intro" id="intro">
-  <div><h1>One portal, two <em>screens.</em></h1><p>The broker's and their client's. Look around, or follow one case from start to finish, in 9 steps.</p></div>
-  <button type="button" id="empezar">Take the tour →</button>
+<section class="historia" id="historia" aria-label="The story, chapter by chapter">
+  <ol class="caps" id="caps" aria-label="Chapters"></ol>
+  <div class="h-fila">
+    <div class="h-texto" aria-live="polite"><h1 class="h-n"><b>Ferrán and Carlota’s mortgage, from request to signing</b> · <span id="h-n"></span></h1><h2 id="h-t"></h2><p class="h-p" id="h-p"></p><p class="h-pista" id="h-pista"></p></div>
+    <div class="h-b"><button type="button" id="ant">← Back</button><button type="button" class="sig" id="sig">Next →</button></div>
+  </div>
 </section>
 
 <div class="pestanas" role="tablist" aria-label="Which view to see">
@@ -371,23 +369,6 @@ body[data-modo="inicio"] .guia{display:none}
   </section>
 </main></div>
 
-<nav class="guia" aria-label="Demo steps">
-  <div class="guia-in">
-    <div class="puntos" id="puntos"></div>
-    <div class="texto"><p class="k2" id="g-n"></p><h2 id="g-t"></h2><p id="g-p"></p></div>
-    <div class="flechas"><button type="button" id="ant">← Back</button><button type="button" class="sig" id="sig">Next →</button></div>
-  </div>
-</nav>
-
-<div class="foco" id="foco" aria-hidden="true"></div>
-<div class="tour" id="tour" role="dialog" aria-live="polite" aria-labelledby="t-t">
-  <span class="t-flecha" id="t-flecha"></span>
-  <div class="t-cab"><p class="t-n" id="t-n"></p><div class="t-prog"><i id="t-barra"></i></div></div>
-  <h3 id="t-t"></h3>
-  <p class="t-x" id="t-x"></p>
-  <div class="t-b"><button type="button" id="t-ant">← Back</button><button type="button" class="t-sig" id="t-sig">Next →</button></div>
-</div>
-
 <script>
 (function(){
   var B=document.getElementById('broker'),C=document.getElementById('cliente');
@@ -408,16 +389,17 @@ body[data-modo="inicio"] .guia{display:none}
   var DOCS=[['ID card (DNI)','Ferrán'],['ID card (DNI)','Carlota'],['Last 3 payslips','Ferrán'],['Last 3 payslips','Carlota'],['Employment record','Ferrán'],['Employment record','Carlota'],['Tax return','Ferrán'],['Tax return','Carlota'],['Deposit contract (arras)','Both'],['Bank statements (6 months)','Both']];
   function listaB(faltan){return '<div class="docs">'+DOCS.map(function(d,j){var f=faltan.indexOf(j)>-1;return '<div class="doc'+(f?' falta':'')+'"><span class="ic">'+(f?'!':OK)+'</span><span>'+d[0]+' <small>· '+d[1]+'</small></span>'+(f?'<span class="pill am">Missing</span>':'<small>Checked</small>')+'</div>';}).join('')+'</div>';}
   function listaC(faltan,boton){return '<div class="c-tarj">'+DOCS.map(function(d,j){var f=faltan.indexOf(j)>-1;return '<div class="c-doc'+(f?' falta':'')+'"><span class="ic">'+(f?MAS:OK)+'</span><span>'+d[0]+'<small>'+d[1]+(f?'':' · Received')+'</small></span>'+(f&&boton?'<button type="button" class="subir" data-sig>Upload</button>':'')+'</div>';}).join('')+'</div>';}
-  function tabla(fc){
+  function tabla(fc,clic){
     var filas=[
-      ['Ferrán Soler and Carlota Vidal','First home · €272,000',fc[0],fc[1],fc[2]],
+      ['Ferrán Soler and Carlota Vidal',fc[3]||'First home · €272,000',fc[0],fc[1],fc[2]],
       ['Marina Ortega','Remortgage · €145,000','With the banks',10,'<span class="pill vio">2 replies</span>'],
       ['Hugo and Sara Castro','First home · €210,000','Documents',4,'<span class="pill am">6 missing</span>'],
       ['Elena Prieto','Second home · €180,000','Signing at the notary',10,'<span class="pill ok">Signs on Thursday</span>']
     ];
     return '<div class="tabla"><div class="tr th"><span>Clients</span><span>Stage</span><span class="c3">Documents</span><span class="c4">Next step</span></div>'+
-      filas.map(function(f,j){return '<div class="tr'+(j===0?' entra':'')+'"><span><b>'+f[0]+'</b><small>'+f[1]+'</small></span><span>'+f[2]+'</span><span class="c3">'+barra(f[3],10,f[3]===10)+'</span><span class="c4">'+f[4]+'</span></div>';}).join('')+'</div>';
+      filas.map(function(f,j){return '<div class="tr'+(j===0?' entra':'')+'"'+(j===0&&clic?' data-exp role="button" tabindex="0"':'')+'><span><b>'+f[0]+'</b><small>'+f[1]+'</small></span><span>'+f[2]+'</span><span class="c3">'+barra(f[3],10,f[3]===10)+'</span><span class="c4">'+f[4]+(j===0&&clic?' <span class="ir">›</span>':'')+'</span></div>';}).join('')+'</div>';
   }
+  function expLista(fase,n,pill,clic){return '<div class="fila"><div><h1>'+L.expH+'</h1><p class="sub">'+L.expS+'</p></div><button type="button" class="btn sec">'+L.expN+'</button></div>'+tabla([fase,n,pill,L.expSub],clic);}
   function detCab(fase){return '<p class="miga">Cases / <b>Ferrán Soler and Carlota Vidal</b></p><div class="fila"><div><h1>Ferrán and Carlota</h1><p class="sub">First home · €340,000 house · €272,000 mortgage over 30 years</p></div><span class="pill vio">'+fase+'</span></div>';}
 
   function bienvenida(){return tel(cab()+'<h2 class="c-h">Hi, Ferrán and Carlota</h2><p class="c-p">This is what we’ll do together for your first home.</p><div class="c-tarj"><p class="k">Your mortgage</p><p class="c-num" style="margin-top:8px">€272,000 <small>over 30 years</small></p><p class="c-p" style="margin-top:6px">For a €340,000 house</p></div><div class="c-tarj">'+lineaTiempo(0)+'</div><button type="button" class="c-btn" data-sig>Start with the documents</button>');}
@@ -430,7 +412,7 @@ body[data-modo="inicio"] .guia{display:none}
   }
   function campos(s){return '<div class="form" style="margin-top:14px">'+s.campos.map(function(c){return '<div class="campo'+(c[2]?' ancho':'')+'"><label>'+c[0]+'</label><div>'+c[1]+'</div></div>';}).join('')+'</div>';}
   function solDetalle(j){var s=SOL[j];
-    return '<p class="miga"><a href="#" data-sollista>Requests</a> / <b>'+s.n+'</b></p><div class="fila"><div><h1>'+s.c+'</h1><p class="sub">Request from '+s.de+' · '+s.cu+'</p></div><button type="button" class="btn pul" data-crear="'+j+'">Create case</button></div>'+
+    return '<p class="miga"><a href="#" data-sollista>Requests</a> / <b>'+s.n+'</b></p><div class="fila"><div><h1>'+s.c+'</h1><p class="sub">Request from '+s.de+' · '+s.cu+'</p></div><div class="acepta"><button type="button" class="btn sec" data-rechazar>Not for us</button><button type="button" class="btn pul" data-aceptar="'+j+'">Accept</button></div></div><p class="nota-no" id="nota-no" hidden>If it’s not a fit, she archives it and lets the agency know. In this demo, Lucía goes ahead with Ferrán and Carlota.</p>'+
       '<div class="tarjeta entra" style="margin-top:18px"><p class="k">Check what came in</p>'+campos(s)+'<p class="sub" style="font-size:13px;margin-top:12px">Income, savings and contract: they fill those in when they open their portal.</p></div>'+
       '<div class="tarjeta" style="margin-top:14px"><div class="fila"><p class="k">Contact</p><div class="contacto"><button type="button" class="btn sec">Email</button><button type="button" class="btn sec">WhatsApp</button><button type="button" class="btn sec">Call</button></div></div></div>';
   }
@@ -443,33 +425,19 @@ body[data-modo="inicio"] .guia{display:none}
       '<div class="tarjeta" style="margin-top:14px"><p class="k">Activity</p><div class="act"><p><i></i><span>Request from '+s.de+'<small>'+s.cu+'</small></span></p><p><i></i><span>Case created<small>Now</small></span></p>'+(env?'<p class="entra"><i></i><span>Invitation sent by '+CANALES[CANAL]+'<small>Now</small></span></p>':'')+'</div></div></div></div>';
   }
   var PASOS=[
-    {t:'A request comes in',p:'Puerta Sur estate agency passes Ferrán and Carlota on. Light opens the request, checks what the agency sent and creates the case. The couple get the invitation to their portal.',sol:1,
-     b:function(h,f){return f===0?solLista(false):(f===1?solDetalle(0):solCreado(0,f===3));},
-     g:[{sel:'#broker [data-sol="0"]',lado:'abajo',t:'A request comes in',x:'Puerta Sur estate agency passes on Ferrán and Carlota. Click their name to see what came in.'},{sel:'#broker [data-crear]',lado:'abajo',t:'Check it and create the case',x:'Light sees the flat, the price, the contact details and the agency’s note. Press “Create case”.'},{sel:'#broker .invita',lado:'abajo',t:'Send the invitation',x:'The case is created. Choose how it reaches them: WhatsApp, text message or email. Press “Send invitation”.'},{sel:'#cliente .aviso',lado:'izq',t:'A message from Lucía arrives',x:'With the link to their portal: there they follow their mortgage, upload documents and message her. Nothing to install.'}],
+    {b:function(h,f){return f===0?solLista(false):(f===1?solDetalle(0):solCreado(0,f===3));},
      c:function(h,f){var IC={wa:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><path d="M10 3a7 7 0 0 0-6 10.6L3 17l3.5-1A7 7 0 1 0 10 3z"/></svg>',sms:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><path d="M3 4.5h14v9H8l-4 3v-3H3z"/></svg>',email:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="14" height="10" rx="2"/><path d="m3.5 6 6.5 5 6.5-5"/></svg>'};return tel('','<div class="inicio-m" aria-hidden="true"><div class="rej"><span class="ico"><i style="background:#f2c14e"></i>Calendar</span><span class="ico"><i style="background:#7fb3e6"></i>Photos</span><span class="ico"><i style="background:#9aa3ad"></i>Camera</span><span class="ico"><i style="background:#f4e3a1"></i>Notes</span><span class="ico"><i style="background:#2b2b33"></i>Clock</span><span class="ico"><i style="background:#5fa8e8"></i>Weather</span><span class="ico"><i style="background:#7cc58b"></i>Maps</span><span class="ico"><i style="background:#8e8e96"></i>Settings</span><span class="ico"><i style="background:#f5f5f7"></i>Reminders</span><span class="ico"><i style="background:#3b3b44"></i>Calculator</span><span class="ico"><i style="background:#f29b38"></i>Books</span><span class="ico"><i style="background:#2f6fd6"></i>Bank</span><span class="ico"><i style="background:#9b5de5"></i>Podcasts</span><span class="ico"><i style="background:#f7f7fa"></i>Health</span><span class="ico"><i style="background:#f6c344"></i>Home</span><span class="ico"><i style="background:#4f8ef7"></i>Files</span></div><div class="dock"><i style="background:#3fb36b" aria-label="Phone"></i><i style="background:#4a8ef0" aria-label="Browser"></i><i style="background:#4f7be0" aria-label="Mail"></i><i style="background:#f06b6b" aria-label="Music"></i></div></div>'+(f===3?'<div class="aviso"><span class="ap '+CANAL+'">'+IC[CANAL]+'</span><div><b>'+CANALES[CANAL]+' <small>now</small></b><p class="de">Light · Lucía M.</p><p>Hi Ferrán and Carlota. Open this link to follow your mortgage: <u>clients.light.es/ferran-carlota</u>. There you can upload your documents, see where everything stands and message me whenever you like.</p></div></div>':''));}},
-    {t:'They fill in what’s missing',p:'Nothing to install: it opens in the phone’s browser. Light already has the flat and the price; they only add income, savings and contract, then see their mortgage and the steps ahead.',
-     g:[{sel:'#cliente [data-sig]',lado:'izq',t:'They fill in what’s missing',x:'Light already has the flat and the price. They only add 3 details. Press “Save and continue”.'}],
-     b:function(){return '<div class="fila"><div><h1>Cases</h1><p class="sub">4 active · 1 new today</p></div><button type="button" class="btn sec">New case</button></div>'+tabla(['Documents',0,'<span class="pill vio">Invitation opened</span>']);},
+    {b:function(){return '<div class="fila"><div><h1>Cases</h1><p class="sub">4 active · 1 new today</p></div><button type="button" class="btn sec">New case</button></div>'+tabla(['Documents',0,'<span class="pill vio">Invitation opened</span>']);},
      c:function(){return tel(cab()+'<h2 class="c-h">Hi, Ferrán and Carlota</h2><p class="c-p">We already have your flat and the price. To prepare the mortgage we need 3 more details.</p><div class="c-tarj"><div class="c-dato"><small>Net monthly income, together</small><b>€4,300</b></div><div class="c-dato"><small>Savings for the deposit</small><b>€68,000 + costs</b></div><div class="c-dato"><small>Contract</small><b>Permanent, both of you</b></div></div><button type="button" class="c-btn" data-sig>Save and continue</button>');}},
-    {t:'They upload their papers from their phone',p:'Each of them sees their own list: what’s done and what’s missing. Light sees it instantly on the panel, with no WhatsApp or stray emails.',
-     g:[{sel:'#broker .tabla .tr:nth-child(2)',lado:'abajo',t:'They upload their papers from their phone',x:'Each of them sees their list on the right. Light sees progress instantly on the panel: 7 of 10, with no WhatsApp or stray emails.'}],
-     b:function(){return '<div class="fila"><div><h1>Cases</h1><p class="sub">4 active</p></div><button type="button" class="btn sec">New case</button></div>'+tabla(['Documents',7,'<span class="pill am">3 missing</span>'])+'<div class="tarjeta entra" style="margin-top:16px"><p class="k">Just now</p><div class="act"><p><i></i><span>Ferrán uploaded his last 3 payslips and his employment record<small>9:52</small></span></p><p><i></i><span>Carlota uploaded her ID and her payslips<small>9:58</small></span></p></div></div>';},
+    {b:function(){return '<div class="fila"><div><h1>Cases</h1><p class="sub">4 active</p></div><button type="button" class="btn sec">New case</button></div>'+tabla(['Documents',7,'<span class="pill am">3 missing</span>'])+'<div class="tarjeta entra" style="margin-top:16px"><p class="k">Just now</p><div class="act"><p><i></i><span>Ferrán uploaded his last 3 payslips and his employment record<small>9:52</small></span></p><p><i></i><span>Carlota uploaded her ID and her payslips<small>9:58</small></span></p></div></div>';},
      c:function(){return tel(cab()+'<h2 class="c-h">Your documents</h2><p class="c-p">7 of 10. 3 to go.</p>'+listaC([5,7,9],false));}},
-    {t:'Light chases what’s missing, without chasing',p:'In the case, the broker sees what each applicant is missing. They press “Remind” and Carlota gets a notification with the link to upload it.',
-     g:[{sel:'#broker [data-sig]',lado:'abajo',t:'Something’s missing: one click',x:'Carlota is missing some papers. Press “Remind them what’s missing”.',accion:1},{sel:'#cliente .aviso',lado:'izq',t:'Carlota gets the reminder',x:'With the link to upload it in a minute. No chasing her on WhatsApp or by phone.'}],
-     b:function(h){return detCab('Documents')+'<div class="det"><div class="tarjeta"><div class="fila"><p class="k">Documents · 7 of 10</p><button type="button" class="btn'+(h?' sec':' pul')+'" data-sig>'+(h?'Reminder sent ✓':'Remind them what’s missing')+'</button></div><div style="margin-top:8px">'+listaB([5,7,9])+'</div></div><div class="tarjeta"><p class="k">Activity</p><div class="act"><p><i></i><span>Invitation opened by Ferrán<small>Yesterday, 9:44</small></span></p><p><i></i><span>7 documents received<small>Yesterday, 9:58</small></span></p><p><i></i><span>3 missing since yesterday<small>Today</small></span></p>'+(h?'<p class="entra"><i></i><span>Reminder sent to Carlota<small>Now</small></span></p>':'')+'</div></div></div>';},
+    {b:function(h){return detCab('Documents')+'<div class="det"><div class="tarjeta"><div class="fila"><p class="k">Documents · 7 of 10</p><button type="button" class="btn'+(h?' sec':' pul')+'" data-sig>'+(h?'Reminder sent ✓':'Remind them what’s missing')+'</button></div><div style="margin-top:8px">'+listaB([5,7,9])+'</div></div><div class="tarjeta"><p class="k">Activity</p><div class="act"><p><i></i><span>Invitation opened by Ferrán<small>Yesterday, 9:44</small></span></p><p><i></i><span>7 documents received<small>Yesterday, 9:58</small></span></p><p><i></i><span>3 missing since yesterday<small>Today</small></span></p>'+(h?'<p class="entra"><i></i><span>Reminder sent to Carlota<small>Now</small></span></p>':'')+'</div></div></div>';},
      c:function(h){return tel(cab()+'<h2 class="c-h">Your documents</h2><p class="c-p">7 of 10. 3 to go.</p>'+listaC([5,7,9],true),!h?'':'<div class="aviso"><span class="ap">'+LOGO+'</span><div><b>Light <small>now</small></b><p>Carlota, we still need your employment record and your tax return. Upload them here in a minute.</p></div></div>');}},
-    {t:'Papers complete: off to the banks',p:'With all 10 documents, Light sends the case to Santander, CaixaBank and ING. The clients see it’s being reviewed and that they don’t need to do anything.',
-     g:[{sel:'#broker .bancos',lado:'abajo',t:'Off to the banks',x:'With all 10 papers, Light sends the case to 3 banks. Ferrán and Carlota see it’s being reviewed and that they don’t need to do anything.'}],
-     b:function(){return detCab('With the banks')+'<div class="tarjeta" style="margin-top:18px"><div class="fila"><p class="k">Documents</p><span class="pill ok">10 of 10 · complete</span></div><div style="margin-top:12px">'+barra(10,10,true)+'</div></div><div class="bancos entra">'+[['Santander','santander'],['CaixaBank','caixabank'],['ING','ing']].map(function(x){var n=x[0];return '<div class="banco"><div class="fila"><b class="bn">'+logo(x[1],n)+n+'</b><span class="pill gr">Sent today</span></div><p>Waiting for a reply</p></div>';}).join('')+'</div>'+'<div class="toast"><i>✓</i>Case sent to 3 banks</div>';},
+    {b:function(){return detCab('With the banks')+'<div class="tarjeta" style="margin-top:18px"><div class="fila"><p class="k">Documents</p><span class="pill ok">10 of 10 · complete</span></div><div style="margin-top:12px">'+barra(10,10,true)+'</div></div><div class="bancos entra">'+[['Santander','santander'],['CaixaBank','caixabank'],['ING','ing']].map(function(x){var n=x[0];return '<div class="banco"><div class="fila"><b class="bn">'+logo(x[1],n)+n+'</b><span class="pill gr">Sent today</span></div><p>Waiting for a reply</p></div>';}).join('')+'</div>'+'<div class="toast"><i>✓</i>Case sent to 3 banks</div>';},
      c:function(){return tel(cab()+'<h2 class="c-h">We’re reviewing it with 3 banks</h2><p class="c-p">We have everything. You don’t need to do anything now: we’ll let you know as soon as they reply.</p><div class="c-tarj">'+lineaTiempo(1)+'</div>');}},
-    {t:'A question while they wait',p:'Instead of calling or sending a WhatsApp, they ask from the portal. Light gets it in the panel, next to the case.',msj:1,
-     g:[{sel:'#cliente [data-sig]',lado:'izq',t:'A question while they wait',x:'Instead of calling, they ask from their portal. Press “Send”.',accion:1},{sel:'#broker .hilo',lado:'abajo',t:'It lands in the panel, with their case',x:'Light sees it next to the case and answers from here, without digging through chats.'},{sel:'#avisos',lado:'arriba',t:'And chooses how to be notified',x:'In the panel, by email or on the office WhatsApp. The client writes from their portal and never sees the number.'}],
-     b:function(h){return h?mensajes(true,true):PASOS[4].b().replace(/<div class="toast">.*<\/div>$/,'');},
+    {b:function(h){return h?mensajes(true,true):PASOS[4].b().replace(/<div class="toast">.*<\/div>$/,'');},
      c:function(h){return PASOS[4].c().replace('<div class="cuerpo',hoja(h,true)+'<div class="cuerpo');}},
-    {t:'The proposals arrive',p:'Light compares the banks’ proposals and shares the two best. They are not an approval yet: the bank approves after valuing the home. (Made-up proposals: not real ones from these banks.)',
-     g:[{sel:'#cliente [data-sig]',lado:'izq',t:'The proposals arrive',x:'Light shares the two best, explained plainly, and makes clear they are not approved yet. Press “Go ahead with the fixed one”. (Made up for the demo.)'}],
-     b:function(){return detCab('Proposals')+'<div class="bancos">'+
+    {b:function(){return detCab('Proposals')+'<div class="bancos">'+
        '<div class="banco elegida"><div class="fila"><b class="bn">'+logo('santander','Santander')+'Santander</b><span class="pill vio">Proposal</span></div><p class="cifra">€1,068 <small>a month</small></p><p>Fixed at 2.45% · 30 years</p></div>'+
        '<div class="banco"><div class="fila"><b class="bn">'+logo('caixabank','CaixaBank')+'CaixaBank</b><span class="pill vio">Proposal</span></div><p class="cifra">€1,019 <small>a month</small></p><p>Mixed: 2.10% for the first 10 years; then Euribor + 0.75%</p></div>'+
        '<div class="banco"><div class="fila"><b class="bn">'+logo('ing','ING')+'ING</b><span class="pill am">Reviewing</span></div><p>Reply expected this week</p></div>'+
@@ -479,121 +447,93 @@ body[data-modo="inicio"] .guia{display:none}
        '<div class="oferta sel"><p class="k bn">'+logo('santander','Santander')+'Santander · Fixed</p><p class="c-num" style="margin-top:6px">€1,068 <small>a month</small></p><p>You always pay the same for 30 years, even if Euribor goes up.</p></div>'+
        '<div class="oferta"><p class="k bn">'+logo('caixabank','CaixaBank')+'CaixaBank · Mixed</p><p class="c-num" style="margin-top:6px">€1,019 <small>a month</small></p><p>You pay less for the first 10 years. After that, the payment moves with Euribor.</p></div>'+
        '<button type="button" class="c-btn" data-sig>Go ahead with the fixed one</button><p class="c-nota">Data made up for this demo: these are not real proposals from these banks, and we don’t work with them.</p>');}},
-    {t:'Valuation, approval and FEIN',p:'First the home is valued; with the valuation, the bank approves the mortgage and issues the FEIN, its firm offer. Spanish law gives at least 10 days to review it, and before signing there’s a visit to the notary. The portal reminds them.',
-     g:[{sel:'#notaria',lado:'izq',t:'FEIN and notary',x:'It’s approved: the FEIN is the bank’s firm offer. Spanish law gives at least 10 days to review it, and the portal reminds them of the notary appointment.'}],
-     b:function(){return detCab('FEIN')+'<div class="det"><div class="tarjeta"><p class="k">Chosen proposal · approved</p><p style="font-weight:300;font-size:30px;letter-spacing:-.03em;margin-top:8px">Santander · €1,068 a month</p><p class="sub">Fixed at 2.45% · 30 years</p><div class="hitos"><span class="pill ok">Valuation · 12 Nov</span><span class="pill ok">Approved by risk · 18 Nov</span><span class="pill ok">FEIN issued · 20 Nov</span><span class="pill vio">Notary · 30 Nov</span><span class="pill gr">Signing · 1 Dec</span></div></div><div class="tarjeta"><p class="k">Activity</p><div class="act"><p><i></i><span>The clients chose the fixed proposal<small>6 Nov</small></span></p><p><i></i><span>Valuation received<small>12 Nov</small></span></p><p><i></i><span>Santander approves the mortgage<small>18 Nov</small></span></p><p><i></i><span>FEIN sent to the clients<small>20 Nov</small></span></p><p><i></i><span>Notary reminder scheduled<small>29 Nov</small></span></p></div></div></div>';},
+    {b:function(){return detCab('FEIN')+'<div class="det"><div class="tarjeta"><p class="k">Chosen proposal · approved</p><p style="font-weight:300;font-size:30px;letter-spacing:-.03em;margin-top:8px">Santander · €1,068 a month</p><p class="sub">Fixed at 2.45% · 30 years</p><div class="hitos"><span class="pill ok">Valuation · 12 Nov</span><span class="pill ok">Approved by risk · 18 Nov</span><span class="pill ok">FEIN issued · 20 Nov</span><span class="pill vio">Notary · 30 Nov</span><span class="pill gr">Signing · 1 Dec</span></div></div><div class="tarjeta"><p class="k">Activity</p><div class="act"><p><i></i><span>The clients chose the fixed proposal<small>6 Nov</small></span></p><p><i></i><span>Valuation received<small>12 Nov</small></span></p><p><i></i><span>Santander approves the mortgage<small>18 Nov</small></span></p><p><i></i><span>FEIN sent to the clients<small>20 Nov</small></span></p><p><i></i><span>Notary reminder scheduled<small>29 Nov</small></span></p></div></div></div>';},
      c:function(){return tel(cab()+'<h2 class="c-h">Approved: you have the FEIN</h2><p class="c-p">It’s the bank’s firm offer. The law gives you at least 10 days to review it calmly before signing.</p><div class="c-tarj"><p class="k bn">'+logo('santander','Santander')+'Santander · Fixed</p><p class="c-num" style="margin-top:6px">€1,068 <small>a month</small></p><button type="button" class="c-btn sec" style="margin-top:12px">See the FEIN</button></div><div class="c-tarj" id="notaria"><p class="k">Before signing</p><p style="font-size:15px;margin-top:8px;font-weight:500">Notary appointment · Monday 30, 10:00</p><p class="c-p" style="margin-top:4px">The notary explains the mortgage and answers your questions.</p></div><div class="c-tarj">'+lineaTiempo(4)+'</div>');}},
-    {t:'Signed',p:'Ferrán and Carlota sign and get their keys. The case is closed, with everything kept in one place.',
-     g:[{sel:'#cliente .fiesta',lado:'izq',t:'Signed!',x:'Ferrán and Carlota have their home, and Light closes the case with everything kept in one place.'}],
-     b:function(){return '<div class="fila"><div><h1>Cases</h1><p class="sub">3 active · 1 closed today</p></div><button type="button" class="btn sec">New case</button></div>'+tabla(['Signed',10,'<span class="pill ok">Closed ✓</span>'])+'<div class="toast"><i>✓</i>Ferrán and Carlota have signed</div>';},
+    {b:function(){return '<div class="fila"><div><h1>Cases</h1><p class="sub">3 active · 1 closed today</p></div><button type="button" class="btn sec">New case</button></div>'+tabla(['Signed',10,'<span class="pill ok">Closed ✓</span>'])+'<div class="toast"><i>✓</i>Ferrán and Carlota have signed</div>';},
      c:function(){return tel(cab()+'<div class="fiesta"><div class="llave"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5a3ee6" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></div><h2 class="c-h">Congratulations, the home is yours!</h2><p class="c-p">Signed on 1 December. All your documents and the deeds are kept here.</p></div><div class="c-tarj">'+lineaTiempo(6)+'</div><button type="button" class="c-btn sec">Rate Light</button>');}}
   ];
 
-  // Al abrir no hay recorrido: se ven las dos pantallas en claro. El recorrido empieza al pedirlo.
-  var INICIO={b:function(){return PASOS[2].b();},c:function(){return bienvenida().replace(/<button[^>]*data-sig>[^<]*<\/button>/,'');}};
+  var L={"expH": "Cases", "expS": "4 active · 1 new today", "expN": "New case", "expSub": "First home · €340,000", "nuevo": "New", "sinInv": "Not invited", "docs": "Documents", "abierta": "Invitation opened"};
+  // La historia: once capítulos, de la solicitud a la firma. Se abre en el primero, en claro.
+  var CAPS=[
+    {t:"Request",h:"A request comes in",p:"Monday, 9:30. Puerta Sur estate agency passes Lucía a couple who’ve just put down a deposit on a flat: Ferrán and Carlota. They haven’t heard of Light yet.",m:[{b:function(){return solLista(false);},c:function(){return PASOS[0].c(false,0);},lado:'sol',v:'broker',sel:"#broker [data-sol=\"0\"]",pista:"Click their names to open it."}]},
+    {t:"Review",h:"Lucía reviews it",p:"She sees what the agency sent over: the flat, the price, their contact details and a note. She doesn’t have their income or savings yet: they’ll add those themselves. If it’s not a fit, she can say no.",m:[{b:function(){return solDetalle(0);},c:function(){return PASOS[0].c(false,0);},lado:'sol',v:'broker',sel:"#broker [data-aceptar]",pista:"Click “Accept”."}]},
+    {t:"Accept",h:"She accepts it",p:"It’s a good fit, so she accepts it. The request moves to Cases, not invited yet.",m:[{b:function(){return expLista(L.nuevo,0,'<span class="pill am">'+L.sinInv+'</span>',true);},c:function(){return PASOS[0].c(false,0);},lado:'exp',v:'broker',sel:"#broker [data-exp]",pista:"Click on their case."}]},
+    {t:"Invite",h:"She invites them to their portal",p:"She picks WhatsApp and sends them the link. Nothing to install, no password to create.",m:[{b:function(){return solCreado(0,false);},c:function(){return PASOS[0].c(false,0);},lado:'exp',v:'broker',sel:"#broker [data-invitar]",pista:"Click “Send invitation”."},
+      {b:function(){return solCreado(0,true);},c:function(){return PASOS[0].c(true,3);},lado:'exp',v:'cliente',sel:"",pista:"Ferrán gets Lucía’s message."}]},
+    {t:"Details",h:"They fill in what’s missing",p:"They open the link on their phone. Light already has the flat and the price, so they only add their income, savings and contract.",m:[{b:function(){return expLista(L.docs,0,'<span class="pill vio">'+L.abierta+'</span>');},c:function(){return PASOS[1].c();},lado:'exp',v:'cliente',sel:"#cliente [data-sig]",pista:"Click “Save and continue”."}]},
+    {t:"Documents",h:"They upload their papers",p:"Each of them has their own list on their phone. Lucía sees they’re at 7 of 10 and reminds Carlota what’s missing, without chasing her on WhatsApp.",m:[{b:function(){return PASOS[3].b(false);},c:function(){return PASOS[2].c();},lado:'exp',v:'broker',sel:"#broker [data-sig]",pista:"Click “Remind them what’s missing”."},
+      {b:function(){return PASOS[3].b(true);},c:function(){return PASOS[3].c(true);},lado:'exp',v:'cliente',sel:"",pista:"Carlota gets the reminder, with the link."}]},
+    {t:"Banks",h:"Off to the banks",p:"With all 10 papers in, Lucía sends the case to three banks. Ferrán and Carlota can see there’s nothing for them to do right now.",m:[{b:function(){return PASOS[4].b();},c:function(){return PASOS[4].c();},lado:'exp',v:'broker',sel:"",pista:""}]},
+    {t:"A question",h:"A question while they wait",p:"Instead of calling, they ask from their portal. It lands in Lucía’s panel, next to their case, and she replies from there.",m:[{b:function(){return PASOS[5].b(false);},c:function(){return PASOS[5].c(false);},lado:'exp',v:'cliente',sel:"#cliente .hoja [data-sig]",pista:"Click “Send”."},
+      {b:function(){return PASOS[5].b(true);},c:function(){return PASOS[5].c(true);},lado:'msj',v:'broker',sel:"",pista:"Lucía sees it in Messages. They never see her number."}]},
+    {t:"Proposals",h:"The proposals arrive",p:"Lucía shares the best two, explained plainly. It’s not the approval yet: the bank gives that after valuing the property. (Made-up proposals.)",m:[{b:function(){return PASOS[6].b();},c:function(){return PASOS[6].c();},lado:'exp',v:'cliente',sel:"#cliente [data-sig]",pista:"Click “Go ahead with the fixed one”."}]},
+    {t:"FEIN",h:"Valuation, approval and FEIN",p:"The property is valued, the bank approves and sends the FEIN, its binding offer. By law they get at least 10 days to review it, and the portal reminds them about the notary.",m:[{b:function(){return PASOS[7].b();},c:function(){return PASOS[7].c();},lado:'exp',v:'cliente',sel:"",pista:""}]},
+    {t:"Signed",h:"They sign",p:"They’ve got their home. Lucía closes the case with everything kept in one place.",m:[{b:function(){return PASOS[8].b();},c:function(){return PASOS[8].c();},lado:'exp',v:'cliente',sel:"",pista:""}]}
+  ];
+  var TXT={"cap": "Chapter", "de": "of", "sig": "Next →", "fin": "Start again", "preg": "New question from Ferrán and Carlota"};
   var lSol=document.getElementById('l-sol'), nSol=document.getElementById('n-sol');
   var msgs=0, lExp=document.getElementById('l-exp'), lMsj=document.getElementById('l-msj'), nMsj=document.getElementById('n-msj');
-  function lado(v){ lSol.classList.toggle('on',v==='sol'); nSol.textContent=(modo==='tour'&&i===0&&f<2)?'3':'2'; lExp.classList.toggle('on',v==='exp'); lMsj.classList.toggle('on',v==='msj'); nMsj.hidden=!(msgs||v==='msj'); }
+  var i=0, f=0, N=CAPS.length;
+  function lado(v){ lSol.classList.toggle('on',v==='sol'); nSol.textContent=i<2?'3':'2'; lExp.classList.toggle('on',v==='exp'); lMsj.classList.toggle('on',v==='msj'); nMsj.hidden=!(msgs||v==='msj'); }
   function cierraHoja(){ [].slice.call(C.querySelectorAll('.velo,.hoja')).forEach(function(e){e.remove();}); }
   function abreHoja(env){ cierraHoja(); C.insertAdjacentHTML('beforeend',hoja(env,false));
     var e=C.querySelector('[data-env]'), x=C.querySelector('[data-cierra]');
-    if(e) e.addEventListener('click',function(){ msgs=1; abreHoja(true); lado('exp'); var t0=B.querySelector('.toast'); if(t0) t0.remove(); B.insertAdjacentHTML('beforeend','<div class="toast"><i>✓</i>New question from Ferrán and Carlota</div>'); });
+    if(e) e.addEventListener('click',function(){ msgs=1; abreHoja(true); var t0=B.querySelector('.toast'); if(t0) t0.remove(); B.insertAdjacentHTML('beforeend','<div class="toast"><i>✓</i>'+TXT.preg+'</div>'); lado(lExp.classList.contains('on')?'exp':(lSol.classList.contains('on')?'sol':'msj')); });
     if(x) x.addEventListener('click',cierraHoja);
     C.querySelector('.velo').addEventListener('click',cierraHoja); }
   function engancha(){ [].slice.call(C.querySelectorAll('[data-preg]')).forEach(function(el){el.addEventListener('click',function(){abreHoja(false);});}); }
-  lMsj.addEventListener('click',function(e){ e.preventDefault(); tour.classList.remove('on'); foco.classList.remove('on'); B.innerHTML=mensajes(msgs>0); B.scrollTop=0; lado('msj'); nMsj.hidden=!msgs; });
+  function suelta(){ [].slice.call(document.querySelectorAll('.toca')).forEach(function(e){e.classList.remove('toca');}); }
+  lMsj.addEventListener('click',function(e){ e.preventDefault(); suelta(); B.innerHTML=mensajes(msgs>0); B.scrollTop=0; lado('msj'); });
   lExp.addEventListener('click',function(e){ e.preventDefault(); pinta(); });
-  lSol.addEventListener('click',function(e){ e.preventDefault(); tour.classList.remove('on'); foco.classList.remove('on'); B.innerHTML=solLista(false); B.scrollTop=0; lado('sol'); });
-  // abrir una solicitud, volver a la lista y crear el expediente
-  B.addEventListener('click',function(e){ var r=e.target.closest('[data-sol]'), c=e.target.closest('[data-crear]'), l=e.target.closest('[data-sollista]');
-    var cn=e.target.closest('[data-canal]'), iv=e.target.closest('[data-invitar]');
+  lSol.addEventListener('click',function(e){ e.preventDefault(); suelta(); B.innerHTML=solLista(false); B.scrollTop=0; lado('sol'); if(i===0) marca('#broker [data-sol="0"]'); });
+  // lo que se pulsa en el panel hace avanzar la historia
+  B.addEventListener('click',function(e){ var t=e.target, r=t.closest('[data-sol]'), a=t.closest('[data-aceptar]'), no=t.closest('[data-rechazar]'), ex=t.closest('[data-exp]'), l=t.closest('[data-sollista]');
+    var cn=t.closest('[data-canal]'), iv=t.closest('[data-invitar]');
     if(cn){ CANAL=cn.dataset.canal; [].slice.call(B.querySelectorAll('[data-canal]')).forEach(function(x){var on=x===cn; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on);}); return; }
-    if(modo==='tour'){ if(i===0&&f===0&&r&&r.dataset.sol==='0') sigue(); else if(i===0&&f===1&&c) sigue(); else if(i===0&&f===2&&iv) sigue(); if(l) e.preventDefault(); return; }
-    if(iv){ B.innerHTML=solCreado(+iv.dataset.invitar,true); lado('exp'); return; }
-    if(l){ e.preventDefault(); B.innerHTML=solLista(false); lado('sol'); }
-    else if(c){ B.innerHTML=solCreado(+c.dataset.crear,false); lado('exp'); }
-    else if(r){ B.innerHTML=solDetalle(+r.dataset.sol); lado('sol'); }
-    else return; B.scrollTop=0; tour.classList.remove('on'); foco.classList.remove('on'); });
-  B.addEventListener('keydown',function(e){ var r=e.target.closest('[data-sol]'); if(r&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); r.click(); } });
-  var modo='inicio', TXT={ver:'Take the tour →',salir:'Exit the tour'};
-  var i=0, f=0, N=PASOS.length;
-  var puntos=document.getElementById('puntos');
-  puntos.innerHTML=PASOS.map(function(p,j){return '<button type="button" aria-label="Step '+(j+1)+': '+p.t+'">'+(j+1)+'</button>';}).join('');
-  var pb=[].slice.call(puntos.children);
-  var ant=document.getElementById('ant'),sig=document.getElementById('sig');
-  var tour=document.getElementById('tour'),foco=document.getElementById('foco');
-  function guia(){return PASOS[i].g[f];}
+    if(l){ e.preventDefault(); suelta(); B.innerHTML=solLista(false); B.scrollTop=0; lado('sol'); if(i===0) marca('#broker [data-sol="0"]'); return; }
+    if(no){ var n=document.getElementById('nota-no'); if(n) n.hidden=false; return; }
+    if(r&&r.dataset.sol==='0'){ if(i===0) sigue(); else if(i===1) pinta(); return; }
+    if((i===1&&a)||(i===2&&ex)||(i===3&&f===0&&iv)) sigue(); });
+  B.addEventListener('keydown',function(e){ var r=e.target.closest('[data-sol],[data-exp]'); if(r&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); r.click(); } });
+  var capsEl=document.getElementById('caps');
+  capsEl.innerHTML=CAPS.map(function(c,j){return '<li><button type="button" aria-label="'+TXT.cap+' '+(j+1)+': '+c.h+'"><i></i><span>'+c.t+'</span></button></li>';}).join('');
+  var cb=[].slice.call(capsEl.querySelectorAll('button'));
+  var ant=document.getElementById('ant'), sig=document.getElementById('sig');
+  var hN=document.getElementById('h-n'), hT=document.getElementById('h-t'), hP=document.getElementById('h-p'), hPi=document.getElementById('h-pista');
+  function pestana(v){ document.body.dataset.v=v; [].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(x){var on=x.dataset.ver===v; x.classList.toggle('on',on); x.setAttribute('aria-selected',on);}); }
+  // marca lo que hay que pulsar y lo deja a la vista dentro de su pantalla (sin mover la página)
+  function marca(sel){ if(!sel) return; var el=document.querySelector(sel); if(!el) return; el.classList.add('toca');
+    var cu=el.closest('.cuerpo,.cont'); if(!cu) return; var cr=cu.getBoundingClientRect(), er=el.getBoundingClientRect();
+    if(er.bottom>cr.bottom-12||er.top<cr.top+12) cu.scrollTop+=er.top-cr.top-(cr.height-er.height)/2; }
   function pinta(){
-    if(modo==='inicio'){ B.innerHTML=INICIO.b(); C.innerHTML=INICIO.c(); B.scrollTop=0; lado('exp'); engancha(); tour.classList.remove('on'); foco.classList.remove('on'); return; }
-    var p=PASOS[i], h=f>0;
-    B.innerHTML=p.b(h,f); C.innerHTML=p.c(h,f); lado(p.msj&&h?'msj':(p.sol&&f<2?'sol':'exp')); if(i===0&&f===0) CANAL='wa'; engancha();
-    document.getElementById('g-n').textContent='Step '+(i+1)+' of '+N;
-    document.getElementById('g-t').textContent=p.t;
-    document.getElementById('g-p').textContent=p.p;
-    pb.forEach(function(b,j){b.classList.toggle('on',j===i);b.classList.toggle('hecho',j<i);b.setAttribute('aria-current',j===i?'step':'false');});
-    ant.disabled=i===0; sig.textContent=i===N-1?'Finish':'Next →';
+    var c=CAPS[i], m=c.m[f];
+    B.innerHTML=m.b(); C.innerHTML=m.c(); B.scrollTop=0; lado(m.lado); if(i===0) CANAL='wa'; engancha();
     [].slice.call(document.querySelectorAll('[data-sig]')).forEach(function(el){el.addEventListener('click',sigue);});
-    B.scrollTop=0;
-    var g=guia();
-    document.getElementById('t-n').textContent='Step '+(i+1)+' of '+N;
-    document.getElementById('t-barra').style.width=Math.round((i+1)/N*100)+'%';
-    document.getElementById('t-t').textContent=g.t;
-    document.getElementById('t-x').textContent=g.x;
-    document.getElementById('t-ant').disabled=(i===0&&f===0);
-    document.getElementById('t-sig').textContent=(i===N-1&&f===p.g.length-1)?'Finish':'Next →';
-    tour.classList.remove('on'); foco.classList.remove('on');
-    setTimeout(coloca,60); setTimeout(coloca,520);
+    hN.textContent=TXT.cap+' '+(i+1)+' '+TXT.de+' '+N; hT.textContent=c.h; hP.textContent=c.p; hPi.textContent=m.pista; hPi.hidden=!m.pista;
+    cb.forEach(function(b,j){b.classList.toggle('on',j===i); b.classList.toggle('hecho',j<i); b.setAttribute('aria-current',j===i?'step':'false');});
+    ant.disabled=(i===0&&f===0); sig.textContent=(i===N-1)?TXT.fin:TXT.sig;
+    if(innerWidth<=1000) pestana(m.v);
+    setTimeout(function(){marca(m.sel);},60);
   }
-  function coloca(){
-    if(modo==='inicio'||innerWidth<=1000) return;
-    var g=guia(), el=document.querySelector(g.sel); if(!el) return;
-    var cu=el.closest('.cuerpo,.cont'); if(cu){ var cr=cu.getBoundingClientRect(), er=el.getBoundingClientRect(); if(er.bottom>cr.bottom-8||er.top<cr.top+8){ var y0=scrollY; el.scrollIntoView({block:'center'}); scrollTo(0,y0); } }
-    var r=el.getBoundingClientRect(), m=8;
-    foco.style.left=(r.left-m)+'px'; foco.style.top=(r.top-m)+'px'; foco.style.width=(r.width+2*m)+'px'; foco.style.height=(r.height+2*m)+'px';
-    var tw=tour.offsetWidth, th=tour.offsetHeight, sep=22, W=innerWidth, H=innerHeight, x, y, lado=g.lado;
-    function cabe(l){ if(l==='izq') return r.left-m-sep-tw>12; if(l==='der') return r.right+m+sep+tw<W-12; if(l==='abajo') return r.bottom+m+sep+th<H-12; return r.top-m-sep-th>12; }
-    var orden=[lado,'izq','abajo','arriba','der']; for(var k=0;k<orden.length;k++){ if(cabe(orden[k])){lado=orden[k];break;} }
-    if(lado==='izq'||lado==='der'){ x= lado==='izq'? r.left-m-sep-tw : r.right+m+sep; y=r.top+r.height/2-th/2; }
-    else { y= lado==='abajo'? r.bottom+m+sep : r.top-m-sep-th; x=r.left+r.width/2-tw/2; }
-    x=Math.max(12,Math.min(W-tw-12,x)); y=Math.max(12,Math.min(H-th-12,y));
-    tour.style.left=x+'px'; tour.style.top=y+'px'; tour.dataset.lado=lado;
-    var fl=document.getElementById('t-flecha');
-    if(lado==='izq'||lado==='der'){ fl.style.top=Math.max(18,Math.min(th-18,r.top+r.height/2-y))+'px'; fl.style.left=''; }
-    else { fl.style.left=Math.max(18,Math.min(tw-18,r.left+r.width/2-x))+'px'; fl.style.top=''; }
-    tour.classList.add('on'); foco.classList.add('on');
-  }
-  function sigue(){
-    var p=PASOS[i];
-    if(f<p.g.length-1){ f++; pinta(); return; }
-    if(i<N-1){ i++; f=0; pinta(); }
-    else { pon('inicio'); }
-  }
-  function atras(){
-    if(f>0){ f--; pinta(); return; }
-    if(i>0){ i--; f=0; pinta(); }
-  }
-  function avanza(){ if(i<N-1){i++;f=0;pinta();} else { pon('inicio'); } }
-  function vuelve(){ if(i>0){i--;f=0;pinta();} }
-  sig.addEventListener('click',avanza); ant.addEventListener('click',vuelve);
-  document.getElementById('t-sig').addEventListener('click',sigue);
-  document.getElementById('t-ant').addEventListener('click',atras);
-  pb.forEach(function(b,j){b.addEventListener('click',function(){i=j;f=0;pinta();});});
-  var bEmp=document.getElementById('empezar');
-  function pon(m){ modo=m; msgs=0; document.body.dataset.modo=m; bEmp.textContent= m==='tour'?TXT.salir:TXT.ver; i=0; f=0; ajusta(); pinta(); }
-  bEmp.addEventListener('click',function(){ pon(modo==='tour'?'inicio':'tour'); });
-  addEventListener('keydown',function(e){ if(modo==='inicio') return; if(e.key==='Escape'){ pon('inicio'); return; } if(e.key==='ArrowRight') sigue(); if(e.key==='ArrowLeft') atras(); });
-  [].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(b){b.addEventListener('click',function(){document.body.dataset.v=b.dataset.ver;[].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b);});});});
-  var lz=document.getElementById('lienzo'),es=document.getElementById('escena'),intro=document.getElementById('intro');
+  function sigue(){ if(f<CAPS[i].m.length-1){ f++; } else if(i<N-1){ i++; f=0; } else { i=0; f=0; } msgs=0; pinta(); }
+  function atras(){ if(f>0){ f--; } else if(i>0){ i--; f=0; } else return; pinta(); }
+  sig.addEventListener('click',sigue); ant.addEventListener('click',atras);
+  cb.forEach(function(b,j){b.addEventListener('click',function(){i=j;f=0;pinta();});});
+  addEventListener('keydown',function(e){ if(e.target.closest&&e.target.closest('input,textarea')) return; if(e.key==='ArrowRight') sigue(); if(e.key==='ArrowLeft') atras(); });
+  [].slice.call(document.querySelectorAll('.pestanas button')).forEach(function(b){b.addEventListener('click',function(){pestana(b.dataset.ver);});});
+  var lz=document.getElementById('lienzo'),es=document.getElementById('escena'),hi=document.getElementById('historia');
   function ajusta(){
-    if(innerWidth<=1000){es.style.transform='';lz.style.height='';intro.style.width='';return;}
-    var arriba=document.querySelector('.top').offsetHeight+intro.offsetHeight, abajo=document.querySelector('.guia').offsetHeight;
-    var alto=es.offsetHeight, hueco=innerHeight-arriba-abajo-40;
+    if(innerWidth<=1000){es.style.transform='';lz.style.height='';hi.style.width='';return;}
+    hi.style.width='';
+    var arriba=document.querySelector('.top').offsetHeight+hi.offsetHeight;
+    var alto=es.offsetHeight, hueco=innerHeight-arriba-28;
     var esc=Math.min((innerWidth-48)/1440, hueco/alto); esc=Math.max(esc,.55);
-    es.style.transform='scale('+esc+')'; lz.style.height=Math.ceil(alto*esc+16)+'px'; intro.style.width=Math.round(1440*esc)+'px';
+    es.style.transform='scale('+esc+')'; lz.style.height=Math.ceil(alto*esc+16)+'px'; hi.style.width=Math.round(1440*esc)+'px';
   }
-  addEventListener('resize',function(){ajusta();coloca();});
+  addEventListener('resize',ajusta);
   pinta(); ajusta();
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ajusta();coloca();});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(ajusta);
 })();
 </script>
 </body></html>
