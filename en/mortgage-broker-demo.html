@@ -319,6 +319,34 @@ h1,h2,h3,p{margin:0}
   .h-b button{padding:11px 18px;font-size:14px}
   .pestanas{padding-top:4px}
 }
+/* estudio de la operación: números del cliente y reglas por banco que el broker cambia */
+.numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.num-c{border:1px solid var(--l-lin);border-radius:14px;padding:14px 16px}
+.num-c .cifra{font-weight:300;font-size:28px;letter-spacing:-.03em;margin:6px 0 2px}
+.num-c .sub{font-size:12.5px;margin-top:0}
+.regs{display:grid;grid-template-columns:1.25fr .85fr .85fr .95fr .9fr .6fr;margin-top:6px}
+.regs>div{display:contents}
+.regs .rh>span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--l-gris);padding:8px 6px 8px 0}
+.regs .regb>*{display:flex;align-items:center;padding:9px 6px 9px 0;border-top:1px solid var(--l-lin);min-width:0}
+.regs .bn{gap:8px;font-weight:500;font-size:14px}
+.regla{gap:5px;font-size:13.5px;color:var(--l-tinta);white-space:nowrap}
+.regla i{font-style:normal;font-size:11px;font-weight:700;width:12px}
+.regla.si i{color:var(--l-ok)}
+.regla.no{color:var(--l-no);font-weight:500}
+.regla input{width:54px;border:1px solid var(--l-vio);border-radius:8px;padding:3px 6px;font:inherit;font-weight:600;text-align:center;background:#fff;color:var(--l-tinta)}
+.regla input{-moz-appearance:textfield;appearance:textfield}.regla input::-webkit-inner-spin-button,.regla input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.sin-cli .regla i{display:none}
+.sin-cli .regla{color:var(--l-tinta);font-weight:400}
+.sin-cli.regs{grid-template-columns:1.3fr 1fr 1fr 1fr}
+.res .pill{min-width:82px;justify-content:center}
+.env{gap:6px;font-size:13px;color:var(--l-gris);cursor:pointer}
+.env input{accent-color:var(--l-vio);width:16px;height:16px;margin:0}
+.blogo.ini{display:inline-grid;place-items:center;background:#6b6b85;color:#fff;font-size:13px;font-weight:600}
+.nota-r{font-size:12.5px;margin-top:10px}
+.est-b{display:flex;gap:8px;align-items:center}
+.c-banco{display:flex;align-items:center;gap:10px;padding:9px 0;font-weight:500;font-size:15px;border-top:1px solid var(--l-lin)}
+.c-banco:first-child{border-top:0}
+@media (max-width:1000px){.numeros{grid-template-columns:1fr 1fr}.regs,.sin-cli.regs{grid-template-columns:1fr 1fr 1.15fr}.regs .regb>*{align-self:stretch;align-items:center;align-content:flex-start}.regs .regb>[data-l]{flex-wrap:wrap;align-content:flex-start}.regs .regb>[data-l]::before{white-space:nowrap}.regla input+*{white-space:nowrap}.regs .regb>.res,.regs .regb>.env{align-content:center}.regs .rh{display:none}.regs .bn{grid-column:1/-1}.regs .regb>.bn{border-top:1px solid var(--l-lin)}.regs .regb>:not(.bn){border-top:0;flex-wrap:wrap;gap:4px}.regs .regb>[data-l]::before{content:attr(data-l);flex-basis:100%;font-size:11px;color:var(--l-gris)}.regla input{font-size:16px;width:42px;padding:3px 4px}.regs .regb>[data-l]{gap:3px}.est-b{flex-wrap:wrap}}
 </style>
 </head>
 <body data-v="broker">
@@ -353,7 +381,7 @@ h1,h2,h3,p{margin:0}
           <a class="on" href="#" id="l-exp">Cases <em id="n-exp">4</em></a>
           <a href="#" id="l-msj">Messages <em id="n-msj" hidden>1</em></a>
           <a href="#">Clients</a>
-          <a href="#">Banks</a>
+          <a href="#" id="l-ban">Banks</a>
           <a href="#">Documents</a>
           <a href="#">Settings</a>
           <p class="yo"><b>LM</b>Lucía M. · Light</p>
@@ -453,6 +481,30 @@ h1,h2,h3,p{margin:0}
      c:function(){return tel(cab()+'<div class="fiesta"><div class="llave"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5a3ee6" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></div><h2 class="c-h">Congratulations, the home is yours!</h2><p class="c-p">Signed on 1 December. All your documents and the deeds are kept here.</p></div><div class="c-tarj">'+lineaTiempo(6)+'</div><button type="button" class="c-btn sec">Rate Light</button>');}}
   ];
 
+  // Estudio de la operación: los números del cliente contra las reglas de cada banco (las pone y cambia el broker)
+  var S={"pct": "%", "fase": "Study", "n": [["Repayment vs income", "25%", "€1,068 of €4,300 a month"], ["Loan to value", "80%", "€272,000 of €340,000"], ["Savings", "Enough", "For the deposit and buying costs"], ["Age at the end", "64", "Ferrán is 34 · 30-year term"]], "encajan": "Which banks fit · with your rules", "editar": "Edit rules", "listo": "Done", "cuota": "Repayment up to", "fin": "Lends up to", "edad": "Max. age", "anos": "", "banco": "Bank", "encaja": "Fits", "noEncaja": "Doesn’t fit", "enviar": "Send", "nota": "Rules made up for this demo. Each broker sets their own and changes them whenever they like: the panel compares, the broker decides.", "pedir": "Ask for permission", "esperando": "Waiting for their OK", "w0H": "We’ve got all your papers", "w0P": "Lucía is studying your case to choose the banks that suit you best. She’ll ask for your permission before sending anything.", "aH": "Shall we send it to these banks?", "aP": "Lucía has studied your case. These banks are a good fit for you:", "aNota": "Only they will see your details.", "aBtn": "Allow", "bH": "Banks", "bS": "Your rules for each bank. With them, the panel shows you which banks fit each client."};
+  var CLI={cuota:25,fin:80,edad:64};
+  var REG0=[{n:'Santander',s:'santander',cuota:35,fin:80,edad:75},{n:'CaixaBank',s:'caixabank',cuota:35,fin:80,edad:75},{n:'ING',s:'ing',cuota:30,fin:80,edad:70},{n:'BBVA',s:'',cuota:35,fin:70,edad:75}];
+  var REG=REG0.map(function(b){return Object.assign({},b);}), ELEG=[1,1,1,0], EDITA=false;
+  function encaja(b){return CLI.cuota<=b.cuota&&CLI.fin<=b.fin&&CLI.edad<=b.edad;}
+  function blogo(b){return b.s?logo(b.s,b.n):'<span class="blogo ini" aria-hidden="true">'+b.n.charAt(0)+'</span>';}
+  function regla(j,k,ed){var b=REG[j],ok=CLI[k]<=b[k],suf=k==='edad'?(S.anos?' '+S.anos:''):S.pct;
+    return '<span class="regla '+(ok?'si':'no')+'" data-r="'+k+'" data-l="'+S[k]+'"><i>'+(ok?'✓':'✕')+'</i>'+(ed?'<input type="number" inputmode="numeric" min="0" max="100" data-b="'+j+'" data-k="'+k+'" value="'+b[k]+'" aria-label="'+b.n+': '+S[k]+'">':b[k])+suf+'</span>';}
+  function cabRegs(cli){return '<div class="rh"><span>'+S.banco+'</span><span>'+S.cuota+'</span><span>'+S.fin+'</span><span>'+S.edad+'</span>'+(cli?'<span></span><span></span>':'')+'</div>';}
+  function filaBanco(j,cli,ed){var b=REG[j],e=encaja(b);
+    return '<div class="regb" data-fila="'+j+'"><b class="bn">'+blogo(b)+b.n+'</b>'+regla(j,'cuota',ed)+regla(j,'fin',ed)+regla(j,'edad',ed)+
+      (cli?'<span class="res"><span class="pill '+(e?'ok':'no')+'">'+(e?S.encaja:S.noEncaja)+'</span></span><label class="env"><input type="checkbox" data-eleg="'+j+'"'+(ELEG[j]?' checked':'')+'>'+S.enviar+'</label>':'')+'</div>';}
+  function estudio(p){
+    return detCab(S.fase)+'<div class="numeros">'+S.n.map(function(x){return '<div class="num-c"><p class="k">'+x[0]+'</p><p class="cifra">'+x[1]+'</p><p class="sub">'+x[2]+'</p></div>';}).join('')+'</div>'+
+      '<div class="tarjeta" style="margin-top:14px"><div class="fila"><p class="k">'+S.encajan+'</p><div class="est-b"><button type="button" class="btn sec" data-editar>'+(EDITA?S.listo:S.editar)+'</button>'+(p?'<span class="pill am">'+S.esperando+'</span>':'<button type="button" class="btn pul" data-pedir>'+S.pedir+'</button>')+'</div></div><div class="regs">'+cabRegs(true)+REG.map(function(b,j){return filaBanco(j,true,EDITA);}).join('')+'</div><p class="sub nota-r">'+S.nota+'</p></div>';
+  }
+  function reglasPag(){return '<h1>'+S.bH+'</h1><p class="sub">'+S.bS+'</p><div class="tarjeta" style="margin-top:18px"><div class="regs sin-cli">'+cabRegs(false)+REG.map(function(b,j){return filaBanco(j,false,true);}).join('')+'</div><p class="sub nota-r">'+S.nota+'</p></div>';}
+  function refresca(j){var row=B.querySelector('[data-fila="'+j+'"]'); if(!row) return; var b=REG[j];
+    [].slice.call(row.querySelectorAll('.regla')).forEach(function(r){var ok=CLI[r.dataset.r]<=b[r.dataset.r]; r.classList.toggle('si',ok); r.classList.toggle('no',!ok); r.querySelector('i').textContent=ok?'✓':'✕';});
+    var res=row.querySelector('.res .pill'); if(res){var e=encaja(b); res.className='pill '+(e?'ok':'no'); res.textContent=e?S.encaja:S.noEncaja;} }
+  function movilEstudio(){return tel(cab()+'<h2 class="c-h">'+S.w0H+'</h2><p class="c-p">'+S.w0P+'</p><div class="c-tarj">'+lineaTiempo(1)+'</div>');}
+  function autoriza(){var bs=REG.filter(function(b,j){return ELEG[j];});
+    return tel(cab()+'<h2 class="c-h">'+S.aH+'</h2><p class="c-p">'+S.aP+'</p><div class="c-tarj">'+bs.map(function(b){return '<p class="c-banco">'+blogo(b)+b.n+'</p>';}).join('')+'</div><p class="c-p" style="margin-top:12px">'+S.aNota+'</p><button type="button" class="c-btn" data-sig>'+S.aBtn+'</button>');}
   var L={"expH": "Cases", "expS": "4 active · 1 new today", "expN": "New case", "expSub": "First home · €340,000", "nuevo": "New", "sinInv": "Not invited", "docs": "Documents", "abierta": "Invitation opened"};
   // La historia: once capítulos, de la solicitud a la firma. Se abre en el primero, en claro.
   var CAPS=[
@@ -464,7 +516,9 @@ h1,h2,h3,p{margin:0}
     {t:"Details",h:"They fill in what’s missing",p:"They open the link on their phone. Light already has the flat and the price, so they only add their income, savings and contract.",m:[{b:function(){return expLista(L.docs,0,'<span class="pill vio">'+L.abierta+'</span>');},c:function(){return PASOS[1].c();},lado:'exp',v:'cliente',sel:"#cliente [data-sig]",pista:"Click “Save and continue”."}]},
     {t:"Documents",h:"They upload their papers",p:"Each of them has their own list on their phone. Lucía sees they’re at 7 of 10 and reminds Carlota what’s missing, without chasing her on WhatsApp.",m:[{b:function(){return PASOS[3].b(false);},c:function(){return PASOS[2].c();},lado:'exp',v:'broker',sel:"#broker [data-sig]",pista:"Click “Remind them what’s missing”."},
       {b:function(){return PASOS[3].b(true);},c:function(){return PASOS[3].c(true);},lado:'exp',v:'cliente',sel:"",pista:"Carlota gets the reminder, with the link."}]},
-    {t:"Banks",h:"Off to the banks",p:"With all 10 papers in, Lucía sends the case to three banks. Ferrán and Carlota can see there’s nothing for them to do right now.",m:[{b:function(){return PASOS[4].b();},c:function(){return PASOS[4].c();},lado:'exp',v:'broker',sel:"",pista:""}]},
+    {t:"Study",h:"Lucía studies the case",p:"With all 10 papers checked, she runs the numbers and compares them with her rules for each bank. She sets the rules herself and can change them whenever she likes. Before sending anything, she asks for their permission.",m:[{b:function(){return estudio(false);},c:function(){return movilEstudio();},lado:'exp',v:'broker',sel:"#broker [data-pedir]",pista:"Try changing a rule, or click “Ask for permission”."},
+      {b:function(){return estudio(true);},c:function(){return autoriza();},lado:'exp',v:'cliente',sel:"#cliente [data-sig]",pista:"Click “Allow” on the phone."}]},
+    {t:"Banks",h:"Off to the banks",p:"With their permission, Lucía sends the case to the three banks. Ferrán and Carlota can see there’s nothing for them to do right now.",m:[{b:function(){return PASOS[4].b();},c:function(){return PASOS[4].c();},lado:'exp',v:'broker',sel:"",pista:""}]},
     {t:"A question",h:"A question while they wait",p:"Instead of calling, they ask from their portal. It lands in Lucía’s panel, next to their case, and she replies from there.",m:[{b:function(){return PASOS[5].b(false);},c:function(){return PASOS[5].c(false);},lado:'exp',v:'cliente',sel:"#cliente .hoja [data-sig]",pista:"Click “Send”."},
       {b:function(){return PASOS[5].b(true);},c:function(){return PASOS[5].c(true);},lado:'msj',v:'broker',sel:"",pista:"Lucía sees it in Messages. They never see her number."}]},
     {t:"Proposals",h:"The proposals arrive",p:"Lucía shares the best two, explained plainly. It’s not the approval yet: the bank gives that after valuing the property. (Made-up proposals.)",m:[{b:function(){return PASOS[6].b();},c:function(){return PASOS[6].c();},lado:'exp',v:'cliente',sel:"#cliente [data-sig]",pista:"Click “Go ahead with the fixed one”."}]},
@@ -474,8 +528,8 @@ h1,h2,h3,p{margin:0}
   var TXT={"cap": "Chapter", "de": "of", "sig": "Next →", "fin": "Start again", "preg": "New question from Ferrán and Carlota"};
   var lSol=document.getElementById('l-sol'), nSol=document.getElementById('n-sol');
   var msgs=0, lExp=document.getElementById('l-exp'), lMsj=document.getElementById('l-msj'), nMsj=document.getElementById('n-msj');
-  var i=0, f=0, N=CAPS.length;
-  function lado(v){ lSol.classList.toggle('on',v==='sol'); nSol.textContent=i<2?'3':'2'; lExp.classList.toggle('on',v==='exp'); lMsj.classList.toggle('on',v==='msj'); nMsj.hidden=!(msgs||v==='msj'); }
+  var i=0, f=0, N=CAPS.length, lBan=document.getElementById('l-ban');
+  function lado(v){ lSol.classList.toggle('on',v==='sol'); nSol.textContent=i<2?'3':'2'; lExp.classList.toggle('on',v==='exp'); lMsj.classList.toggle('on',v==='msj'); if(lBan) lBan.classList.toggle('on',v==='ban'); nMsj.hidden=!(msgs||v==='msj'); }
   function cierraHoja(){ [].slice.call(C.querySelectorAll('.velo,.hoja')).forEach(function(e){e.remove();}); }
   function abreHoja(env){ cierraHoja(); C.insertAdjacentHTML('beforeend',hoja(env,false));
     var e=C.querySelector('[data-env]'), x=C.querySelector('[data-cierra]');
@@ -493,8 +547,14 @@ h1,h2,h3,p{margin:0}
     if(cn){ CANAL=cn.dataset.canal; [].slice.call(B.querySelectorAll('[data-canal]')).forEach(function(x){var on=x===cn; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on);}); return; }
     if(l){ e.preventDefault(); suelta(); B.innerHTML=solLista(false); B.scrollTop=0; lado('sol'); if(i===0) marca('#broker [data-sol="0"]'); return; }
     if(no){ var n=document.getElementById('nota-no'); if(n) n.hidden=false; return; }
+    var ed=t.closest('[data-editar]'), pe=t.closest('[data-pedir]'), el=t.closest('[data-eleg]');
+    if(el){ ELEG[+el.dataset.eleg]=el.checked?1:0; return; }
+    if(ed){ EDITA=!EDITA; var y=B.scrollTop; B.innerHTML=estudio(f===1); B.scrollTop=y; if(EDITA){ var inp=B.querySelector('[data-k]'); if(inp) inp.focus({preventScroll:true}); } else if(f===0) marca('#broker [data-pedir]'); return; }
+    if(pe&&i===6&&f===0){ sigue(); return; }
     if(r&&r.dataset.sol==='0'){ if(i===0) sigue(); else if(i===1) pinta(); return; }
     if((i===1&&a)||(i===2&&ex)||(i===3&&f===0&&iv)) sigue(); });
+  B.addEventListener('input',function(e){ var x=e.target.closest('[data-k]'); if(!x) return; var v=parseFloat(x.value); if(isNaN(v)) return; REG[+x.dataset.b][x.dataset.k]=v; refresca(+x.dataset.b); });
+  lBan.addEventListener('click',function(e){ e.preventDefault(); suelta(); B.innerHTML=reglasPag(); B.scrollTop=0; lado('ban'); });
   B.addEventListener('keydown',function(e){ var r=e.target.closest('[data-sol],[data-exp]'); if(r&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); r.click(); } });
   var capsEl=document.getElementById('caps');
   capsEl.innerHTML=CAPS.map(function(c,j){return '<li><button type="button" aria-label="'+TXT.cap+' '+(j+1)+': '+c.h+'"><i></i><span>'+c.t+'</span></button></li>';}).join('');
@@ -508,7 +568,7 @@ h1,h2,h3,p{margin:0}
     if(er.bottom>cr.bottom-12||er.top<cr.top+12) cu.scrollTop+=er.top-cr.top-(cr.height-er.height)/2; }
   function pinta(){
     var c=CAPS[i], m=c.m[f];
-    B.innerHTML=m.b(); C.innerHTML=m.c(); B.scrollTop=0; lado(m.lado); if(i===0) CANAL='wa'; engancha();
+    B.innerHTML=m.b(); C.innerHTML=m.c(); B.scrollTop=0; lado(m.lado); if(i===0){ CANAL='wa'; REG=REG0.map(function(b){return Object.assign({},b);}); ELEG=[1,1,1,0]; EDITA=false; } engancha();
     [].slice.call(document.querySelectorAll('[data-sig]')).forEach(function(el){el.addEventListener('click',sigue);});
     hN.textContent=TXT.cap+' '+(i+1)+' '+TXT.de+' '+N; hT.textContent=c.h; hP.textContent=c.p; hPi.textContent=m.pista; hPi.hidden=!m.pista;
     cb.forEach(function(b,j){b.classList.toggle('on',j===i); b.classList.toggle('hecho',j<i); b.setAttribute('aria-current',j===i?'step':'false');});
