@@ -1,380 +1,165 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,follow">
-<title>Demo: citas que llegan por WhatsApp | Amable</title><meta name="description" content="Demo de amable: así se apuntan las citas que llegan por WhatsApp a un salón de uñas, paso a paso."><link rel="canonical" href="https://amableagencia.com/demo-citas"><meta name="theme-color" content="#4A0F14"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&family=DM+Serif+Display&family=Young+Serif&display=swap" rel="stylesheet">
-<style>
-/* VOICE: un salón de uñas con carácter; frases cortas, cálidas, sin jerga.
-   IDEA: la historia de una cita, del WhatsApp a la agenda, capítulo a capítulo.
-   PICTURE: el móvil de María y su agenda de la semana, que cambia con cada paso.
-   COLOUR and TYPE: vino de base, lila y lima de acento, coral y salvia de apoyo; DM Sans 900 para titulares, DM Serif Display para el logo.
-   LAYOUT: cabecera vino, barra de la historia, móvil a la izquierda y agenda a la derecha; en móvil, uno debajo del otro. */
-:root{color-scheme:light dark;
---vino:#4A0F14;--lila:#E7A3E3;--lima:#E4F79F;--coral:#E06B4B;--salvia:#8DC79C;
---bg:light-dark(#ECEDEF,#170809);--papel:light-dark(#FFFFFF,#260F12);--ink:light-dark(#2A0A0D,#F6E9EA);--suave:light-dark(#6E5A5C,#C9B3B5);--linea:light-dark(#DCD7D8,#3E2226)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:900;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
-button{font:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid var(--lila);outline-offset:2px}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<html lang="es"><head><meta charset="utf-8">
+<title>Demo: citas por WhatsApp | Amable</title><meta name="description" content="Demo de amable: dos formas de que las citas que llegan por WhatsApp no tengas que apuntarlas a mano, con un salón de uñas de ejemplo."><link rel="canonical" href="https://amableagencia.com/demo-citas"><meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#004833">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display:ital@0;1&family=Young+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/shared/pie-2026.css">
 <script src="/analytics-consent.js?v=3" defer></script>
+<style>
+/* Demo de citas por WhatsApp. Marco y textos con la marca de amable (Bosque, Hielo, Papel, Pizarra; DM Sans con acento en DM Serif Display; DM Mono).
+   Glossé, el salón de ejemplo (vino, lila, lima), solo dentro de las pantallas del móvil. */
+
+:root{--bosque:#004833;--hielo:#DFE9EC;--papel:#F4F0E7;--pizarra:#5F7384;--tinta:#13201b;--gris:#5b6a64;--linea:rgba(19,32,27,.12);
+--vino:#4A0F14;--lila:#E7A3E3;--lima:#E4F79F;--salvia:#CFE8D5;--crema:#F7F3EF;
+--sans:"DM Sans",system-ui,sans-serif;--serif:"DM Serif Display",Georgia,serif;--mono:"DM Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+.ac{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.et{font:500 12px/1.4 var(--mono);color:var(--pizarra);margin:0 0 14px}
+.in{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.marco{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,18px)}
+.marco .al{font:400 24px/1 "Young Serif",Georgia,serif;text-decoration:none}
+.marco .al i{display:inline-block;width:.16em;height:.16em;border-radius:50%;background:var(--bosque);margin-left:.04em}
+.marco .que{font:500 12px var(--mono);color:var(--gris)}
+.marco .vuelta{font-size:14px;text-decoration:none;padding:9px 14px;border-radius:999px;border:1px solid rgba(0,72,51,.25);white-space:nowrap}
+.hero{padding:clamp(36px,6vw,80px) 0 clamp(36px,5vw,64px)}
+.hero h1{font-size:clamp(36px,5.4vw,64px);max-width:15ch}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);max-width:56ch;margin:18px 0 0;color:#35413C}
+.elige{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px;max-width:820px}
+.elige a{display:block;text-decoration:none;background:#fff;border-radius:16px;padding:18px 20px;box-shadow:inset 0 0 0 1px var(--linea)}
+.elige a:hover{box-shadow:inset 0 0 0 1.5px var(--bosque)}
+.elige b{display:block;font-size:18px;font-weight:600}
+.elige span{display:block;font-size:14px;color:var(--gris);margin-top:2px}
+.elige em{display:inline-block;font:500 12px var(--mono);font-style:normal;color:var(--bosque);margin-top:8px}
+.op{padding:clamp(48px,7vw,96px) 0;scroll-margin-top:10px}
+.op.h{background:var(--hielo)}
+.op h2{font-size:clamp(30px,4vw,48px);max-width:20ch}
+.op .sub{font-size:18px;color:#35413C;margin:14px 0 0;max-width:56ch}
+.pasos{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.paso{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}
+.paso .n{font:500 12px var(--mono);color:var(--pizarra)}
+.paso h3{font-size:20px;margin:4px 0 6px}
+.paso p{margin:0 0 14px;font-size:15px;color:#35413C;min-height:4.6em}
+.paso .quien{font:500 11px var(--mono);color:var(--gris);margin:0 0 8px;min-height:0;text-align:center;align-self:end}
+.tel{width:100%;max-width:236px;aspect-ratio:236/470;margin:0 auto;border-radius:34px;background:#141010;padding:8px;box-shadow:0 24px 40px -28px rgba(0,40,30,.55)}
+.pa{position:relative;height:100%;border-radius:27px;overflow:hidden;background:var(--crema);color:#2A0A0D;display:flex;flex-direction:column;font-size:12.5px;line-height:1.35}
+.es{display:flex;justify-content:space-between;padding:8px 18px 4px;font-size:10.5px;font-weight:700}
+.cc{display:flex;align-items:center;gap:8px;padding:6px 12px 8px;background:#fff;border-bottom:1px solid #E6DEDA}
+.av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.av.g{background:var(--vino);color:var(--lila);font:400 15px var(--serif)}
+.cc b{font-size:13px}.cc small{display:block;font-size:10px;color:#7A6A6B}
+.ch{flex:1;background:#EFE7DF;padding:10px 9px;display:flex;flex-direction:column;gap:6px}
+.bu{max-width:86%;padding:6px 8px 5px;border-radius:10px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.bu.yo{align-self:flex-end;background:#DDF3D2}
+.bu .h{display:block;text-align:right;font-size:9px;color:#8A7B7C;margin-top:2px}
+.bu .lk{color:#1f6fb5;text-decoration:underline}
+.auto{align-self:flex-end;font:500 9px var(--mono);color:var(--vino);background:var(--lima);border-radius:4px;padding:1px 5px}
+.dia{align-self:center;font-size:9.5px;background:#fff;border-radius:5px;padding:1px 7px;color:#7A6A6B}
+.ap{background:var(--vino);color:#fff;padding:9px 12px 10px}
+.ap .lg{font:400 19px/1 var(--serif)}
+.ap small{display:block;font-size:10.5px;color:var(--lila);margin-top:2px}
+.cu{flex:1;padding:8px 10px;display:flex;flex-direction:column;gap:7px}
+.ta{background:#fff;border-radius:11px;padding:9px 10px}
+.ta h4{font-size:12.5px;margin:0 0 5px;font-weight:700}
+.da{display:flex;justify-content:space-between;gap:6px;padding:3px 0;border-top:1px solid #F0E8E6}
+.da:first-of-type{border-top:0}.da span:first-child{color:#7A6A6B}.da span:last-child{font-weight:700;text-align:right}
+.hu{display:flex;gap:6px}.hu i{flex:1;text-align:center;border-radius:8px;padding:6px 4px;background:var(--lima);font-style:normal;font-weight:700}
+.hu i.no{background:#fff;color:#B8ABAC;text-decoration:line-through;font-weight:500;box-shadow:inset 0 0 0 1px #EDE5E3}
+.hu i.si{background:var(--vino);color:#fff}
+.ms{background:#F4EEF4;border-radius:9px;padding:7px 8px}
+.bt{display:block;text-align:center;border-radius:9px;background:var(--vino);color:#fff;font-weight:700;padding:8px}
+.bt.cl{background:#fff;color:var(--vino);box-shadow:inset 0 0 0 1px #E1D6D4}
+.web{background:#fff;color:#7A6A6B;font-size:10px;padding:5px 10px;margin:0 10px;border-radius:8px;text-align:center;box-shadow:inset 0 0 0 1px #EDE5E3}
+.velo{position:relative;flex:1;display:flex;flex-direction:column}
+.velo:after{content:"";position:absolute;inset:0;background:rgba(26,10,12,.42)}
+.hoja{position:absolute;z-index:1;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:12px 10px 14px}
+.hoja p{text-align:center;color:#7A6A6B;margin:0 0 8px}
+.ico{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;font-size:9.5px}
+.ico i{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 4px;border-radius:11px;font-style:normal;font-weight:700;color:#fff}
+.ico .gl i{background:var(--vino);color:var(--lila);font:400 22px var(--serif);box-shadow:0 0 0 3px var(--lima)}
+.ag{flex:1;padding:6px 10px;display:flex;flex-direction:column;gap:5px}
+.ag h4{font-size:15px;margin:2px 0 4px}
+.ci{display:grid;grid-template-columns:38px 1fr;gap:6px;align-items:start;border-radius:8px;padding:5px 7px;background:#fff}
+.ci b{font-size:12px}.ci small{display:block;color:#7A6A6B;font-size:10.5px}
+.ci.nu{background:var(--lila);box-shadow:0 0 0 1.5px var(--vino)}
+.ci.li{background:transparent;box-shadow:inset 0 0 0 1px #E6DEDA;color:#7A6A6B}
+.pill{display:inline-block;font:500 9px var(--mono);background:var(--vino);color:#fff;border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:1px}
+.pre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:40px}
+.caja{background:#fff;border-radius:20px;padding:24px;box-shadow:inset 0 0 0 1px var(--linea)}
+.caja.os{background:var(--bosque);color:#fff;box-shadow:none}
+.caja .et{margin-bottom:8px}.caja.os .et{color:#cfe1da}
+.caja .pr{font-size:clamp(30px,3.4vw,40px);font-weight:600;letter-spacing:-.03em;margin:0;white-space:nowrap}
+.caja .pz{font:500 13px var(--mono);margin:4px 0 14px;color:var(--gris)}.caja.os .pz{color:#cfe1da}
+.caja p{margin:0 0 10px}
+.caja ul{margin:0 0 12px;padding-left:1.1em}.caja li{margin:4px 0}
+.caja .nota{font-size:14px;color:var(--gris)}.caja.os .nota{color:#d9e7e2}
+.caja a{font-weight:600}
+.caja.os a{color:#fff}
+.no{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.no li{display:flex;gap:10px;align-items:flex-start}
+.no li:before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--bosque) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m5 9.2 2.6 2.6L13 6.4' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.cual{padding:clamp(48px,7vw,96px) 0;background:var(--bosque);color:#fff}
+.cual h2{font-size:clamp(30px,4vw,48px)}
+.cual .et{color:#cfe1da}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.dos div{background:rgba(255,255,255,.07);border-radius:18px;padding:22px}
+.dos h3{font-size:21px;margin-bottom:8px}
+.dos p{margin:0;color:#d9e7e2}
+.junta{margin:22px 0 0;max-width:62ch;font-size:18px;color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.cta a{min-height:48px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none}
+.cta .a1{background:#fff;color:var(--bosque)}.cta .a2{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);color:#fff}
+.pie{padding:24px 0;font-size:13px;color:var(--gris)}
+a:focus-visible{outline:3px solid var(--bosque);outline-offset:3px}
+@media(max-width:980px){.pasos,.pasos.cinco{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 18px}}
+@media(max-width:640px){
+ .marco .que{display:none}
+ .elige,.pre,.dos{grid-template-columns:minmax(0,1fr)}
+ .pasos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-left:calc(-1*max(5vw,18px));margin-right:calc(-1*max(5vw,18px));padding:0 max(5vw,18px) 8px;scrollbar-width:none}
+ .paso{flex:0 0 78%;scroll-snap-align:center;display:flex;flex-direction:column}
+ .paso p{min-height:0}
+ .desliza{display:block!important}
+}
+.desliza{display:none;font:500 12px var(--mono);color:var(--gris);margin:14px 0 0}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-
-<style>
-.marco{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);background:#F4F0E7;color:#13201b}
-.marco .al{font:400 22px/1 "Young Serif",Georgia,serif;text-decoration:none;color:#13201b}
-.marco .al i{display:inline-block;width:.16em;height:.16em;border-radius:50%;background:#004833;margin-left:.04em}
-.marco .que{font-size:13px;color:#5b6a64}
-.marco .vuelta{font-size:14px;text-decoration:none;color:#13201b;padding:9px 14px;border-radius:999px;border:1px solid rgba(0,72,51,.25);white-space:nowrap}
-@media(max-width:600px){.marco .que{display:none}}
-.top{background:var(--vino);color:#F6E9EA;padding-block:22px}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
-.logo{font:400 34px/1 "DM Serif Display",serif;color:#fff;letter-spacing:-.01em}
-.logo small{display:block;font:500 12px/1.4 "DM Sans",sans-serif;color:var(--lila);margin-top:4px}
-.top .dm{background:var(--lima);color:var(--vino);font-weight:900;font-size:14px;border-radius:6px;padding:4px 10px}
-.hero{background:var(--vino);color:#F6E9EA;padding-top:8px}
-.hero h1{font-size:clamp(32px,5vw,52px);max-width:16ch}
-.hero p{max-width:60ch;margin:14px 0 0;color:#E9D3D5}
-.aviso{display:inline-block;margin-top:16px;font-size:13px;background:rgba(255,255,255,.08);border-radius:6px;padding:4px 10px;color:var(--lima)}
-</style>
-<div class="marco"><a class="al" href="/" aria-label="amable">amable<i></i></a><span class="que">Demo · Citas que llegan por WhatsApp</span><a class="vuelta" href="/aplicaciones-a-medida">Volver a la página</a></div>
-<header class="top band"><div class="wrap">
-  <div class="logo">Glossé<small>Color, cuidado y citas claras</small></div>
-  <span class="dm">Demo</span>
-</div></header>
-<section class="hero band" style="padding-top:0"><div class="wrap">
-  <h1>Las citas de Glossé, del WhatsApp a la agenda</h1>
-  <p>María lleva su salón de uñas sola. Sus clientas le piden cita por WhatsApp mientras trabaja. Así se apuntan sin que tenga que dejar lo que está haciendo.</p>
+<header class="marco"><a class="al" href="/" aria-label="amable">amable<i></i></a><span class="que">Demo · Citas por WhatsApp</span><a class="vuelta" href="/resolvemos">Volver a Piezas sueltas</a></header>
+<main>
+<section class="hero"><div class="in">
+ <p class="et">Demo · un salón de uñas</p>
+ <h1>Citas por WhatsApp, sin apuntarlas a <span class="ac">mano.</span></h1>
+ <p class="lead">Para negocios cuyas clientas piden cita por WhatsApp: salones de uñas, peluquerías, fisios, clases… Hay dos formas de hacerlo. Te las enseñamos con Glossé, un salón de uñas.</p>
+ <div class="elige"><a href="#opcion-1"><b>1 · Que reserven ellas solas</b><span>WhatsApp contesta con tu enlace de reservas.</span><em>desde 600 €</em></a><a href="#opcion-2"><b>2 · Que sigan escribiendo como siempre</b><span>La IA lee el mensaje y te deja la respuesta escrita.</span><em>desde 600 € + la IA</em></a></div>
 </div></section>
 
-<style>
-.historia{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1px solid var(--linea);padding:12px max(5vw,16px)}
-.caps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}
-.caps button{flex:none;border:0;background:transparent;color:var(--suave);font-size:13px;padding:6px 10px;border-radius:999px;min-height:32px}
-.caps button.ya{color:var(--ink)}
-.caps button.on{background:var(--vino);color:#fff}
-.barra{display:none;height:4px;background:var(--linea);border-radius:4px;margin-bottom:10px}
-.barra i{display:block;height:100%;background:var(--coral);border-radius:4px;transition:width .3s}
-.h-fila{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
-.h-n{font-size:13px;color:var(--suave)}
-.h-t{font-size:clamp(20px,2.4vw,26px);margin:2px 0 4px}
-.h-p{margin:0;max-width:70ch}
-.h-pista{display:inline-block;margin-top:6px;font-size:14px;font-weight:700;background:var(--lila);color:var(--vino);padding:2px 8px;border-radius:6px}
-.h-b{display:flex;gap:8px;flex:none}
-.h-b button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--linea);background:var(--papel);color:var(--ink);font-weight:700}
-.h-b button.sig{background:var(--vino);border-color:var(--vino);color:#fff}
-.h-b button:disabled{opacity:.4;cursor:default}
-@media(max-width:700px){.caps{display:none}.barra{display:block}.h-fila{flex-direction:column}.h-b{width:100%}.h-b button{flex:1}}
-</style>
-<nav class="historia" aria-label="Capítulos de la historia">
-  <div class="caps" id="caps"></div>
-  <div class="barra"><i id="barra"></i></div>
-  <div class="h-fila">
-    <div aria-live="polite">
-      <div class="h-n" id="hn"></div>
-      <h2 class="h-t" id="ht"></h2>
-      <p class="h-p" id="hp"></p>
-      <span class="h-pista" id="hpista"></span>
-    </div>
-    <div class="h-b"><button id="ant">Anterior</button><button class="sig" id="sig">Siguiente</button></div>
-  </div>
-</nav>
-
-<style>
-.escena{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.rot{font-size:13px;font-weight:700;color:var(--suave);margin:0 0 10px;display:flex;gap:8px;align-items:center}
-.rot b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--vino);color:#fff;font-size:12px}
-.movil{width:min(100%,340px);height:660px;margin:0 auto;border-radius:44px;background:#1a0a0c;padding:12px;box-shadow:0 24px 50px -24px rgba(74,15,20,.55)}
-.pant{height:100%;border-radius:34px;overflow:hidden;background:#F7F3EF;color:#2A0A0D;display:flex;flex-direction:column;position:relative}
-.pant .estado{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:12px;font-weight:700}
-.cuerpo{flex:1;overflow-y:auto;padding:8px 14px 16px}
-.chat-cab{display:flex;align-items:center;gap:10px;padding:6px 14px 10px;border-bottom:1px solid #E6DEDA;background:#fff}
-.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;color:var(--vino)}
-.chat-cab small{display:block;font-size:11px;color:#7A6A6B}
-.chat{background:#EFE7DF;flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
-.bur{max-width:82%;padding:8px 10px 6px;border-radius:12px;font-size:14px;line-height:1.4;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06);border:0;text-align:left;color:inherit}
-.bur.yo{align-self:flex-end;background:#DDF3D2}
-.bur .h{display:block;text-align:right;font-size:10px;color:#8A7B7C;margin-top:2px}
-.dia{align-self:center;font-size:11px;background:#fff;border-radius:6px;padding:2px 8px;color:#7A6A6B}
-.app-cab{background:var(--vino);color:#fff;padding:12px 16px 14px}
-.app-cab .logo{font-size:24px}
-.app-cab small{display:block;font-size:12px;color:var(--lila);margin-top:2px}
-.tar{background:#fff;border-radius:14px;padding:12px 14px;margin-top:10px;box-shadow:0 1px 0 rgba(0,0,0,.05)}
-.tar h3{font-size:17px;margin-bottom:6px}
-.tar p{margin:0;font-size:14px}
-.cita{font-size:13px;color:#7A6A6B;margin:0 0 4px}
-.dato{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:5px 0;border-top:1px solid #F0E8E6}
-.dato:first-of-type{border-top:0}
-.dato span:first-child{color:#7A6A6B}
-.dato span:last-child{font-weight:700;text-align:right;white-space:nowrap}
-.huecos{display:flex;gap:8px;margin-top:6px}
-.hueco{flex:1;text-align:center;border-radius:10px;padding:8px;background:var(--lima);font-weight:900;font-size:15px}
-.hueco small{display:block;font-weight:500;font-size:11px}
-.btn{display:block;width:100%;min-height:46px;border:0;border-radius:12px;background:var(--vino);color:#fff;font-weight:700;margin-top:12px;padding:0 12px}
-.btn.cl{background:#fff;color:var(--vino);border:1px solid #E1D6D4}
-.dos{display:flex;gap:8px}.dos .btn{flex:1}
-.msg{background:#F4EEF4;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;margin:0}
-.nota{font-size:12px;color:#7A6A6B;margin:8px 0 0}
-.ok{font-size:13px;font-weight:700;color:#2F6B3E;margin-top:6px;min-height:18px}
-.velo{position:absolute;inset:0;background:rgba(26,10,12,.45);display:flex;align-items:flex-end}
-.hoja{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:16px 14px 18px}
-.hoja .cita{text-align:center}
-.iconos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.ico{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:#2A0A0D;padding:4px;border-radius:12px}
-.ico i{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-weight:900;color:#fff}
-.ico.gl i{background:var(--vino);color:var(--lila);font:400 28px/1 "DM Serif Display",serif}
-.recs{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-.rec{background:#fff;border-radius:12px;padding:10px 12px;font-size:13px}
-.rec b{display:flex;justify-content:space-between;font-size:14px}
-.rec p{margin:4px 0 6px;color:#5D4B4D}
-.rec button{border:1px solid #E1D6D4;background:#fff;border-radius:8px;min-height:36px;padding:0 12px;font-size:13px;font-weight:700;color:var(--vino)}
-.hoy{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;align-items:start;padding:8px 0;border-top:1px solid #EFE6E4}
-.hoy:first-child{border-top:0}
-.hoy .hr{font-weight:900;font-size:16px}
-.hoy p{margin:0;font-size:14px}
-.hoy small{display:block;color:#7A6A6B;font-size:12px}
-.hoy .pil{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-top:3px;background:var(--lila);color:var(--vino)}
-.hoy.libre .hr,.hoy.libre p{color:#5E7A3E}
-.cifras{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.cifra{background:#fff;border-radius:12px;padding:10px 12px}
-.cifra b{display:block;font-size:24px;font-weight:900;letter-spacing:-.02em}
-.cifra span{font-size:12px;color:#7A6A6B}
-.toca{animation:late 1.6s ease-out infinite;position:relative;z-index:1}
-@keyframes late{0%{box-shadow:0 0 0 0 rgba(231,163,227,.95)}70%{box-shadow:0 0 0 12px rgba(231,163,227,0)}100%{box-shadow:0 0 0 0 rgba(231,163,227,0)}}
-</style>
-<style>
-.ag{background:var(--papel);border-radius:20px;padding:16px;border:1px solid var(--linea)}
-.ag-cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.ag-cab h3{font-size:22px}
-.ag-cab span{font-size:13px;color:var(--suave)}
-.rej{display:grid;grid-template-columns:40px repeat(4,minmax(0,1fr));gap:6px}
-.dcab{font-size:13px;font-weight:700;text-align:center;padding:6px 0;border-radius:8px}
-.dcab.foco{background:var(--vino);color:#fff}
-.horas{position:relative;height:520px}
-.horas span{position:absolute;right:4px;font-size:11px;color:var(--suave);transform:translateY(-50%)}
-.col{position:relative;height:520px;border-radius:10px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 51px,var(--linea) 51px,var(--linea) 52px)}
-.col.foco{outline:2px solid var(--vino);outline-offset:2px}
-.c{position:absolute;left:3px;right:3px;border-radius:8px;padding:4px 6px;font-size:12px;line-height:1.25;overflow:hidden;color:var(--vino);transition:top .5s,opacity .3s}
-.c b{display:block;font-size:12px}
-.c span{display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.c.s1{background:#F5D3F3}.c.s2{background:#F6CBBE}.c.s3{background:#CFE8D5}.c.s4{background:#EEF8C9}
-.c.comida{background:transparent;border:1px dashed var(--linea);color:var(--suave)}
-.c.libre{background:var(--lima);border:2px dashed #7C9A2C}
-.c.nueva{background:var(--lila);box-shadow:0 0 0 2px var(--vino)}
-.c.fant{background:transparent;border:2px dashed var(--coral);color:var(--coral)}
-.c.sale{opacity:.35;border:2px dashed var(--coral)}
-.leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12px;color:var(--suave)}
-.leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.mes h3{font-size:22px;margin-bottom:4px}
-.fila{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;padding:7px 0;font-size:14px;border-top:1px solid var(--linea)}
-.fila .bar{height:14px;border-radius:4px;background:var(--lila)}
-.fila b{text-align:right}
-@media(max-width:860px){.escena{grid-template-columns:minmax(0,1fr)}.movil{height:600px}}
-@media(max-width:600px){.ag{padding:12px}.rej{grid-template-columns:30px repeat(4,minmax(0,1fr));gap:4px}.c{padding:3px 4px}.c span{display:none}.horas,.col{height:440px}.col{background:repeating-linear-gradient(to bottom,transparent 0,transparent 43px,var(--linea) 43px,var(--linea) 44px)}}
-</style>
-<main class="band"><div class="wrap escena">
-  <section aria-label="El móvil de María">
-    <p class="rot"><b>1</b>Lo que ve María · en su móvil</p>
-    <div class="movil"><div class="pant" id="pant"></div></div>
-  </section>
-  <section aria-label="La agenda de María">
-    <p class="rot"><b>2</b>Su agenda · se actualiza sola</p>
-    <div class="ag" id="ag"></div>
-  </section>
-</div></main>
-
-<style>
-.dentro{background:var(--vino);color:#F6E9EA}
-.dentro h2{font-size:clamp(28px,3.6vw,40px);max-width:20ch}
-.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
-.tres div{background:rgba(255,255,255,.06);border-radius:14px;padding:16px 18px}
-.tres h3{font-size:19px;color:var(--lima);margin-bottom:6px}
-.tres p{margin:0;color:#E9D3D5}
-.no{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
-.no span{background:var(--lila);color:var(--vino);font-weight:700;border-radius:8px;padding:6px 12px;font-size:15px}
-.pie{font-size:13px;color:var(--suave)}
-.pie a{color:inherit}
-@media(max-width:760px){.tres{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="dentro band"><div class="wrap">
-  <h2>Cómo funciona por dentro</h2>
-  <div class="tres">
-    <div><h3>Una app en su móvil</h3><p>Se instala desde el navegador, con su icono. Aparece en el menú Compartir de WhatsApp, así que pasarle un mensaje son dos toques.</p></div>
-    <div><h3>La IA entiende el mensaje</h3><p>Lee lo que escribe cada clienta a su manera y saca el servicio, el día y la hora. Después mira la agenda y busca huecos que encajen.</p></div>
-    <div><h3>Todo en su agenda</h3><p>Las citas se guardan en su propia agenda y en su lista de clientas. De ahí salen los recordatorios, el día de hoy y el resumen del mes.</p></div>
-  </div>
-  <div class="no"><span>No manda nada sola por WhatsApp</span><span>Nada se apunta sin que María confirme</span><span>Su número de WhatsApp no se toca</span></div>
+<section class="op h" id="opcion-1"><div class="in">
+ <p class="et">Opción 1</p><h2>WhatsApp contesta solo con tu <span class="ac">enlace.</span></h2><p class="sub">La clienta reserva ella sola, a cualquier hora. Esta opción no usa IA.</p>
+ <ol class="pasos"><li class="paso"><span class="n">Paso 1</span><h3>Te escriben</h3><p>Una clienta pregunta por WhatsApp si tienes hueco.</p><p class="quien">Móvil de Sara, la clienta</p><div class="tel" aria-hidden="true"><div class="pa"><div class="es"><span>11:40</span><span>●●● 5G</span></div><div class="cc"><div class="av g">G</div><div><b>Glossé</b><small>WhatsApp</small></div></div><div class="ch"><span class="dia">Hoy</span><div class="bu yo">¡Hola! ¿Tienes hueco el viernes por la tarde para quitarme el gel y ponerme semipermanente?<span class="h">11:40</span></div></div></div></div></li><li class="paso"><span class="n">Paso 2</span><h3>Le contesta solo</h3><p>WhatsApp le manda tu enlace de reservas sin que toques nada.</p><p class="quien">Móvil de Sara, la clienta</p><div class="tel" aria-hidden="true"><div class="pa"><div class="es"><span>11:40</span><span>●●● 5G</span></div><div class="cc"><div class="av g">G</div><div><b>Glossé</b><small>WhatsApp</small></div></div><div class="ch"><span class="dia">Hoy</span><div class="bu yo">¡Hola! ¿Tienes hueco el viernes por la tarde para quitarme el gel y ponerme semipermanente?<span class="h">11:40</span></div><span class="auto">Respuesta automática</span><div class="bu">¡Hola! Para pedir cita, elige día y hora aquí: <span class="lk">glosse.es/reservar</span>. Si tienes cualquier duda, escríbenos.<span class="h">11:40</span></div></div></div></div></li><li class="paso"><span class="n">Paso 3</span><h3>Reserva ella sola</h3><p>Elige servicio, día y hora en tu página de reservas.</p><p class="quien">Móvil de Sara, la clienta</p><div class="tel" aria-hidden="true"><div class="pa"><div class="es"><span>11:42</span><span>●●● 5G</span></div><div class="web">glosse.es</div><div class="ap" style="margin-top:6px"><div class="lg">Glossé</div><small>Reservar cita</small></div><div class="cu"><div class="ta"><div class="da"><span>Servicio</span><span>Retirada + semi</span></div><div class="da"><span>Duración</span><span>75 min</span></div><div class="da"><span>Precio</span><span>35 €</span></div></div><div class="ta"><h4>Viernes 18</h4><div class="hu"><i class="no">12:15</i><i class="si">16:00</i><i>18:15</i></div></div><span class="bt">Reservar viernes 16:00</span></div></div></div></li><li class="paso"><span class="n">Paso 4</span><h3>Llega a tu agenda</h3><p>La cita aparece en tu calendario. A ella le llegan la confirmación y el recordatorio.</p><p class="quien">Móvil de María, la dueña</p><div class="tel" aria-hidden="true"><div class="pa"><div class="es"><span>11:43</span><span>●●● 5G</span></div><div class="ag"><small style="color:#7A6A6B">Tu calendario</small><h4>Viernes 18</h4><div class="ci"><b>10:00</b><span><b>Elena</b><small>Pedicura</small></span></div><div class="ci"><b>11:15</b><span><b>Bea</b><small>Semipermanente</small></span></div><div class="ci"><b>12:15</b><span><b>Noa</b><small>Uñas de gel</small></span></div><div class="ci nu"><b>16:00</b><span><b>Sara<span class="pill">Nueva</span></b><small>Retirada + semi · 75 min</small></span></div><div class="ci"><b>17:15</b><span><b>Inés</b><small>Relleno de gel</small></span></div></div></div></div></li></ol><p class="desliza">Desliza para ver los pasos →</p>
+ <div class="pre"><div class="caja"><p class="et">Cuánto cuesta</p><p class="pr">desde 600 €</p><p class="pz">2 semanas · sin IVA</p><ul><li>Tu página de reservas, con tus servicios y tus horarios.</li><li>La cita llega sola a tu calendario.</li><li>Confirmación al reservar y recordatorio el día antes.</li><li>El mensaje automático de WhatsApp con tu enlace.</li></ul><p class="nota">El mensaje automático le llega a quien te escribe por primera vez o tras 14 días sin escribirte. A la clienta de siempre no le llega cada vez.</p><a href="/resolvemos/recibir-reservas">Ver el servicio →</a></div>
+ <div class="caja os"><p class="et">Lo que no hace</p><ul class="no"><li>No toca tu número de WhatsApp.</li><li>No usa IA: no hay nada que pagar por mensaje.</li></ul></div></div>
 </div></section>
-<style>
-.precio h2{font-size:clamp(28px,3.6vw,40px)}
-.precio .lead{max-width:62ch;color:var(--suave);margin:10px 0 0}
-.pc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
-.pc div{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:18px}
-.pc .ia{background:var(--lima);border-color:var(--lima);color:var(--vino)}
-.pc h3{font-size:19px}
-.pc .pr{font-size:28px;font-weight:900;letter-spacing:-.02em;margin:6px 0 2px;white-space:nowrap}
-.pc small{display:block;font-size:13px;color:var(--suave);margin-bottom:8px}
-.pc .ia small{color:var(--vino)}
-.pc p{margin:0}
-.pc ol{margin:0 0 10px;padding-left:1.2em}.pc li{margin:2px 0}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.cta a{min-height:46px;display:inline-flex;align-items:center;padding:0 18px;border-radius:12px;font-weight:700;text-decoration:none}
-.cta .a1{background:var(--vino);color:#fff}.cta .a2{border:1px solid var(--linea);color:var(--ink)}
-@media(max-width:760px){.pc{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="precio band"><div class="wrap">
-  <h2>Cuánto cuesta</h2>
-  <p class="lead">Hay dos formas de tenerlo. Las dos usan IA, y la IA se paga aparte. Precios sin IVA; los plazos cuentan en días laborables desde que tenemos lo que necesitamos de ti.</p>
-  <div class="pc">
-    <div><h3>Lo básico</h3><p class="pr">desde 350 €</p><small>Listo en 1 semana</small><ol><li>Te llega un WhatsApp de una clienta.</li><li>Mantienes pulsado el mensaje y tocas Compartir.</li><li>Eliges «Apuntar cita», un botón que te dejamos en el móvil.</li><li>La cita aparece sola en tu lista de citas (una hoja de Excel o de Google).</li></ol><p>No tiene agenda ni recordatorios: solo la lista.</p></div>
-    <div><h3>La app completa</h3><p class="pr">desde 3.000 €</p><small>Primera versión en 2 semanas</small><p>Todo lo que has visto en esta demo. Te busca huecos en tu agenda, te escribe la respuesta, te prepara los recordatorios del día siguiente y te hace el resumen del mes.</p></div>
-    <div class="ia"><h3>La IA</h3><p class="pr">unos 3–5 € al mes</p><small>Más o menos 1 céntimo por mensaje</small><p>La IA es la que lee cada mensaje y entiende qué te piden. Se paga cada vez que lee uno: más o menos 1 céntimo. Si te llegan 300 mensajes al mes, son unos 3 €. Te lo cobramos tal cual nos cuesta.</p></div>
-  </div>
-  <div class="cta"><a class="a1" href="/#contacto">Cuéntanos tu caso</a><a class="a2" href="/aplicaciones-a-medida">Ver apps a medida</a></div>
+
+<section class="op" id="opcion-2"><div class="in">
+ <p class="et">Opción 2</p><h2>La IA lee el mensaje y te deja la respuesta <span class="ac">escrita.</span></h2><p class="sub">Para las clientas que van a seguir escribiendo «¿tienes hueco el viernes?», les mandes el enlace que les mandes.</p>
+ <ol class="pasos"><li class="paso"><span class="n">Paso 1</span><h3>Te escriben y lo compartes</h3><p>Una clienta pregunta si tienes hueco. Mantienes pulsado su mensaje, tocas Compartir y eliges «Apuntar cita».</p><p class="quien">Móvil de María, la dueña</p><div class="tel" aria-hidden="true"><div class="pa"><div class="es"><span>12:45</span><span>●●● 5G</span></div><div class="velo" style="position:relative"><div class="cc"><div class="av" style="background:#F5D3F3;color:#4A0F14">S</div><div><b>Sara</b><small>WhatsApp</small></div></div><div class="ch"><span class="dia">Hoy</span><div class="bu">¡Hola! ¿Tienes hueco el viernes por la tarde para quitarme el gel y ponerme semipermanente?<span class="h">11:40</span></div></div></div><div class="hoja"><p>Compartir mensaje</p><div class="ico"><span><i style="background:#8DA3B8">M</i>Mensajes</span><span><i style="background:#E0A458">C</i>Correo</span><span><i style="background:#9FB59A">N</i>Notas</span><span class="gl"><i>G</i>Apuntar cita</span></div></div></div></div></li><li class="paso"><span class="n">Paso 2</span><h3>Te propone hueco</h3><p>Mira tu agenda, te dice qué huecos encajan y te deja la respuesta escrita. La envías tú.</p><p class="quien">Móvil de María, la dueña</p><div class="tel" aria-hidden="true"><div class="pa"><div class="es"><span>12:45</span><span>●●● 5G</span></div><div class="ap"><div class="lg">Glossé</div><small>Mensaje de Sara</small></div><div class="cu"><div class="ta"><h4>Lo que pide</h4><div class="da"><span>Servicio</span><span>Retirada + semi</span></div><div class="da"><span>Duración</span><span>75 min</span></div><div class="da"><span>Precio</span><span>35 €</span></div></div><div class="ta"><h4>Huecos el viernes</h4><div class="hu"><i>16:00</i><i>18:15</i></div></div><div class="ta"><h4>Tu respuesta</h4><div class="ms">¡Hola, Sara! El viernes tengo a las 16:00 o a las 18:15. ¿Cuál te va mejor?</div></div><span class="bt">Copiar y abrir WhatsApp</span></div></div></div></li><li class="paso"><span class="n">Paso 3</span><h3>Ella elige</h3><p>Sara contesta con la hora que quiere. Compartes su respuesta igual que antes y la app te pregunta si la apunta.</p><p class="quien">Móvil de María, la dueña</p><div class="tel" aria-hidden="true"><div class="pa"><div class="es"><span>13:09</span><span>●●● 5G</span></div><div class="velo" style="position:relative"><div class="cc"><div class="av" style="background:#F5D3F3;color:#4A0F14">S</div><div><b>Sara</b><small>WhatsApp</small></div></div><div class="ch"><span class="dia">Hoy</span><div class="bu yo">¡Hola, Sara! El viernes tengo a las 16:00 o a las 18:15. ¿Cuál te va mejor?<span class="h">12:46</span></div><div class="bu">¡A las 16:00 perfecto! Gracias<span class="h">13:08</span></div></div></div><div class="hoja"><h4 style="font-size:13px;margin:0 2px 4px">¿Apunto a Sara el viernes 18 a las 16:00?</h4><p style="text-align:left;margin:0 2px 8px;color:#2F6B3E;font-weight:700">✓ Las 16:00 siguen libres.</p><div style="display:flex;gap:6px"><span class="bt cl" style="flex:1">Cambiar</span><span class="bt" style="flex:1">Apuntar</span></div></div></div></div></li><li class="paso"><span class="n">Paso 4</span><h3>Llega a tu agenda</h3><p>Pulsas «Apuntar» y la cita aparece en tu calendario. Si contesta otra cosa, te propone huecos nuevos.</p><p class="quien">Móvil de María, la dueña</p><div class="tel" aria-hidden="true"><div class="pa"><div class="es"><span>13:10</span><span>●●● 5G</span></div><div class="ag"><small style="color:#7A6A6B">Tu calendario</small><h4>Viernes 18</h4><div class="ci"><b>10:00</b><span><b>Elena</b><small>Pedicura</small></span></div><div class="ci"><b>11:15</b><span><b>Bea</b><small>Semipermanente</small></span></div><div class="ci"><b>12:15</b><span><b>Noa</b><small>Uñas de gel</small></span></div><div class="ci nu"><b>16:00</b><span><b>Sara<span class="pill">Nueva</span></b><small>Retirada + semi · 75 min</small></span></div><div class="ci"><b>17:15</b><span><b>Inés</b><small>Relleno de gel</small></span></div></div></div></div></li></ol><p class="desliza">Desliza para ver los pasos →</p>
+ <div class="pre"><div class="caja"><p class="et">Cuánto cuesta</p><p class="pr">desde 600 €</p><p class="pz">2 semanas · sin IVA</p><ul><li>Leer el mensaje y entender qué te piden.</li><li>Buscar los huecos que encajan en tu agenda.</li><li>Dejarte la respuesta escrita.</li><li>Apuntar la cita, y moverla si te piden un cambio.</li></ul><p class="nota">¿Solo quieres que la cita se apunte, sin buscar hueco ni escribirte la respuesta? Es una automatización sencilla: 350 €.</p></div>
+ <div class="caja os"><p class="et">La IA, aparte</p><p class="pr">unos 3 € al mes</p><p class="pz">más o menos 1 céntimo por mensaje</p><p>La IA es la que lee cada mensaje. Se paga cada vez que lee uno: más o menos 1 céntimo. Con 300 mensajes al mes, unos 3 €. Te lo cobramos tal cual nos cuesta.</p><p class="et" style="margin-top:18px">Lo que no hace</p><ul class="no"><li>No manda nada sola por WhatsApp: la respuesta la envías tú.</li><li>No apunta ninguna cita sin que digas que sí.</li><li>No toca tu número de WhatsApp.</li></ul></div></div>
 </div></section>
+
+<section class="cual"><div class="in">
+ <p class="et">Cuál te encaja</p><h2>Depende de cómo te escriben tus <span class="ac">clientas.</span></h2>
+ <div class="dos"><div><h3>Opción 1, si…</h3><p>a tus clientas no les importa reservar desde un enlace y quieres que puedan hacerlo a cualquier hora, sin IA.</p></div><div><h3>Opción 2, si…</h3><p>tus clientas van a seguir escribiendo por WhatsApp y no quieres cambiarles la costumbre.</p></div></div>
+ <p class="junta">Y se pueden juntar: el WhatsApp contesta con tu enlace y, a quien te escriba igualmente, se lo pasas a la app.</p>
+ <div class="cta"><a class="a1" href="/#contacto">Cuéntanos tu caso</a><a class="a2" href="/resolvemos">Ver piezas sueltas</a></div>
+</div></section>
+</main>
+<footer class="pie"><div class="in">Demo de amable. En la web se ve cómo funciona; cada negocio lo tiene con sus servicios, sus horarios y su agenda.</div></footer>
 <script src="/js/pie.js" defer></script>
-
-<script>
-{
-const CH=[
- {n:'Llega',t:'Llega un WhatsApp',p:'Lunes 14, 11:40. María está con una clienta. Le escribe Sara, que nunca ha venido.',h:'Pulsa el mensaje de Sara'},
- {n:'Lo comparte',t:'Lo comparte con Glossé',p:'Al acabar, María mantiene pulsado el mensaje y toca Compartir. Son dos toques, sin capturas.',h:'Pulsa Glossé'},
- {n:'Lo entiende',t:'La app lo entiende',p:'Saca qué pide, cuánto dura y cuánto cuesta. Mira la agenda y encuentra dos huecos el viernes por la tarde.',h:'Pulsa Preparar respuesta'},
- {n:'La respuesta',t:'Le deja la respuesta escrita',p:'María la copia y la manda ella desde su WhatsApp. La app nunca escribe sola a nadie.',h:'Pulsa Copiar y abrir WhatsApp'},
- {n:'Sara elige',t:'Sara elige hora',p:'Sara contesta. María comparte la respuesta con Glossé y la app le pregunta si la apunta.',h:'Pulsa Apuntar'},
- {n:'Un cambio',t:'Un cambio de última hora',p:'Sara ya está en la agenda. Ahora Lucía no puede ir mañana. La app propone el jueves a las 12:30, el primer hueco que encaja.',h:'Pulsa Mover'},
- {n:'El día antes',t:'El día antes, los recordatorios',p:'Jueves 17, 18:00. Salen los recordatorios de las citas de mañana, uno por clienta, listos para copiar.',h:'Pulsa Ya están enviados'},
- {n:'Por la mañana',t:'Por la mañana, su día',p:'Viernes 18, 9:00. Quién viene, a qué hora, cuánto dura y qué tiene que preparar.',h:'Pulsa Ver el mes'},
- {n:'Fin de mes',t:'A final de mes',p:'Citas hechas, ingresos del mes y los huecos que se quedaron libres, sin sumar nada a mano.',h:''}
-];
-const DIAS=[{k:'mar',l:'Mar 15'},{k:'mie',l:'Mié 16'},{k:'jue',l:'Jue 17'},{k:'vie',l:'Vie 18'}];
-const BASE=[
- ['mar','12:00',60,'Carmen','Pedicura',2],['mar','17:00',90,'Ana','Uñas de gel',1],
- ['mie','11:00',45,'Nerea','Semipermanente',3],['mie','16:30',75,'Irene','Relleno de gel',1],['mie','18:30',45,'Paula','Manicura',4],
- ['jue','10:30',45,'Marta','Semipermanente',3],['jue','17:00',90,'Rocío','Nail art',2],
- ['vie','10:00',60,'Elena','Pedicura',2],['vie','11:15',45,'Bea','Semipermanente',3],['vie','12:15',90,'Noa','Uñas de gel',1],['vie','17:15',60,'Inés','Relleno de gel',1],['vie','19:30',30,'Alba','Manicura',4]
-];
-const m=t=>{const[a,b]=t.split(':');return a*60+ +b};
-const pos=(t,d)=>`top:${(m(t)-600)/600*100}%;height:${d/600*100}%`;
-let ch=0;
-const $=id=>document.getElementById(id);
-const est=h=>`<div class="estado"><span>${h}</span><span>●●● 5G</span></div>`;
-const chatCab=(n,col)=>`<div class="chat-cab"><div class="av" style="background:${col}">${n[0]}</div><div><b>${n}</b><small>WhatsApp</small></div></div>`;
-const appCab=s=>`<div class="app-cab"><div class="logo">Glossé</div><small>${s}</small></div>`;
-const saraMsg=go=>`<button class="bur" ${go?'data-go':''}>¡Hola! ¿Tienes hueco el viernes por la tarde para quitarme el gel y ponerme semipermanente?<span class="h">11:40</span></button>`;
-const RESP='¡Hola, Sara! El viernes 18 tengo a las 16:00 o a las 18:15. ¿Cuál te va mejor? María · Glossé';
-const REC=[['Elena','10:00','pedicura'],['Bea','11:15','semipermanente'],['Noa','12:15','uñas de gel'],['Sara','16:00','retirada de gel y semipermanente'],['Inés','17:15','relleno de gel'],['Alba','19:30','manicura']];
-const recTxt=r=>`Hola, ${r[0]}. Te recuerdo tu cita mañana viernes a las ${r[1]} (${r[2]}). Si no puedes venir, avísame y te busco otro hueco. María · Glossé`;
-
-const PANT=[
- ()=>est('11:40')+chatCab('Sara','#F5D3F3')+`<div class="chat"><span class="dia">Hoy</span>${saraMsg(1)}</div>`,
- ()=>est('12:45')+chatCab('Sara','#F5D3F3')+`<div class="chat"><span class="dia">Hoy</span>${saraMsg(0)}</div>
-   <div class="velo"><div class="hoja"><p class="cita">Compartir mensaje</p><div class="iconos">
-   <button class="ico"><i style="background:#8DA3B8">M</i>Mensajes</button><button class="ico"><i style="background:#E0A458">C</i>Correo</button>
-   <button class="ico"><i style="background:#9FB59A">N</i>Notas</button><button class="ico gl" data-go><i>G</i>Glossé</button></div></div></div>`,
- ()=>est('12:45')+appCab('Mensaje de Sara')+`<div class="cuerpo">
-   <p class="nota">«¿Tienes hueco el viernes por la tarde para quitarme el gel y ponerme semipermanente?»</p>
-   <div class="tar"><h3>Lo que pide</h3>
-   <div class="dato"><span>Clienta</span><span>Sara · nueva</span></div>
-   <div class="dato"><span>Servicio</span><span>Retirada + semi</span></div>
-   <div class="dato"><span>Duración</span><span>75 min</span></div>
-   <div class="dato"><span>Precio</span><span>35 €</span></div>
-   <div class="dato"><span>Cuándo</span><span>Viernes 18, tarde</span></div></div>
-   <div class="tar"><h3>Huecos que encajan</h3><div class="huecos"><div class="hueco">16:00<small>hasta 17:15</small></div><div class="hueco">18:15<small>hasta 19:30</small></div></div></div>
-   <button class="btn" data-go>Preparar respuesta</button></div>`,
- ()=>est('12:46')+appCab('Respuesta para Sara')+`<div class="cuerpo">
-   <div class="tar"><h3>Tu respuesta</h3><p class="msg">${RESP}</p><p class="nota">Puedes cambiarla antes de mandarla.</p></div>
-   <button class="btn" data-go id="copiar">Copiar y abrir WhatsApp</button><button class="btn cl">Editar</button></div>`,
- ()=>est('13:10')+chatCab('Sara','#F5D3F3')+`<div class="chat"><span class="dia">Hoy</span>${saraMsg(0)}
-   <div class="bur yo">${RESP}<span class="h">12:46</span></div><div class="bur">¡A las 16:00 perfecto! Gracias<span class="h">13:08</span></div></div>
-   <div class="velo"><div class="hoja"><p class="cita">Glossé</p><h3 style="font-size:19px">¿Apunto a Sara el viernes 18 a las 16:00?</h3>
-   <div class="dato"><span>Servicio</span><span>Retirada + semi · 75 min</span></div><div class="dato"><span>Precio</span><span>35 €</span></div>
-   <p class="nota">Sara es nueva: se guarda también en tus clientas.</p>
-   <div class="dos"><button class="btn cl">Cambiar algo</button><button class="btn" data-go>Apuntar</button></div></div></div>`,
- ()=>est('19:20')+appCab('Mensaje de Lucía')+`<div class="cuerpo">
-   <p class="nota">«Hola, María. Mañana al final no puedo, ¿me cambias al jueves?»</p>
-   <div class="tar"><h3>Quiere cambiar su cita</h3>
-   <div class="dato"><span>Ahora</span><span>Mar 15 · 10:00</span></div>
-   <div class="dato"><span>Propuesta</span><span>Jue 17 · 12:30</span></div>
-   <div class="dato"><span>Servicio</span><span>Manicura rusa · 60 min</span></div>
-   <p class="nota">El martes a las 10:00 queda libre.</p></div>
-   <div class="dos"><button class="btn cl">Otro hueco</button><button class="btn" data-go>Mover</button></div>
-   <p class="nota">Después te deja escrito el mensaje para Lucía.</p></div>`,
- ()=>est('18:00')+appCab('Recordatorios para mañana, viernes 18')+`<div class="cuerpo"><div class="recs">${REC.map((r,i)=>`<div class="rec"><b><span>${r[0]}</span><span>${r[1]}</span></b><p>${recTxt(r)}</p><button data-copia="${i}">Copiar</button></div>`).join('')}</div>
-   <button class="btn" data-go>Ya están enviados</button></div>`,
- ()=>est('9:00')+appCab('Hoy, viernes 18')+`<div class="cuerpo"><div class="tar">
-   ${[['10:00','Elena','Pedicura · 60 min',''],['11:15','Bea','Semipermanente · 45 min',''],['12:15','Noa','Uñas de gel · 90 min','Trae foto del diseño'],['14:00','Comida','Hasta las 15:30',''],['16:00','Sara','Retirada + semi · 75 min','Primera vez'],['17:15','Inés','Relleno de gel · 60 min',''],['18:15','Libre','75 min sin reservar',''],['19:30','Alba','Manicura · 30 min','']].map(x=>`<div class="hoy ${x[1]==='Libre'?'libre':''}"><span class="hr">${x[0]}</span><p><b>${x[1]}</b><small>${x[2]}</small>${x[3]?`<span class="pil">${x[3]}</span>`:''}</p></div>`).join('')}
-   </div><button class="btn" data-go>Ver el mes</button></div>`,
- ()=>est('31 dic')+appCab('Diciembre')+`<div class="cuerpo"><div class="cifras">
-   <div class="cifra"><b>64</b><span>citas hechas</span></div><div class="cifra"><b>2.310 €</b><span>ingresos</span></div>
-   <div class="cifra"><b>9</b><span>huecos libres (11 h)</span></div><div class="cifra"><b>11</b><span>clientas nuevas</span></div></div>
-   <div class="tar"><h3>Lo más pedido</h3><p>Semipermanente, sobre todo los viernes por la tarde.</p></div>
-   <button class="btn" data-go>Volver al principio</button></div>`
-];
-
-function agenda(){
- if(ch===8){
-  const S=[['Semipermanente',22],['Uñas de gel',14],['Relleno de gel',10],['Pedicura',8],['Manicura',6],['Nail art',4]];
-  return `<div class="mes"><div class="ag-cab"><h3>Diciembre en Glossé</h3><span>Citas por servicio</span></div>
-  ${S.map(s=>`<div class="fila"><span>${s[0]}</span><div class="bar" style="width:${s[1]/22*100}%"></div><b>${s[1]}</b></div>`).join('')}
-  <p class="leyenda">Sale de las citas que María ha ido confirmando.</p></div>`;
- }
- const L=BASE.map(a=>({d:a[0],t:a[1],du:a[2],n:a[3],s:a[4],c:'s'+a[5]}));
- L.push(ch>=6?{d:'jue',t:'12:30',du:60,n:'Lucía',s:'Manicura rusa',c:'s4'}:{d:'mar',t:'10:00',du:60,n:'Lucía',s:'Manicura rusa',c:ch===5?'s4 sale':'s4'});
- if(ch===5)L.push({d:'jue',t:'12:30',du:60,n:'Lucía',s:'¿Aquí?',c:'fant'});
- if(ch>=5)L.push({d:'vie',t:'16:00',du:75,n:'Sara',s:'Retirada + semi',c:ch===5?'nueva':'s1'});
- if(ch>=2&&ch<=4){
-  L.push({d:'vie',t:'16:00',du:75,n:ch===4?'Sara':'Libre',s:ch===4?'Por confirmar':'Encaja',c:ch===4?'nueva':'libre'});
-  if(ch<4)L.push({d:'vie',t:'18:15',du:75,n:'Libre',s:'Encaja',c:'libre'});
- }
- const foco=ch===5?'jue':ch>=2?'vie':'';
- const h=[10,12,14,16,18,20];
- return `<div class="ag-cab"><h3>Semana del 15 al 18</h3><span>De 10:00 a 20:00</span></div>
- <div class="rej"><div></div>${DIAS.map(d=>`<div class="dcab ${d.k===foco?'foco':''}">${d.l}</div>`).join('')}
- <div class="horas">${h.map(x=>`<span style="top:${(x*60-600)/600*100}%">${x}</span>`).join('')}</div>
- ${DIAS.map(d=>`<div class="col ${d.k===foco?'foco':''}"><div class="c comida" style="${pos('14:00',90)}"><b>Comida</b></div>${L.filter(a=>a.d===d.k).map(a=>`<div class="c ${a.c}" style="${pos(a.t,a.du)}"><b>${a.n}</b><span>${a.t} · ${a.s}</span></div>`).join('')}</div>`).join('')}
- </div><div class="leyenda"><span><i style="background:var(--lila)"></i>Nueva</span><span><i style="background:var(--lima)"></i>Hueco que encaja</span><span><i style="border:2px dashed var(--coral)"></i>Cambio propuesto</span></div>`;
-}
-
-function render(){
- const c=CH[ch];
- $('caps').innerHTML=CH.map((x,i)=>`<button class="${i===ch?'on':i<ch?'ya':''}" data-cap="${i}">${x.n}</button>`).join('');
- $('barra').style.width=((ch+1)/CH.length*100)+'%';
- $('hn').textContent=`Capítulo ${ch+1} de ${CH.length}`;
- $('ht').textContent=c.t;$('hp').textContent=c.p;
- $('hpista').textContent=c.h;$('hpista').style.display=c.h?'':'none';
- $('ant').disabled=ch===0;
- $('sig').textContent=ch===CH.length-1?'Volver al principio':'Siguiente';
- $('pant').innerHTML=PANT[ch]();
- $('ag').innerHTML=agenda();
- const g=$('pant').querySelector('[data-go]');if(g)g.classList.add('toca');
-}
-function ir(n){ch=(n+CH.length)%CH.length;render()}
-async function copia(t,b){try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){b.textContent='Copiado'}}
-$('pant').addEventListener('click',e=>{
- const cp=e.target.closest('[data-copia]');if(cp){copia(recTxt(REC[+cp.dataset.copia]),cp);return}
- const g=e.target.closest('[data-go]');if(!g)return;
- if(g.id==='copiar')copia(RESP,g);
- ir(ch+1);
-});
-$('caps').addEventListener('click',e=>{const b=e.target.closest('[data-cap]');if(b)ir(+b.dataset.cap)});
-$('ant').addEventListener('click',()=>{if(ch>0)ir(ch-1)});
-$('sig').addEventListener('click',()=>ir(ch+1));
-document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')ir(ch+1);if(e.key==='ArrowLeft'&&ch>0)ir(ch-1)});
-render();
-}
-</script>
-</body>
-</html>
+</body></html>
