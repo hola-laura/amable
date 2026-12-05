@@ -1,10 +1,14 @@
 (() => {
   const ID = "GTM-M9D8PJB7";
   const KEY = "amable-analytics-consent";
+  // Versión 2 (diciembre de 2026): «Vale» también permite medir si los anuncios de Google Ads funcionan.
+  // Quien aceptó la versión 1 (solo analítica) vuelve a ver el aviso una vez.
+  const VKEY = "amable-consent-version";
+  const VERSION = "2";
   const isEnglish = document.documentElement.lang.toLowerCase().startsWith("en");
   const text = isEnglish
-    ? { body: "We use analytics cookies to improve the site, only if you say yes.", privacy: "Privacy information", reject: "No thanks", accept: "OK" }
-    : { body: "Usamos cookies de analítica para mejorar la web, solo si aceptas.", privacy: "Información de privacidad", reject: "No, gracias", accept: "Vale" };
+    ? { body: "We use cookies to improve the site and to see whether our ads work, only if you say yes.", privacy: "Privacy information", reject: "No thanks", accept: "OK" }
+    : { body: "Usamos cookies para mejorar la web y saber si nuestros anuncios funcionan, solo si aceptas.", privacy: "Información de privacidad", reject: "No, gracias", accept: "Vale" };
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -17,11 +21,12 @@
   });
 
   let loaded = false;
-  function updateConsent(granted) {
+  // ads: medir conversiones de Google Ads. ad_personalization sigue denegado siempre: sin remarketing ni anuncios personalizados.
+  function updateConsent(granted, ads) {
     window.gtag("consent", "update", {
       analytics_storage: granted ? "granted" : "denied",
-      ad_storage: "denied",
-      ad_user_data: "denied",
+      ad_storage: granted && ads ? "granted" : "denied",
+      ad_user_data: granted && ads ? "granted" : "denied",
       ad_personalization: "denied"
     });
   }
@@ -35,8 +40,8 @@
     document.head.appendChild(script);
   }
   function saveChoice(granted) {
-    try { localStorage.setItem(KEY, granted ? "granted" : "denied"); } catch (_) {}
-    updateConsent(granted);
+    try { localStorage.setItem(KEY, granted ? "granted" : "denied"); localStorage.setItem(VKEY, VERSION); } catch (_) {}
+    updateConsent(granted, true);
     if (granted) loadTagManager();
     const banner = document.getElementById("amable-consent-banner");
     if (banner) banner.remove();
@@ -71,10 +76,13 @@
     document.body.appendChild(launcher);
   }
   function init() {
-    const choice = (() => { try { return localStorage.getItem(KEY); } catch (_) { return null; } })();
+    const read = (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+    const choice = read(KEY);
+    const current = read(VKEY) === VERSION;
     if (choice === "granted") {
-      updateConsent(true);
+      updateConsent(true, current);
       loadTagManager();
+      if (!current) openBanner();
     } else if (choice !== "denied") {
       openBanner();
     }
