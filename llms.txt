@@ -22,8 +22,8 @@ Amable trabaja en remoto con negocios de toda España, Reino Unido y Estados Uni
 - [Diseño web](https://amableagencia.com/diseno-web)
 - [Logos y marca](https://amableagencia.com/diseno-logos)
 - [Reservas online](https://amableagencia.com/reservas-online-negocios)
-- [Automatización](https://amableagencia.com/automatizacion-negocios)
-- [Aplicaciones a medida](https://amableagencia.com/aplicaciones-a-medida)
+- [Automatización de procesos con IA](https://amableagencia.com/automatizacion-negocios)
+- [Software y aplicaciones a medida](https://amableagencia.com/aplicaciones-a-medida)
 - [Portal de clientes para brokers hipotecarios](https://amableagencia.com/brokers-hipotecarios): portal donde los clientes de un broker hipotecario independiente suben sus documentos y ven en qué punto está su hipoteca, con un panel de expedientes para el broker.
 - [Gestión de redes](https://amableagencia.com/gestion-redes-sociales)
 - [Gestión del Perfil de Empresa de Google](https://amableagencia.com/gestion-perfil-google): puesta a punto de la ficha por 150 € (pago único) y cuidado mensual opcional por 60 €/mes, sin IVA: reseñas respondidas, horarios y festivos, dos novedades al mes y resumen mensual.
@@ -133,8 +133,8 @@ The whole site is also available in English under https://amableagencia.com/en/ 
 - [Web design that gets you found](https://amableagencia.com/en/web-design)
 - [Logo and brand design people recognise](https://amableagencia.com/en/logo-design)
 - [Online booking for businesses](https://amableagencia.com/en/online-booking)
-- [Automation for small businesses](https://amableagencia.com/en/business-automation)
-- [Custom software for businesses](https://amableagencia.com/en/custom-software)
+- [Process automation with AI](https://amableagencia.com/en/business-automation)
+- [Custom software and apps](https://amableagencia.com/en/custom-software)
 - [Client portal for mortgage brokers](https://amableagencia.com/en/mortgage-brokers): a portal where an independent mortgage broker’s clients upload their documents and see where their mortgage is, with a case panel for the broker.
 - [Social media management for businesses](https://amableagencia.com/en/social-media-management)
 - [Google Business Profile management](https://amableagencia.com/en/google-business-profile-management): one-off tune-up for €150 and optional monthly care for €60 a month, excluding VAT.
