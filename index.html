@@ -744,6 +744,44 @@ main{overflow-x:clip}
 }
 @media(prefers-reduced-motion:reduce){.ofer.tabs .of-col.on .of-op{animation:none}.of-op,.of-tabs::before{transition:none}}
 @media(prefers-reduced-motion:reduce){.c3 .tel{transition:none}}
+/* ── 11/12/2026 · un poco de Craft: capturas que flotan, tarjetas tintadas con sombra suave y esquinas más redondas ── */
+.portada{padding-bottom:0!important}
+.portada .acc{position:relative;z-index:2;display:flex;justify-content:center;gap:10px;margin-top:clamp(26px,2.6vw,34px)}
+.bt.flot{background:#fff;color:var(--bosque);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 14px 30px -14px rgba(120,200,170,.55)}
+.bt.vidrio{color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.bt.vidrio:hover{background:rgba(255,255,255,.16)}
+.vitrina{position:relative;z-index:2;width:100%;height:clamp(250px,33vw,500px);margin:clamp(48px,5vw,72px) 0 0;overflow:hidden;padding:0 max(24px,(100% - 1000px)/2);-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.vitrina-c{position:relative}
+.vitrina .pan{display:block;width:100%;height:auto;border-radius:1.6%/2.5%;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 50px 90px -30px rgba(0,0,0,.75),0 0 120px -20px rgba(143,211,194,.28)}
+.vitrina .mov{position:absolute;right:-2.5%;top:22%;width:23%;height:auto;border-radius:15%/7.8%;box-shadow:0 40px 70px -24px rgba(0,0,0,.8)}
+.vitrina-etq{position:absolute;z-index:3;right:calc(max(24px,(100% - 1000px)/2) + 1.4%);top:.55%;display:flex;gap:7px;align-items:center;padding:7px 12px;border-radius:999px;background:rgba(3,8,6,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:500 12px/1 var(--sans)}
+.vitrina-etq span{font:400 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.66)}
+@media (prefers-reduced-motion:no-preference){
+  .vitrina .pan{animation:sube 1.1s .15s cubic-bezier(.2,.7,.2,1) both}
+  .vitrina .mov{animation:sube 1.1s .35s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes sube{from{opacity:0;transform:translateY(40px)}}
+}
+@media (max-width:760px){
+  .vitrina{height:clamp(230px,68vw,330px);padding:0 16px}
+  .vitrina .pan{width:128%;max-width:none}
+  .vitrina .mov{width:36%;right:-2%;top:16%}
+  .vitrina-etq{right:auto;left:24px;top:auto;bottom:24%;font-size:11px}
+  .portada .acc{flex-wrap:wrap;gap:8px}.portada .acc .bt{padding:14px 18px;font-size:14px}
+}
+/* tarjetas «Qué hace amable»: cada una con su tinte suave, sombra ligera y un poco de relieve */
+.qc{border-radius:26px;background:linear-gradient(180deg,#fff 0%,var(--t,var(--papel)) 42%);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(0,40,28,.05),0 30px 60px -42px rgba(0,40,28,.45);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s cubic-bezier(.2,.7,.2,1)}
+.qc:nth-child(1){--t:#E3EDF0}.qc:nth-child(2){--t:var(--papel)}.qc:nth-child(3){--t:#E4EEE7}
+.qc:hover{transform:translateY(-6px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(0,40,28,.05),0 40px 70px -40px rgba(0,40,28,.5)}
+.mu-etq{box-shadow:0 10px 24px -12px rgba(0,30,20,.45)}
+/* precios: tarjetas más redondas, que flotan sobre el blanco */
+.of-op,.of-op.rec{border-radius:24px}
+.of-op:not(.rec){background:linear-gradient(180deg,#fff,var(--papel) 55%);box-shadow:0 0 0 1px rgba(0,40,28,.05),0 26px 50px -40px rgba(0,40,28,.4)}
+.of-op.rec{box-shadow:0 34px 60px -30px rgba(0,40,28,.6)}
+.of-tabs{box-shadow:inset 0 1px 2px rgba(0,40,28,.08)}
+.of-tabs::before{box-shadow:0 8px 18px -8px rgba(0,40,28,.55)}
+/* opiniones: notas con sombra más suave y esquinas de app */
+.op{border-radius:22px;box-shadow:0 0 0 1px rgba(0,40,28,.04),0 30px 60px -36px rgba(0,30,20,.4)}
+@media (prefers-reduced-motion:reduce){.qc{transition:none}.qc:hover{transform:none}}
 </style>
 </head><body class="ap">
 <link rel="stylesheet" href="/css/shared/menu-2026.css"><nav class="vnav" aria-label="Principal"><a class="vlogo" href="/" aria-label="amable">amable<i class="vpt"></i></a><ul><li class="msub"><a href="/#opciones">Qué hacemos</a><div class="msub-p"><a class="msub-d d1" href="/aplicaciones-a-medida"><b>La app o el software</b><span>Para tus clientes y para tu equipo</span></a><a class="msub-d d2" href="/diseno-logos"><b>La marca</b><span>Nombre, logotipo, colores y web</span></a><a class="msub-d d3" href="/diseno-web"><b>Darla a conocer</b><span>Web, Google, reseñas y redes</span></a><p class="msub-x"><a href="/resolvemos">Piezas sueltas</a><a href="/servicios">Todos los servicios</a></p></div></li><li><a href="/proyectos">Proyectos</a></li><li><a href="/servicios">Servicios</a></li></ul><a class="lang" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a><a class="vbtn" href="https://calendar.app.google/tx5x6KwxiNUhJSyn9" target="_blank" rel="noopener">Reservar 15 min</a></nav>
@@ -757,7 +795,12 @@ main{overflow-x:clip}
       <p class="firma">Lo digital, pero <span class="ac">amable.</span></p>
       <h1>Diseñamos, construimos y lanzamos<br> productos <span class="ac">digitales.</span></h1>
       <p class="sub">La app, la marca y cómo darla a conocer, sin contratar a tres equipos. Te explicamos cada decisión y te damos precio y fecha por escrito antes de empezar.</p>
+      <div class="acc"><a class="bt flot" href="#contacto">Cuéntanos tu caso</a><a class="bt vidrio" href="/proyectos">Ver proyectos</a></div>
     </div>
+    <figure class="vitrina">
+      <div class="vitrina-c"><img class="pan" src="/img/demo-brokers/panel-expedientes.webp" alt="Panel de un portal de clientes: cuatro expedientes y lo que falta en cada uno" width="1600" height="1037" fetchpriority="high"><img class="mov" src="/img/demo-brokers/movil-inicio.webp" alt="La app del cliente: su hipoteca y los cinco pasos" width="560" height="1065"></div>
+      <figcaption class="vitrina-etq"><span>Demo</span>Portal de clientes</figcaption>
+    </figure>
   </header>
 </div>
 
