@@ -754,19 +754,16 @@ main{overflow-x:clip}
 .vitrina-c{position:relative}
 .vitrina .pan{display:block;width:100%;height:auto;border-radius:1.6%/2.5%;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 50px 90px -30px rgba(0,0,0,.75),0 0 120px -20px rgba(143,211,194,.28)}
 .vitrina .mov{position:absolute;right:-2.5%;top:22%;width:23%;height:auto;border-radius:15%/7.8%;box-shadow:0 40px 70px -24px rgba(0,0,0,.8)}
-.vitrina-etq{position:absolute;z-index:3;right:calc(max(24px,(100% - 1000px)/2) + 1.4%);top:.55%;display:flex;gap:7px;align-items:center;padding:7px 12px;border-radius:999px;background:rgba(3,8,6,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:500 12px/1 var(--sans)}
-.vitrina-etq span{font:400 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.66)}
 @media (prefers-reduced-motion:no-preference){
   .vitrina .pan{animation:sube 1.1s .15s cubic-bezier(.2,.7,.2,1) both}
   .vitrina .mov{animation:sube 1.1s .35s cubic-bezier(.2,.7,.2,1) both}
   @keyframes sube{from{opacity:0;transform:translateY(40px)}}
 }
 @media (max-width:760px){
-  .vitrina{height:clamp(230px,68vw,330px);padding:0 16px}
-  .vitrina .pan{width:128%;max-width:none}
-  .vitrina .mov{width:36%;right:-2%;top:16%}
-  .vitrina-etq{right:auto;left:24px;top:auto;bottom:24%;font-size:11px}
-  .portada .acc{flex-wrap:wrap;gap:8px}.portada .acc .bt{padding:14px 18px;font-size:14px}
+  .vitrina{height:clamp(330px,104vw,430px);padding:0 20px;margin-top:44px}
+  .vitrina .pan{display:none}
+  .vitrina .mov{position:relative;right:auto;top:auto;width:min(290px,76%);margin-inline:auto;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 80px -20px rgba(0,0,0,.8),0 0 90px -10px rgba(143,211,194,.3)}
+  .portada .acc{flex-direction:column;align-items:center;gap:10px;padding:0 20px}.portada .acc .bt{width:100%;max-width:300px;text-align:center}
 }
 /* tarjetas «Qué hace amable»: cada una con su tinte suave, sombra ligera y un poco de relieve */
 .qc{border-radius:26px;background:linear-gradient(180deg,#fff 0%,var(--t,var(--papel)) 42%);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(0,40,28,.05),0 30px 60px -42px rgba(0,40,28,.45);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s cubic-bezier(.2,.7,.2,1)}
@@ -799,7 +796,6 @@ main{overflow-x:clip}
     </div>
     <figure class="vitrina">
       <div class="vitrina-c"><img class="pan" src="/img/demo-brokers/en-panel-expedientes.webp" alt="Dashboard of a client portal: four cases and what each one is still missing" width="1600" height="1037" fetchpriority="high"><img class="mov" src="/img/demo-brokers/en-movil-inicio.webp" alt="The client’s app: their mortgage and the five steps" width="560" height="1065"></div>
-      <figcaption class="vitrina-etq"><span>Demo</span>Client portal</figcaption>
     </figure>
   </header>
 </div>
