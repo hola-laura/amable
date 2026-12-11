@@ -54,7 +54,7 @@ Amable trabaja en remoto con negocios de toda España, Reino Unido y Estados Uni
 - [Web para reformas y carpintería](https://amableagencia.com/web-para-reformas)
 
 ## Guías y casos
-- [Sobre amable](https://amableagencia.com/sobre-amable)
+- [amable: la app, la marca y cómo darla a conocer](https://amableagencia.com/)
 - [Qué debe tener la web de una peluquería](https://amableagencia.com/que-debe-tener-la-web-de-una-peluqueria)
 - [Reservas online sin comisiones para tu negocio](https://amableagencia.com/reservas-online-sin-comisiones)
 - [Cómo crear el Perfil de Empresa de Google de tu negocio](https://amableagencia.com/perfil-de-empresa-google)
@@ -70,6 +70,15 @@ Amable trabaja en remoto con negocios de toda España, Reino Unido y Estados Uni
 - [Caso: app y marca para un estudio de pilates (Lento)](https://amableagencia.com/caso-app-pilates-lento)
 - [Caso: Drivo Test, app propia para el carné de conducir](https://amableagencia.com/caso-drivo-test)
 - [Caso: análisis de SEO local para una inmobiliaria en Austria (Ram² Immobilien)](https://amableagencia.com/caso-seo-ram2-immobilien)
+
+## Plantillas de marca (ejemplos de amable, negocios de ejemplo)
+- [La Beltrana · marca para un restaurante](https://amableagencia.com/la-beltrana): La Beltrana, restaurante y catering: logotipo, colores, letras, dibujos, carta, servilletas, delantal y redes.
+- [Verbena · marca para una bodega](https://amableagencia.com/verbena): Verbena, el vino de la verbena: logotipo, colores, letras, botella, caja y redes.
+- [Sara Sara · marca para un estudio de cejas](https://amableagencia.com/sara-sara): Sara Sara, estudio de cejas: logotipo, colores, letras, letrero, tarjeta de fidelidad y redes.
+- [Calle Calma · marca para una tienda de ropa](https://amableagencia.com/calle-calma): Calle Calma, tienda de ropa: logotipo, colores, letras, bolsa, etiquetas y redes.
+- [Trébol · marca para una escuela infantil](https://amableagencia.com/trebol): Trébol, escuela infantil de 0 a 3 años: logotipo, colores, letras, cartel, mochila y redes.
+- [Bruma · marca para un estudio creativo](https://amableagencia.com/bruma): Bruma, estudio creativo: logotipo, colores, letras, tarjetas, web y redes.
+- [Séptimo Cielo · marca para una agencia de redes](https://amableagencia.com/septimo-cielo): Séptimo Cielo, agencia creativa de redes: logotipo, colores, letras, tarjetas, web y redes.
 
 ## Artículos
 - [Cómo conseguir clientes por internet para tu negocio](https://amableagencia.com/como-conseguir-clientes-por-internet)
@@ -128,7 +137,6 @@ Amable trabaja en remoto con negocios de toda España, Reino Unido y Estados Uni
 The whole site is also available in English under https://amableagencia.com/en/ (same content, translated).
 - [Design, custom apps, software and AI automation](https://amableagencia.com/en/)
 - [Design, website and app projects](https://amableagencia.com/en/projects)
-- [About amable](https://amableagencia.com/en/about)
 - [Privacy · amable.](https://amableagencia.com/en/privacy)
 - [Web design that gets you found](https://amableagencia.com/en/web-design)
 - [Logo and brand design people recognise](https://amableagencia.com/en/logo-design)
@@ -203,3 +211,29 @@ The whole site is also available in English under https://amableagencia.com/en/ 
 - [Website for accounting and advisory firms](https://amableagencia.com/en/website-for-accounting-firms)
 - [Website for real estate agencies](https://amableagencia.com/en/website-for-real-estate-agencies)
 - [Website for renovations and carpentry](https://amableagencia.com/en/website-for-renovations)
+- [Build your website yourself or hire someone? How to decide](https://amableagencia.com/en/build-website-yourself-or-hire): Three ways to get a website for your business: a website builder, an AI kit or hiring someone. What each one costs in money and time, and which to choose.
+- [How to build your business website with AI in a day](https://amableagencia.com/en/build-your-business-website-with-ai): What AI does well when building a website and what it doesn't, the four steps to do it in a day without sounding like a robot, and what it really costs.
+- [How to choose a web design agency without wasting money](https://amableagencia.com/en/choose-a-web-design-agency): The questions to ask before you sign, six warning signs in a quote and a checklist to compare web design agencies without knowing anything about tech.
+- [How much does custom software cost in 2026](https://amableagencia.com/en/custom-software-cost): Typical prices for custom software in Spain in 2026, what pushes the quote up and down, and a calculator to see how many months it takes to pay for itself.
+- [How to get more Google reviews without tricks](https://amableagencia.com/en/get-more-google-reviews): How to ask for Google reviews: when to ask, messages ready to copy, the official link and QR code, what Google prohibits and how to reply.
+- [How to show up in ChatGPT and get AI to recommend you](https://amableagencia.com/en/get-recommended-by-ai): How to show up in ChatGPT, Gemini and other assistants when someone looks for a business nearby: where they get their data, seven steps and a checklist.
+- [How to get customers online: a 2026 guide](https://amableagencia.com/en/how-to-get-customers-online): A guide to getting customers online in 2026: being found, being chosen, being contacted and having them come back. With a leak calculator.
+- [Local SEO: how to show up on Google Maps](https://amableagencia.com/en/local-seo-for-small-business): How Google decides which businesses to show on the map, what you can change yourself, a checklist for your profile and the plan we followed with a real estate agency.
+- [How to reduce missed appointments (no-shows)](https://amableagencia.com/en/reduce-no-shows): How to reduce no-shows at hair salons, clinics and physios: reminders, easy cancelling, a waiting list and deposits. With a calculator.
+- [Social media manager prices: €300–700 a month](https://amableagencia.com/en/social-media-manager-cost): What a social media manager charges in Spain in 2026: freelance €300–700/month, agency from €1,500, in-house about €24,000/year. And what it should include.
+- [Success stories in design, websites and automation](https://amableagencia.com/en/success-stories): Seven real projects, from a bank with millions of customers to a mountain guide: the problem, what was done and what changed, with numbers.
+- [Which tasks to automate with AI: 12 examples](https://amableagencia.com/en/tasks-to-automate-with-ai): 12 tasks a small business can automate with AI today, how much time each one saves, where to start and what isn’t worth automating yet.
+- [Web design trends 2026–2027 for businesses](https://amableagencia.com/en/web-design-trends-2026-2027): The web design trends that genuinely help a business in 2026 and 2027, with working examples on the page, and the ones worth ignoring.
+- [Do I need a website if I already have Instagram?](https://amableagencia.com/en/website-or-instagram): Instagram, Google Business Profile or your own website: what each one does well, the risk you run with social media alone and how to combine them so people find you.
+- [What designing for a bank teaches you](https://amableagencia.com/en/what-i-learned-designing-for-a-bank): Five product design lessons learned at Monzo, a bank with millions of customers, and how to apply them to a business or small company.
+- [WhatsApp Business for small businesses: 2026 guide](https://amableagencia.com/en/whatsapp-business-for-small-business): How to use WhatsApp Business in a small business: the free app or the paid API, automatic messages, labels and how much each message costs in 2026.
+- [Why your business needs an online presence](https://amableagencia.com/en/why-your-business-needs-online-presence): 2026 data on how your customers choose a business, what they check before calling and what a small business needs so it doesn’t lose them. With a quiz.
+
+### Brand templates (amable examples, sample businesses)
+- [Bruma · a creative studio brand](https://amableagencia.com/en/bruma): Bruma, creative studio: logo, colours, typefaces, business cards, website and social media.
+- [Calle Calma · a clothing shop brand](https://amableagencia.com/en/calle-calma): Calle Calma, clothing shop: logo, colours, typefaces, tote bag, labels and social media.
+- [La Beltrana · a restaurant brand](https://amableagencia.com/en/la-beltrana): La Beltrana, restaurant and catering: logo, colours, typefaces, drawings, menu, napkins, apron and social media.
+- [Sara Sara · a brow studio brand](https://amableagencia.com/en/sara-sara): Sara Sara, brow studio: logo, colours, typefaces, sign, loyalty card and social media.
+- [Séptimo Cielo · a social media agency brand](https://amableagencia.com/en/septimo-cielo): Séptimo Cielo, creative social media agency: logo, colours, typefaces, business cards, website and social media.
+- [Trébol · a nursery school brand](https://amableagencia.com/en/trebol): Trébol, nursery school for ages 0 to 3: logo, colours, typefaces, poster, backpack and social media.
+- [Verbena · a winery brand](https://amableagencia.com/en/verbena): Verbena, the wine of the village fiesta: logo, colours, typefaces, bottle, box and social media.
