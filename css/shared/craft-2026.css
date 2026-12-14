@@ -116,3 +116,13 @@ a.cr-p:hover .cr-tel{transform:translateY(-5px)}
 .cr-cta .pr small{display:block!important;margin:8px 0 0!important;padding:0!important}
 @media (max-width:600px){.cr-cta{gap:14px}}
 .cr-cta .pr{display:block!important}
+/* respuesta propuesta por la IA (demo de citas, opción 2) */
+.cr-prop{position:absolute;inset:0 clamp(18px,2vw,26px) auto;height:calc(100% + 30px);padding:16px 16px 40px;border-radius:20px 20px 0 0;background:#fff;box-shadow:0 0 0 1px rgba(0,30,20,.06),0 36px 70px -32px rgba(0,30,20,.45);font-size:13px;line-height:1.35;color:var(--cr-tinta)}
+.cr-prop .k{margin:0 0 6px;font:400 10px/1 var(--cr-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cr-pizarra)}
+.cr-prop .fila{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #eef1ef}
+.cr-prop .fila span{color:var(--cr-gris)}
+.cr-prop .huecos{display:flex;gap:6px;margin:10px 0 12px}
+.cr-prop .huecos i{font-style:normal;padding:6px 10px;border-radius:8px;border:1px solid #d9e1de;color:var(--cr-bosque);font:500 12px/1 var(--cr-mono)}
+.cr-prop .huecos i:first-child{background:var(--cr-bosque);border-color:var(--cr-bosque);color:#fff}
+.cr-prop .resp{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#E4EEE7;color:#0d3326}
+.cr-prop .bt{display:block;text-align:center;padding:10px;border-radius:999px;background:var(--cr-tinta);color:#fff;font:500 12.5px/1 var(--cr-sans)}
