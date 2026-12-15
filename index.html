@@ -750,44 +750,43 @@ main{overflow-x:clip}
 .bt.flot{background:#fff;color:var(--bosque);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 14px 30px -14px rgba(120,200,170,.55)}
 .bt.vidrio{color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .bt.vidrio:hover{background:rgba(255,255,255,.16)}
-.vitrina{position:relative;z-index:2;width:100%;height:clamp(320px,42vw,600px);margin:clamp(40px,4vw,60px) 0 0;overflow:hidden;padding:0 max(24px,(100% - 1160px)/2);-webkit-mask-image:linear-gradient(#000 60%,transparent 96%);mask-image:linear-gradient(#000 60%,transparent 96%)}
-/* 15/12/2026 · abanico de marcas: cada pieza es de una marca distinta; la app de Lento en el centro y tres filas a cada lado que se curvan hacia ella y se apagan con la distancia */
-.vitrina-c{position:relative;height:100%;perspective:1500px;perspective-origin:50% 30%;transform-style:preserve-3d}
-.vitrina-c>*{position:absolute;margin:0;left:var(--x);top:var(--t);width:var(--w);z-index:var(--z);transform:rotateY(var(--r)) translateZ(var(--d));transform-origin:var(--o) 50%;filter:brightness(var(--b));border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 40px 80px -30px rgba(0,0,0,.9)}
-.vitrina-c>img{height:auto;aspect-ratio:var(--a,auto);object-fit:cover}
-.vitrina .v-mov{--x:38.5%;--t:0;--w:23%;--z:9;--r:0deg;--d:0;--b:1;border-radius:0;overflow:visible;box-shadow:none;filter:drop-shadow(0 50px 60px rgba(0,0,0,.7))}
-/* primera fila */
-.vitrina .v-ig{--x:20.5%;--t:7%;--w:20%;--z:8;--r:16deg;--d:-40px;--o:100%;--b:.82}
-.vitrina .v-doc{--x:59.5%;--t:7%;--w:20%;--z:8;--r:-16deg;--d:-40px;--o:0;--b:.8}
-/* segunda fila */
-.vitrina .v-c2i{--x:6%;--t:12%;--w:17.5%;--z:7;--r:28deg;--d:-120px;--o:100%;--b:.62;--a:4/5}
-.vitrina .v-c2d{--x:76.5%;--t:12%;--w:17.5%;--z:7;--r:-28deg;--d:-120px;--o:0;--b:.62;--a:4/5}
-/* tercera fila, al fondo y en penumbra */
-.vitrina .v-c3i{--x:-12%;--t:17%;--w:25%;--z:6;--r:38deg;--d:-220px;--o:100%;--b:.42}
-.vitrina .v-c3d{--x:92%;--t:15%;--w:15%;--z:6;--r:-38deg;--d:-220px;--o:0;--b:.42;--a:9/14}
+.vitrina{position:relative;z-index:2;margin:clamp(44px,4.4vw,64px) 0 0;padding:0 12px 12px}
+/* 15/12/2026 · mosaico de marcas, plano y a sangre (referencia: pentagram.com): cada pieza es de una marca distinta, a todo color */
+.vitrina-c{display:grid;grid-template-columns:1fr 1.15fr 1fr 1.3fr 1.15fr 1fr;grid-template-rows:repeat(2,clamp(150px,17.5vw,260px));grid-template-areas:"a b c d e h" "a f c d g h";gap:10px}
+.mz{position:relative;overflow:hidden;border-radius:16px;margin:0;background:var(--bg,#111)}
+.mz>img{display:block;width:100%;height:100%;object-fit:cover}
+.mz.a{grid-area:a}.mz.b{grid-area:b}.mz.c{grid-area:c}.mz.d{grid-area:d}.mz.e{grid-area:e}.mz.f{grid-area:f}.mz.g{grid-area:g}.mz.h{grid-area:h}
+/* piezas sobre fondo de color: el objeto flota en su panel */
+.mz.obj{display:grid;place-items:center}
+.mz.c{--bg:#7a2e22}
+.mz.d{--bg:radial-gradient(90% 60% at 100% 0,rgba(214,140,74,.75),transparent 62%),radial-gradient(80% 55% at 0 100%,rgba(190,150,200,.6),transparent 60%),#74734A}
+.mz.d>img.v-mov{position:absolute;left:50%;top:7%;width:auto;height:86%;max-width:none;object-fit:contain;translate:-50% 0;filter:drop-shadow(0 30px 40px rgba(40,25,10,.45))}
+.mz.e{--bg:linear-gradient(180deg,#b7d0ec,#e6eef6)}
+.mz.e img{width:58%;height:auto;object-fit:initial;border-radius:4px;transform:translateY(16%);box-shadow:0 24px 50px -18px rgba(20,40,80,.55)}
+.mz.g{--bg:#e9ecef}
+.mz.g img{position:absolute;left:12%;top:14%;width:170%;max-width:none;height:auto;border-radius:8px;box-shadow:0 20px 50px -20px rgba(0,0,0,.4)}
+.mz figcaption{position:absolute;left:12px;bottom:10px;z-index:2;font:600 11px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.02em;color:#fff;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:6px 9px;border-radius:99px;white-space:nowrap;opacity:0;translate:0 6px;transition:opacity .35s,translate .35s}
+.mz:hover figcaption,.mz:focus-within figcaption{opacity:1;translate:0 0}
+@media (hover:none){.mz figcaption{display:none}}
+.mz.e figcaption,.mz.g figcaption{color:#1b1b1b;background:rgba(255,255,255,.6)}
 /* el post de Instagram */
-.v-ig{font:500 clamp(7px,.72vw,10px)/1.35 "DM Sans",system-ui,sans-serif;color:#262626;background:#fff;border-radius:14px!important}
+.v-ig{width:80%;font:500 clamp(6.5px,.66vw,9.5px)/1.35 "DM Sans",system-ui,sans-serif;color:#262626;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 30px 50px -20px rgba(0,0,0,.55)}
 .vig-h{display:flex;align-items:center;gap:.7em;padding:.9em 1em}
 .vig-h img{width:2.7em;height:2.7em;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px #fff,0 0 0 3px #e8b4ab}
 .vig-h b{font-weight:700}.vig-h b small{display:block;font-weight:400;color:#737373;font-size:.9em}.vig-h i{margin-left:auto;font-style:normal;letter-spacing:.1em}
 .v-ig>img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .vig-a{display:flex;gap:1.1em;padding:.9em 1em .35em}.vig-a svg{width:2.1em;height:2.1em;fill:none;stroke:#262626;stroke-width:1.8}.vig-a svg.vig-lk{fill:#ff3040;stroke:#ff3040}.vig-a .vig-sv{margin-left:auto}
 .v-ig p{margin:0;padding:0 1em .3em}.v-ig p:last-child{padding-bottom:1.2em}
+@media (hover:hover){.mz>img,.mz .v-mov,.mz .v-ig{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.mz:hover>img:not([style]){transform:scale(1.04)}.mz.d:hover>img.v-mov,.mz.c:hover .v-ig{transform:translateY(-6px)}.mz.e:hover img{transform:translateY(12%)}}
 @media (prefers-reduced-motion:no-preference){
-  .vitrina .v-mov{animation:sube 1.1s .2s cubic-bezier(.2,.7,.2,1) both}
-  .vitrina .v-ig,.vitrina .v-doc{animation:ent 1.1s .34s cubic-bezier(.2,.7,.2,1) both}
-  .vitrina .v-c2i,.vitrina .v-c2d{animation:ent 1.1s .46s cubic-bezier(.2,.7,.2,1) both}
-  .vitrina .v-c3i,.vitrina .v-c3d{animation:ent 1.2s .58s cubic-bezier(.2,.7,.2,1) both}
-  @keyframes sube{from{opacity:0;translate:0 50px}}
+  .mz{animation:ent 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.15s + var(--i,0)*.07s)}
   @keyframes ent{from{opacity:0;translate:0 40px}}
 }
 @media (max-width:760px){
-  .vitrina{height:clamp(380px,118vw,500px);padding:0 20px;margin-top:44px}
-  .vitrina .v-c2i,.vitrina .v-c2d,.vitrina .v-c3i,.vitrina .v-c3d{display:none}
-  .vitrina .v-mov{--x:50%;--w:min(240px,60%);translate:-50% 0}
-  .vitrina .v-ig{--x:-6%;--t:10%;--w:44%;--r:22deg;--d:-60px;font-size:clamp(6px,2vw,9px)}
-  .vitrina .v-doc{--x:62%;--t:10%;--w:44%;--r:-22deg;--d:-60px}
-  @media (prefers-reduced-motion:no-preference){@keyframes sube{from{opacity:0;translate:-50% 50px}}}
+  .vitrina{margin-top:44px;padding:0 10px 10px}
+  .vitrina-c{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,clamp(130px,36vw,170px));grid-template-areas:"d c" "d c" "b e";gap:8px}
+  .mz.a,.mz.f,.mz.g,.mz.h{display:none}
+  .mz.c .v-ig{width:84%;font-size:clamp(5px,1.55vw,7px)}
   .portada .acc{flex-direction:column;align-items:center;gap:10px;padding:0 20px}.portada .acc .bt{width:100%;max-width:300px;text-align:center}
 }
 /* tarjetas «Qué hace amable»: cada una con su tinte suave, sombra ligera y un poco de relieve */
@@ -819,9 +818,18 @@ main{overflow-x:clip}
       <p class="sub">La app, la marca y cómo darla a conocer, sin contratar a tres equipos. Te explicamos cada decisión y te damos precio y fecha por escrito antes de empezar.</p>
       <div class="acc"><a class="bt flot" href="#contacto">Cuéntanos tu caso</a><a class="bt vidrio" href="/proyectos">Ver proyectos</a></div>
     </div>
-    <figure class="vitrina">
-      <div class="vitrina-c"><img class="v-c3i" src="/img/demo-brokers/panel-expedientes.webp" alt="Panel de un portal de clientes: cuatro expedientes y lo que falta en cada uno" width="1600" height="1037"><img class="v-c3d" src="/img/just-eat/ad-h-pizza.webp" alt="Anuncio de Just Eat: una pizza con queso fundido" width="1080" height="1920" loading="lazy"><img class="v-c2i" src="/img/vereda/lata.webp" alt="Lata de aceite Vereda sobre una encimera" width="1800" height="1200" loading="lazy"><img class="v-c2d" src="/img/marcas/bruma/m-tarjetas.webp" alt="Tarjetas de visita de Bruma, un estudio creativo" width="1100" height="1100" loading="lazy"><div class="v-ig" role="img" aria-label="Post de Instagram de La Beltrana, un restaurante"><div class="vig-h"><img src="/img/marcas/beltrana/ig/01.webp" alt="" width="320" height="320"><b>labeltrana<small>Restaurante</small></b><i>···</i></div><img src="/img/marcas/beltrana/ig/01.webp" alt="" width="540" height="675"><div class="vig-a"><svg class="vig-lk" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6.2-8.5 11.3-8.5 11.3Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3.6a8.4 8.4 0 0 1 7.3 12.6l1.1 4.2-4.2-1.1A8.4 8.4 0 1 1 12 3.6Z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3.5 10.4 14M21 3.5l-6.6 17-4-6.5-6.9-3.9L21 3.5Z"/></svg><svg class="vig-sv" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg></div><p><b>864 Me gusta</b></p><p><b>labeltrana</b> Quédate a la sobremesa.</p></div><img class="v-doc" src="/img/ram2-seo/mini/portada.webp" alt="Portada de un informe SEO para una inmobiliaria" width="760" height="1074"><img class="v-mov" src="/img/sua/app-3-inicio.webp" alt="La app de un estudio de pilates: la clase de hoy y la semana" width="1120" height="2112" fetchpriority="high"></div>
-    </figure>
+    <div class="vitrina" role="group" aria-label="Algunas marcas con las que hemos trabajado">
+      <div class="vitrina-c">
+        <figure class="mz a" style="--i:4"><img src="/img/marcas/calle-calma/01.webp" alt="Campaña de Calle Calma: una mujer con botas por una calle de piedra" width="540" height="675"><figcaption>Calle Calma, tienda de ropa</figcaption></figure>
+        <figure class="mz b" style="--i:2"><img src="/img/vereda/lata.webp" alt="Lata de aceite Vereda sobre una encimera" width="1800" height="1200"><figcaption>Vereda, aceite de oliva</figcaption></figure>
+        <figure class="mz f" style="--i:3"><img src="/img/marcas/bruma/m-tarjetas.webp" alt="Tarjetas de visita de Bruma" width="1100" height="1100"><figcaption>Bruma, estudio creativo</figcaption></figure>
+        <figure class="mz c obj" style="--i:1"><div class="v-ig" role="img" aria-label="Post de Instagram de La Beltrana, un restaurante"><div class="vig-h"><img src="/img/marcas/beltrana/ig/01.webp" alt="" width="320" height="320"><b>labeltrana<small>Restaurante</small></b><i>···</i></div><img src="/img/marcas/beltrana/ig/01.webp" alt="" width="540" height="675"><div class="vig-a"><svg class="vig-lk" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6.2-8.5 11.3-8.5 11.3Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3.6a8.4 8.4 0 0 1 7.3 12.6l1.1 4.2-4.2-1.1A8.4 8.4 0 1 1 12 3.6Z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3.5 10.4 14M21 3.5l-6.6 17-4-6.5-6.9-3.9L21 3.5Z"/></svg><svg class="vig-sv" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg></div><p><b>864 Me gusta</b></p><p><b>labeltrana</b> Quédate a la sobremesa.</p></div><figcaption>La Beltrana, Instagram</figcaption></figure>
+        <figure class="mz d obj" style="--i:0"><img class="v-mov" src="/img/sua/app-3-inicio.webp" alt="La app de un estudio de pilates: la clase de hoy y la semana" width="1120" height="2112" fetchpriority="high"><figcaption>Lento, app de pilates</figcaption></figure>
+        <figure class="mz e obj" style="--i:1"><img src="/img/ram2-seo/mini/portada.webp" alt="Portada de un informe SEO para una inmobiliaria" width="760" height="1074"><figcaption>Ram², informe SEO</figcaption></figure>
+        <figure class="mz g" style="--i:2"><img src="/img/demo-brokers/panel-expedientes.webp" alt="Panel de un portal de clientes: cuatro expedientes y lo que falta en cada uno" width="1600" height="1037"><figcaption>Light, portal de clientes</figcaption></figure>
+        <figure class="mz h" style="--i:3"><img src="/img/just-eat/ad-m-burger.webp" alt="Anuncio de Just Eat: una hamburguesa sobre fondo de colores" width="1200" height="1200"><figcaption>Just Eat, anuncio</figcaption></figure>
+      </div>
+    </div>
   </header>
 </div>
 
