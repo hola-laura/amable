@@ -750,43 +750,43 @@ main{overflow-x:clip}
 .bt.flot{background:#fff;color:var(--bosque);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 14px 30px -14px rgba(120,200,170,.55)}
 .bt.vidrio{color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .bt.vidrio:hover{background:rgba(255,255,255,.16)}
-.vitrina{position:relative;z-index:2;width:100%;height:clamp(320px,42vw,600px);margin:clamp(40px,4vw,60px) 0 0;overflow:hidden;padding:0 max(24px,(100% - 1120px)/2);-webkit-mask-image:linear-gradient(#000 60%,transparent 96%);mask-image:linear-gradient(#000 60%,transparent 96%)}
-/* 15/12/2026 · abanico: la app de Lento en el centro y, a cada lado, dos piezas que se curvan hacia ella y se apagan con la distancia */
+.vitrina{position:relative;z-index:2;width:100%;height:clamp(320px,42vw,600px);margin:clamp(40px,4vw,60px) 0 0;overflow:hidden;padding:0 max(24px,(100% - 1160px)/2);-webkit-mask-image:linear-gradient(#000 60%,transparent 96%);mask-image:linear-gradient(#000 60%,transparent 96%)}
+/* 15/12/2026 · abanico de marcas: cada pieza es de una marca distinta; la app de Lento en el centro y tres filas a cada lado que se curvan hacia ella y se apagan con la distancia */
 .vitrina-c{position:relative;height:100%;perspective:1500px;perspective-origin:50% 30%;transform-style:preserve-3d}
-.vitrina-c>*{position:absolute;margin:0;transform-style:preserve-3d;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 40px 80px -30px rgba(0,0,0,.9)}
-.vitrina .v-mov{z-index:5;left:38%;top:0;width:24%;height:auto;box-shadow:none;filter:drop-shadow(0 50px 60px rgba(0,0,0,.7))}
-/* primera fila, a los lados del móvil */
-.vitrina .v-ig{z-index:4;left:16.5%;top:7%;width:21%;transform:rotateY(18deg) translateZ(-40px);transform-origin:100% 50%;filter:brightness(.8)}
-.vitrina .v-doc{z-index:4;left:62.5%;top:7%;width:21%;height:auto;border-radius:8px;transform:rotateY(-18deg) translateZ(-40px);transform-origin:0 50%;filter:brightness(.78)}
-/* segunda fila, más lejos y en penumbra */
-.vitrina .v-pan{z-index:3;left:-3%;top:17%;width:31%;height:auto;border-radius:10px;transform:rotateY(32deg) translateZ(-160px);transform-origin:100% 50%;filter:brightness(.42) saturate(.7)}
-.vitrina .v-marca{z-index:3;left:76%;top:15%;width:24%;transform:rotateY(-32deg) translateZ(-160px);transform-origin:0 50%;filter:brightness(.55)}
+.vitrina-c>*{position:absolute;margin:0;left:var(--x);top:var(--t);width:var(--w);z-index:var(--z);transform:rotateY(var(--r)) translateZ(var(--d));transform-origin:var(--o) 50%;filter:brightness(var(--b));border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 40px 80px -30px rgba(0,0,0,.9)}
+.vitrina-c>img{height:auto;aspect-ratio:var(--a,auto);object-fit:cover}
+.vitrina .v-mov{--x:38.5%;--t:0;--w:23%;--z:9;--r:0deg;--d:0;--b:1;border-radius:0;overflow:visible;box-shadow:none;filter:drop-shadow(0 50px 60px rgba(0,0,0,.7))}
+/* primera fila */
+.vitrina .v-ig{--x:20.5%;--t:7%;--w:20%;--z:8;--r:16deg;--d:-40px;--o:100%;--b:.82}
+.vitrina .v-doc{--x:59.5%;--t:7%;--w:20%;--z:8;--r:-16deg;--d:-40px;--o:0;--b:.8}
+/* segunda fila */
+.vitrina .v-c2i{--x:6%;--t:12%;--w:17.5%;--z:7;--r:28deg;--d:-120px;--o:100%;--b:.62;--a:4/5}
+.vitrina .v-c2d{--x:76.5%;--t:12%;--w:17.5%;--z:7;--r:-28deg;--d:-120px;--o:0;--b:.62;--a:4/5}
+/* tercera fila, al fondo y en penumbra */
+.vitrina .v-c3i{--x:-12%;--t:17%;--w:25%;--z:6;--r:38deg;--d:-220px;--o:100%;--b:.42}
+.vitrina .v-c3d{--x:92%;--t:15%;--w:15%;--z:6;--r:-38deg;--d:-220px;--o:0;--b:.42;--a:9/14}
 /* el post de Instagram */
-.v-ig{font:500 clamp(7px,.78vw,10.5px)/1.35 "DM Sans",system-ui,sans-serif;color:#262626;background:#fff;border-radius:14px;overflow:hidden}
+.v-ig{font:500 clamp(7px,.72vw,10px)/1.35 "DM Sans",system-ui,sans-serif;color:#262626;background:#fff;border-radius:14px!important}
 .vig-h{display:flex;align-items:center;gap:.7em;padding:.9em 1em}
-.vig-h img{width:2.7em;height:2.7em;border-radius:50%;box-shadow:0 0 0 1.5px #fff,0 0 0 3px #b9925a}
+.vig-h img{width:2.7em;height:2.7em;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px #fff,0 0 0 3px #e8b4ab}
 .vig-h b{font-weight:700}.vig-h b small{display:block;font-weight:400;color:#737373;font-size:.9em}.vig-h i{margin-left:auto;font-style:normal;letter-spacing:.1em}
 .v-ig>img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .vig-a{display:flex;gap:1.1em;padding:.9em 1em .35em}.vig-a svg{width:2.1em;height:2.1em;fill:none;stroke:#262626;stroke-width:1.8}.vig-a svg.vig-lk{fill:#ff3040;stroke:#ff3040}.vig-a .vig-sv{margin-left:auto}
-.v-ig p{margin:0;padding:0 1em .3em}.v-ig p:last-child{padding-bottom:1.2em;color:#262626}
-/* la lámina de marca de Lento */
-.v-marca{aspect-ratio:4/5;border-radius:14px;overflow:hidden;color:#F4EADF;background:radial-gradient(120% 70% at 100% 0,rgba(214,140,74,.55),transparent 60%),radial-gradient(90% 60% at 0 100%,rgba(190,150,200,.45),transparent 60%),#74734A;font-size:calc(.0024 * min(100vw - 48px, 1120px));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10em;padding:0}
-.v-marca .vm-s{display:block;flex:none;width:25em;height:23em}.v-marca .vm-w{display:block;flex:none;width:52em;height:5.95em}
-.v-marca ul{list-style:none;display:flex;gap:3.5em;margin:4em 0 0;padding:0}
-.v-marca li{width:11em;height:11em;border-radius:50%;box-shadow:0 0 0 1px rgba(244,234,223,.35)}
+.v-ig p{margin:0;padding:0 1em .3em}.v-ig p:last-child{padding-bottom:1.2em}
 @media (prefers-reduced-motion:no-preference){
   .vitrina .v-mov{animation:sube 1.1s .2s cubic-bezier(.2,.7,.2,1) both}
-  .vitrina .v-ig,.vitrina .v-doc{animation:ent 1.1s .38s cubic-bezier(.2,.7,.2,1) both}
-  .vitrina .v-pan,.vitrina .v-marca{animation:ent 1.2s .52s cubic-bezier(.2,.7,.2,1) both}
+  .vitrina .v-ig,.vitrina .v-doc{animation:ent 1.1s .34s cubic-bezier(.2,.7,.2,1) both}
+  .vitrina .v-c2i,.vitrina .v-c2d{animation:ent 1.1s .46s cubic-bezier(.2,.7,.2,1) both}
+  .vitrina .v-c3i,.vitrina .v-c3d{animation:ent 1.2s .58s cubic-bezier(.2,.7,.2,1) both}
   @keyframes sube{from{opacity:0;translate:0 50px}}
   @keyframes ent{from{opacity:0;translate:0 40px}}
 }
 @media (max-width:760px){
   .vitrina{height:clamp(380px,118vw,500px);padding:0 20px;margin-top:44px}
-  .vitrina .v-pan,.vitrina .v-marca{display:none}
-  .vitrina .v-mov{left:50%;top:0;width:min(240px,60%);translate:-50% 0}
-  .vitrina .v-ig{left:-6%;top:10%;width:44%;font-size:clamp(6px,2vw,9px);transform:rotateY(22deg) translateZ(-60px)}
-  .vitrina .v-doc{left:auto;right:-6%;top:10%;width:44%;transform:rotateY(-22deg) translateZ(-60px)}
+  .vitrina .v-c2i,.vitrina .v-c2d,.vitrina .v-c3i,.vitrina .v-c3d{display:none}
+  .vitrina .v-mov{--x:50%;--w:min(240px,60%);translate:-50% 0}
+  .vitrina .v-ig{--x:-6%;--t:10%;--w:44%;--r:22deg;--d:-60px;font-size:clamp(6px,2vw,9px)}
+  .vitrina .v-doc{--x:62%;--t:10%;--w:44%;--r:-22deg;--d:-60px}
   @media (prefers-reduced-motion:no-preference){@keyframes sube{from{opacity:0;translate:-50% 50px}}}
   .portada .acc{flex-direction:column;align-items:center;gap:10px;padding:0 20px}.portada .acc .bt{width:100%;max-width:300px;text-align:center}
 }
@@ -820,7 +820,7 @@ main{overflow-x:clip}
       <div class="acc"><a class="bt flot" href="#contacto">Cuéntanos tu caso</a><a class="bt vidrio" href="/proyectos">Ver proyectos</a></div>
     </div>
     <figure class="vitrina">
-      <div class="vitrina-c"><img class="v-pan" src="/img/demo-brokers/panel-expedientes.webp" alt="Panel de un portal de clientes: cuatro expedientes y lo que falta en cada uno" width="1600" height="1037"><div class="v-marca" role="img" aria-label="Identidad de Lento: símbolo, nombre y colores"><svg class="vm-s" viewBox="0 0 100 92" aria-hidden="true"><path fill="currentColor" d="M14 0 H86 A36 36 0 0 1 14 0 Z"/><path fill="currentColor" d="M0 92 A50 50 0 0 1 100 92 Z"/></svg><svg class="vm-w" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5683 650" fill="currentColor"><path d="M210 3V539H640V650H77V3Z M1317.0 380V539H1816.0V650H1184.0V3H1815.0V114H1317.0V275H1725.0V380Z M3029.0 518 2987.0 535V3H3120.0V650H2987.0L2464.0 139L2506.0 122V650H2373.0V3H2506.0Z M3637.0 3H4319.0V114H3637.0ZM3912.0 100H4045.0V650H3912.0Z M5221.0 663Q5092.0 663 5000.5 622.5Q4909.0 582 4860.5 507.0Q4812.0 432 4812.0 327Q4812.0 221 4860.5 146.0Q4909.0 71 5000.5 30.5Q5092.0 -10 5221.0 -10Q5351.0 -10 5442.0 30.5Q5533.0 71 5581.5 146.0Q5630.0 221 5630.0 327Q5630.0 432 5581.5 507.0Q5533.0 582 5442.0 622.5Q5351.0 663 5221.0 663ZM5221.0 548Q5301.0 548 5361.5 524.0Q5422.0 500 5456.5 451.0Q5491.0 402 5491.0 327Q5491.0 252 5456.5 203.0Q5422.0 154 5361.5 129.5Q5301.0 105 5221.0 105Q5142.0 105 5080.0 129.5Q5018.0 154 4983.0 203.0Q4948.0 252 4948.0 327Q4948.0 402 4983.0 451.0Q5018.0 500 5080.0 524.0Q5142.0 548 5221.0 548Z"/></svg><ul><li style="background:#74734A"></li><li style="background:#4E3530"></li><li style="background:#DCE3C8"></li><li style="background:#F4EADF"></li></ul></div><div class="v-ig" role="img" aria-label="Post de Instagram de un estudio de pilates"><div class="vig-h"><img src="/img/sua/ig/avatar.webp" alt="" width="320" height="320"><b>lento.pilates<small>Estudio de pilates</small></b><i>···</i></div><img src="/img/lento/reel/reformer.webp" alt="" width="720" height="900"><div class="vig-a"><svg class="vig-lk" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6.2-8.5 11.3-8.5 11.3Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3.6a8.4 8.4 0 0 1 7.3 12.6l1.1 4.2-4.2-1.1A8.4 8.4 0 1 1 12 3.6Z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3.5 10.4 14M21 3.5l-6.6 17-4-6.5-6.9-3.9L21 3.5Z"/></svg><svg class="vig-sv" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg></div><p><b>1.248 Me gusta</b></p><p><b>lento.pilates</b> Piernas arriba, sin prisa.</p></div><img class="v-doc" src="/img/ram2-seo/mini/portada.webp" alt="Portada de un informe SEO para una inmobiliaria" width="760" height="1074"><img class="v-mov" src="/img/sua/app-3-inicio.webp" alt="La app de un estudio de pilates: la clase de hoy y la semana" width="1120" height="2112" fetchpriority="high"></div>
+      <div class="vitrina-c"><img class="v-c3i" src="/img/demo-brokers/panel-expedientes.webp" alt="Panel de un portal de clientes: cuatro expedientes y lo que falta en cada uno" width="1600" height="1037"><img class="v-c3d" src="/img/just-eat/ad-h-pizza.webp" alt="Anuncio de Just Eat: una pizza con queso fundido" width="1080" height="1920" loading="lazy"><img class="v-c2i" src="/img/vereda/lata.webp" alt="Lata de aceite Vereda sobre una encimera" width="1800" height="1200" loading="lazy"><img class="v-c2d" src="/img/marcas/bruma/m-tarjetas.webp" alt="Tarjetas de visita de Bruma, un estudio creativo" width="1100" height="1100" loading="lazy"><div class="v-ig" role="img" aria-label="Post de Instagram de La Beltrana, un restaurante"><div class="vig-h"><img src="/img/marcas/beltrana/ig/01.webp" alt="" width="320" height="320"><b>labeltrana<small>Restaurante</small></b><i>···</i></div><img src="/img/marcas/beltrana/ig/01.webp" alt="" width="540" height="675"><div class="vig-a"><svg class="vig-lk" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6.2-8.5 11.3-8.5 11.3Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3.6a8.4 8.4 0 0 1 7.3 12.6l1.1 4.2-4.2-1.1A8.4 8.4 0 1 1 12 3.6Z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3.5 10.4 14M21 3.5l-6.6 17-4-6.5-6.9-3.9L21 3.5Z"/></svg><svg class="vig-sv" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg></div><p><b>864 Me gusta</b></p><p><b>labeltrana</b> Quédate a la sobremesa.</p></div><img class="v-doc" src="/img/ram2-seo/mini/portada.webp" alt="Portada de un informe SEO para una inmobiliaria" width="760" height="1074"><img class="v-mov" src="/img/sua/app-3-inicio.webp" alt="La app de un estudio de pilates: la clase de hoy y la semana" width="1120" height="2112" fetchpriority="high"></div>
     </figure>
   </header>
 </div>
