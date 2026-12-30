@@ -12,6 +12,7 @@ import os
 # slug, destino, campaña, nota (fecha y post)
 ENLACES = [
     ("bio", "/", "bio", "Enlace de la bio"),
+    ("diseno-politica", "/auditoria-ux", "post", "30/12/2026 · El diseño también vota"),
     ("tienda-navidad", "/auditoria-ux", "post", "24/12/2026 · Por qué sales de la tienda con cinco cosas (DhV1LLoBQwI)"),
     ("alerta-hawai", "/auditoria-ux", "post", "23/12/2026 · La falsa alerta de misil de Hawái (DhSXhbayrvA)"),
     ("chupa-chups", "/diseno-logos", "post", "22/12/2026 · El logo de Chupa Chups lo diseñó Salvador Dalí (DhPmXOQiV2C)"),
